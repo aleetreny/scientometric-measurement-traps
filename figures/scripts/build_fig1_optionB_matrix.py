@@ -102,12 +102,12 @@ cv.text(OX + PAD, y + PAD, "5 of 5 stages\nproduce a false signal", size=S.FS_AN
         within=(OX, y, OX + OW, y + h), pad=0.03, ls=1.1)
 
 y, h = R_GATE
-cv.text(OX + PAD, y + h / 2, f"{sc['n_diag']} diagnostics,\npre-declared\nthresholds", size=S.FS_ANNOT,
+cv.text(OX + PAD, y + h / 2, f"{sc['n_diag']} evaluations of 15\nscored diagnostics", size=S.FS_ANNOT,
         color=S.INK2, va="center", within=(OX, y, OX + OW, y + h), pad=0.0, ls=1.1)
 
 y, h = R_TEST
 cv.box(OX, y, OW, h, fc=S.STABLE, ec=S.STABLE, lw=0.7, r=0.04)
-cv.text(OX + PAD, y + h - PAD, f"{sc['n_fail']} traps caught", size=S.FS_LABEL, color="white", weight="bold",
+cv.text(OX + PAD, y + h - PAD, f"{sc['n_fail']} FAIL", size=S.FS_LABEL, color="white", weight="bold",
         within=(OX, y, OX + OW, y + h), pad=0.03)
 cv.text(OX + PAD, y + PAD, f"{sc['n_pass']} controls pass;\ncount surges and\n‘delve’ drop replicate",
         size=S.FS_ANNOT, color="white", va="bottom", within=(OX, y, OX + OW, y + h), pad=0.03, ls=1.1)

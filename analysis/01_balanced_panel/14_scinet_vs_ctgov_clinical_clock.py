@@ -1,8 +1,9 @@
 """External validation: SciNet LLM clocks vs empirical CT.gov pre-AI KM median trial durations for ~15 clinical subfields (manual MeSH crosswalk)."""
+import os
 import pandas as pd, numpy as np
 from scipy import stats
-from es_common import FEATS
-O = pd.read_csv("ctgov_condition_clocks_pre2019.csv").set_index("term")
+from es_common import FEATS, HERE
+O = pd.read_csv(os.path.join(HERE, "ctgov_condition_clocks_pre2019.csv")).set_index("term")
 f = pd.read_csv(FEATS).set_index("subfield")
 XW = {"Anesthesiology & Pain Medicine": "Pain", "Cardiology & Cardiovascular Medicine": "Cardiovascular Diseases",
       "Dentistry & Oral Health": "Stomatognathic Diseases", "Dermatology": "Skin Diseases", "Endocrinology & Metabolism": "Endocrine System Diseases",
@@ -14,9 +15,9 @@ rows = []
 for sf, mesh in XW.items():
     if mesh not in O.index: print("missing", mesh); continue
     rows.append(dict(subfield=sf, mesh=mesh, km_median_days=O.loc[mesh, "km_median_days"], p_gt730=O.loc[mesh, "p_gt730"], n_trials=O.loc[mesh, "n_trials"],
-                     log_wait=f.loc[sf, "log_wait_paper_hw"], wait_days=f.loc[sf, "wait_hours_paper_hw"] / 24, phys=f.loc[sf, "physical_deployment_paper_hw"],
+                     km_median_snapshot_days=O.loc[mesh, "km_median_snapshot_days"], log_wait=f.loc[sf, "log_wait_paper_hw"], wait_days=f.loc[sf, "wait_hours_paper_hw"] / 24, phys=f.loc[sf, "physical_deployment_paper_hw"],
                      people=f.loc[sf, "medium_people_paper_hw"], human_recruit=f.loc[sf, "wait_mech_human_recruit"], max_wait=f.loc[sf, "log_exp_max_wait_per_paper"]))
-D = pd.DataFrame(rows); D.to_csv("scinet_vs_ctgov_clinical_clock.csv", index=False)
+D = pd.DataFrame(rows); D.to_csv(os.path.join(HERE, "scinet_vs_ctgov_clinical_clock.csv"), index=False)
 print(D.round(2).to_string(index=False))
 for c in ["log_wait", "wait_days", "phys", "people", "human_recruit", "max_wait"]:
     r, p = stats.spearmanr(D.km_median_days, D[c]); r2, p2 = stats.pearsonr(np.log(D.km_median_days), D[c])

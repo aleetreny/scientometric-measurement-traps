@@ -42,7 +42,7 @@ pm = pd.read_csv(f"{OUT}/proxy_validity_metrics.csv").iloc[0]
 wd = pd.read_csv(f"{OUT}/proxy_within_domain_sign.csv")
 
 x = np.log(D.km_median_days.values)
-yv = D.log_wait.values  # = SciNet log_wait_paper_hw
+yv = D.log_wait.values  # = Model log waiting score
 r = stats.pearsonr(x, yv)[0]
 assert abs(r - hb.r) < 1e-9 and abs(r - 0.57) < 0.005
 level = np.median(D.km_median_days) / np.median(D.wait_days)
@@ -81,8 +81,8 @@ for sf, (dx, dy, ha) in lab.items():
                  ha=ha, va="center", fontsize=S.FS_ANNOT, color=S.INK2)
 axA.text(0.03, 0.97, f"r = {r:.2f} [{hb.lo:.2f}, {hb.hi:.2f}], n = 16", transform=axA.transAxes, ha="left",
          va="top", fontsize=S.FS_ANNOT, color=S.ARTEFACT_TXT, fontweight="bold")
-axA.text(0.03, 0.87, f"Same clock in days: {level:.1f}{S.TIMES} below registry\n"
-         f"medians; elasticity {el:.2f} [{S.fmt(el_lo, sign=False)}, {el_hi:.2f}]",
+axA.text(0.03, 0.87, f"Registry / model median days = {level:.1f}\n"
+         f"Spearman ρ = {pm.spearman:.2f} (day scales)",
          transform=axA.transAxes, ha="left", va="top", fontsize=S.FS_ANNOT, color=S.INK2, linespacing=1.15)
 axA.set_xlim(430, 1650)
 axA.xaxis.set_major_locator(FixedLocator([500, 700, 1000, 1500]))
@@ -92,7 +92,7 @@ axA.set_ylim(4.45, 6.2)
 axA.set_yticks([4.5, 5.0, 5.5, 6.0])
 axA.set_yticklabels(["4.5", "5.0", "5.5", "6.0"])
 axA.set_xlabel("ClinicalTrials.gov Kaplan" + S.EN + "Meier median (days, log scale)")
-axA.set_ylabel("SciNet log_wait_paper_hw")
+axA.set_ylabel("Model log waiting score")
 S.clean_ax(axA, grid="y")
 
 # ================================================================= b  within-domain sign of corr(log_wait, physical)
@@ -117,7 +117,7 @@ axB.set_xlabel("Within-domain r, SciNet wait\nvs physical deployment")
 S.clean_ax(axB, grid="x", left=False)
 
 fig.canvas.draw()
-S.panel_letter(fig, axA, "a", "Weak rank validity (D4a" + S.EN + "c)")
+S.panel_letter(fig, axA, "a", "Association with trial duration (D4a" + S.EN + "c)")
 S.panel_letter(fig, axB, "b", "Sign reversal across domains (D4d)")
 
 paths = S.save(fig, STEM, formats=("png", "pdf", "eps"))

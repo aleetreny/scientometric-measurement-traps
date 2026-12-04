@@ -64,7 +64,7 @@ Physical+Life only & 106 & $-$1.68 (0.013) & $-$0.81 (0.007) & $-$0.41 (0.282) &
 
 \clearpage
 \section{Field fixed effects and clustered inference}\label{sec:s2}
-Table~\ref{tab:s2} repeats the estimand ladder of main-text Table 3 with field instead of domain fixed effects. The all-venue estimate remains negative and significant, whereas the balanced estimates shrink towards zero; the sign reversal survives and the positive estimate does not. Table~\ref{tab:s2b} compares HC3 with field-clustered standard errors.
+Table~\ref{tab:s2} repeats the estimand ladder of main-text Table 3 with field instead of domain fixed effects. The all-venue estimate remains negative. The two balanced point estimates are small and positive, with intervals spanning both signs. Table~\ref{tab:s2b} compares HC3 with field-clustered standard errors. Reported field $P$ values use a normal reference with 34 clusters.
 \begin{table}[!htbp]
 \centering
 \caption{Estimand ladder with field fixed effects (34 SciNet fields; HC3; $P$ in brackets).}\label{tab:s2}
@@ -150,7 +150,7 @@ Window & Specification & Slope & 95\% CI & $P$ \\
 
 \clearpage
 \section{Gradient accounting details}\label{sec:s4}
-Table~\ref{tab:s4a} gives the allocated decomposition for four windows. Before 2020 every component is close to zero. The negative 2022--25 and 2024--25 slopes come from repositories and from the residual of small journals, conference and unsourced records, while balanced journals contribute positively. Large journals first indexed after 2019 grow to a tenth of output but contribute little to the slope. Table~\ref{tab:s4b} shows why. The physical-deployment score correlates negatively with the share of output in repositories and in the residual, and positively with the share in balanced journals.
+Table~\ref{tab:s4a} gives the allocated decomposition for four windows. Before 2020 every component is close to zero. The negative 2022--25 and 2024--25 slopes come from repositories and from the residual of small journals, conference and unsourced records, while balanced journals contribute positively. Large journals with fewer than 50 works in 2015--19 account for about a tenth of 2025 output but contribute little to the slope. Table~\ref{tab:s4b} shows why. The physical-deployment score correlates negatively with the share of output in repositories and in the residual, and positively with the share in balanced journals.
 \begin{table}[!htbp]
 \centering
 \caption{Allocated decomposition of the all-venue slope by window (arithmetic growth, domain FE, HC3).}\label{tab:s4a}
@@ -167,7 +167,7 @@ Other large journals & $-$0.06 [$-$1.33, +1.20] & +0.15 [$-$1.28, +1.57] & $-$0.
 Residual (small, conference, unsourced) & +0.44 [$-$0.79, +1.67] & +0.22 [$-$1.36, +1.79] & $-$3.05 [$-$4.62, $-$1.48] & $-$4.78 [$-$6.89, $-$2.67] \\
 \bottomrule
 \end{tabular}
-\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} Journals are allocated to subfields by topic shares; repositories are exact. The exact 2022--25 decomposition in main-text Figure 2a separates conference, book-series and unsourced records exactly and treats all journals outside the balanced panel as one component.\end{minipage}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} Journals are allocated to subfields by topic shares; the mapped repository and other-venue counts use the 4 December export. The four-way decomposition in main-text Figure 2a uses an outside-balanced residual absorbing coverage and allocation differences.\end{minipage}
 \end{table}
 \begin{table}[!htbp]
 \centering
@@ -277,13 +277,13 @@ Rank & Min. & Stability & Survive & FE & Weight & Journals & Slope & 95\% CI & $
 72 & 100 & none & no & field & $\sqrt{\text{vol}}$ & 4,379 & +1.53 & [$-$0.53, +3.58] & 0.145 \\
 \end{longtable}
 \normalsize
-{\footnotesize\noindent\textit{Note.} Min., minimum works per year; Stability, maximum ratio of 2019/2015 and 2022/2019 volumes; Survive, survival to 2025 required; Weight, square root of 2019 volume.\par}
+{\footnotesize\noindent\textit{Note.} Min., minimum works per year; Stability, maximum ratio of 2019/2015 and 2022/2019 volumes; Survive, annual volume threshold enforced through 2025; all specifications require positive counts in every year and winsorize the outcome at the 1st and 99th percentiles. Weight, square root of 2019 volume.\par}
 
 \clearpage
-\section{Proxy validity: details and sensitivity}\label{sec:s6}
-Table~\ref{tab:s6a} lists the 16 matched subfields. Two SciNet quantities are involved. The rank-validity statistic of the main text uses \texttt{log\_wait\_paper\_hw}, the log waiting score that enters SciNet-based analyses, with Pearson $r$ = 0.57, bootstrap 95\% CI [0.01, 0.83], leave-one-out range 0.40 to 0.67. The level ratio (20.6) and the elasticity (0.31 [$-$0.01, 0.56]) require a clock in days and use \texttt{wait\_hours\_paper\_hw}/24, the hours-weighted arithmetic mean of the same task-level waits; on that variable the Pearson correlation of logs is 0.51. For transparency we also report the slope of \texttt{log\_wait\_paper\_hw} on the log registry clock, 0.68 [$-$0.01, 1.28]. It is larger than the elasticity in days because the log score averages logs across tasks, which compresses the long right tail of task waits differently; it is not directly comparable to an elasticity of durations, and its interval is wide. Under either variable the proxy fails the rank-validity diagnostic D4c, whose lower bound is below 0.5. The Spearman correlation is 0.37 [$-$0.22, 0.79], and 0.30 without oncology.
+\section{Waiting scores and trial durations}\label{sec:s6}
+Table~\ref{tab:s6a} lists the 16 matched subfields. Two SciNet quantities are involved. The Pearson association of the main text uses \texttt{log\_wait\_paper\_hw}, the log waiting score that enters SciNet-based analyses, with Pearson $r$ = 0.57, bootstrap 95\% CI [0.01, 0.83], leave-one-out range 0.40 to 0.67. The level ratio (20.6) and the elasticity (0.31 [$-$0.01, 0.56]) require a clock in days and use \texttt{wait\_hours\_paper\_hw}/24, the hours-weighted arithmetic mean of the same task-level waits; on that variable the Pearson correlation of logs is 0.51. For transparency we also report the slope of \texttt{log\_wait\_paper\_hw} on the log registry clock, 0.68 [$-$0.01, 1.28]. It is larger than the elasticity in days because the log score averages logs across tasks, which compresses the long right tail of task waits differently; it is not directly comparable to an elasticity of durations, and its interval is wide. The lower bound of the Pearson interval is below the D4c threshold of 0.5. The Spearman correlation is 0.37 [$-$0.22, 0.79], and 0.30 without oncology.
 
-A second, smaller comparison relates SciNet revision time to PubMed median intervals from receipt to acceptance in the 7 subfields with at least 30 sampled papers. The Spearman correlation is $-$0.52, with the wrong sign, and the sample is too small to carry weight; it is consistent with the main result.
+A second, smaller comparison relates SciNet revision time to PubMed median intervals from receipt to acceptance in the 7 subfields with at least 30 sampled papers. The Spearman correlation is $-$0.52, across seven paired subfield aggregates. This comparison concerns time from receipt to acceptance.
 \begin{table}[!htbp]
 \centering
 \caption{Clinical subfields used for proxy validation.}\label{tab:s6a}
@@ -314,7 +314,7 @@ Oncology & Neoplasms & 1,461 & 47.3 & 5.61 & 30.9 \\
 \end{table}
 
 \clearpage
-\section{Right-censoring: registry and editorial details}\label{sec:s7}
+\section{Registry and editorial censoring details}\label{sec:s7}
 Table~\ref{tab:s7a} gives the trial durations behind main-text Figure 6a, including the sensitivity analysis that treats unknown-status trials as censored. Table~\ref{tab:s7b} gives the PubMed editorial histories behind Figure 6b and the two-sided truncation of naive review durations.
 \begin{table}[!htbp]
 \centering
@@ -337,7 +337,7 @@ Start & Completed & Completed-only & KM & Censored (\%) & KM, unknown censored &
 2025 & 8,389 & 168 & n.a. & 65 & n.a. & 700 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} KM, Kaplan--Meier median with ongoing trials censored at 2 December 2026. The 2024 KM median (721 d) is unreliable because about half the cohort is censored with at most 1,066 days of follow-up; the 2025 median is not estimable. ``Unknown censored'' also treats unknown-status trials without an actual completion date as censored.\end{minipage}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} KM, Kaplan--Meier median with ongoing trials censored at 2 December 2026. The 2024 KM median (721 d) is unreliable because about half the cohort is censored with at most 1,066 days of follow-up; the 2025 median is not estimable. ``Unknown censored'' also treats unknown-status trials without an actual completion date as censored at the snapshot, capped at 3,650 days.\end{minipage}
 \end{table}
 \begin{table}[!htbp]
 \centering
@@ -367,36 +367,37 @@ Receipt year & $n$ & Naive review median & Fixed-window median & Receipt to visi
 \section{Query texts, diagnostic codes and checksums}\label{sec:s8}
 The OpenAlex aggregate requests were made on 4 December 2026; their query text, as archived with each response, is listed below.
 \begin{itemize}\footnotesize
-\item \texttt{oa\_dataset\_searches\_by\_year.json}. get works where published from 2016 through 2025 and type is (article or review); then, compare title-abstract has (NHANES OR "National Health and Nutrition Examination Survey") versus ("Mendelian randomization" OR "Mendelian randomisation") versus "Global Burden of Disease" versus (FAERS OR "Adverse Event Reporting System") versus "UK Biobank" versus (delve OR delves OR delving) using count by year (core corpus; fetched 2026-12-04)
+\item \texttt{oa\_dataset\_searches\_by\_year.json}. get works where published from 2016 through 2025 and type is (article or review); then, compare title-abstract has (NHANES OR "National Health and Nutrition Examination Survey") versus ("Mendelian randomization" OR "Mendelian randomisation") versus "Global Burden of Disease" versus (FAERS OR "Adverse Event Reporting System") versus "UK Biobank" versus (\texttt{delve OR delves OR delving}) using count by year (core corpus; fetched 2026-12-04)
 \item \texttt{year\_allcorpora\_pulled.json}. get the count of works (all corpora) where type is (article or preprint or conference-paper) by year from 2015--2026 (include\_pulled=true; fetched 2026-12-04)
 \item \texttt{year\_core.json}. get the count of works where type is (article or preprint or conference-paper) by year from 2015--2026 (core corpus, pulled excluded; fetched 2026-12-04)
 \item \texttt{year\_sourcetype.json}. get the count, percent with a DOI, and percent with an abstract of works where type is (article or preprint or conference-paper) by year from 2015--2026 and source type (core corpus; fetched 2026-12-04)
 \end{itemize}
-PubMed queries are given in main-text Section 2.6 and Table 1. Table~\ref{tab:s8a} maps the diagnostic codes of an earlier internal ordering of the stress test to the pipeline order used in the paper; values and thresholds are unchanged. Table~\ref{tab:s8b} lists the first 16 hexadecimal characters of the SHA-256 checksum of every frozen extract; full checksums are in the deposit.
+PubMed queries are given in main-text Section 2.6 and Table 1. Table~\ref{tab:s8a} lists the diagnostic codes used in the paper, including the unscored D2b checklist. Table~\ref{tab:s8b} lists the first 16 hexadecimal characters of the SHA-256 checksum of every frozen extract; full checksums are in the deposit.
 \begin{table}[!htbp]
 \centering
-\caption{Diagnostic codes before and after renumbering to pipeline order.}\label{tab:s8a}
+\caption{Diagnostic codes in the stress test.}\label{tab:s8a}
 \footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
-Earlier code & Code in paper & Trap \\
+Code & Diagnostic & Trap \\
 \midrule
-D1a & D1a & T1 \\
-D1b & D1b & T1 \\
-D1c & D1c & T1 \\
-D1d & D1d & T1 \\
-D1e & D1e & T1 \\
-D5a & D2a & T2 \\
-D3a & D3a & T3 \\
-D3b & D3b & T3 \\
-D4c & D3c & T3 \\
-D2a & D4a & T4 \\
-D2b & D4b & T4 \\
-D2c & D4c & T4 \\
-D2d & D4d & T4 \\
-D4a & D5a & T5 \\
-D4b & D5b & T5 \\
-D4d & D5c & T5 \\
+D1a & Fixed-venue replication of a gradient & T1 \\
+D1b & Signed balanced contribution / total slope & T1 \\
+D1c & Repository count difference & T1 \\
+D1d & Cross-index count concordance & T1 \\
+D1e & Cross-index share concordance & T1 \\
+D2a & Joint corpus and pulled-work sensitivity & T2 \\
+D2b & Snapshot documentation checklist (unscored) & T2 \\
+D3a & Phrase recall against [pt] & T3 \\
+D3b & Change in phrase recall & T3 \\
+D3c & Broad-query [pt] agreement ratio & T3 \\
+D4a & Registry / model median ratio & T4 \\
+D4b & Elasticity of model score on registry duration & T4 \\
+D4c & Pearson association on log scale & T4 \\
+D4d & Waiting and physical-deployment scores & T4 \\
+D5a & Pooled completed-only / KM median & T5 \\
+D5b & Cohort share censored & T5 \\
+D5c & Receipt-to-Entrez lag ECDF & T5 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -414,31 +415,37 @@ File & SHA-256 \\
 \endhead
 \bottomrule
 \endfoot
+\texttt{allvenue\_shiftshare\_control.csv} & \texttt{e61fa987a3baa7e7\ldots} \\
+\texttt{covid\_forensics\_core\_by\_sample.csv} & \texttt{526e2b8a897e8998\ldots} \\
+\texttt{es\_yearly\_slopes.csv} & \texttt{56fad5bf3592cd31\ldots} \\
+\texttt{corpus.md} & \texttt{9137061293482a3d\ldots} \\
+\texttt{esearch\_counts.jsonl} & \texttt{b8da0874073676d2\ldots} \\
 \texttt{oa\_dataset\_searches\_by\_year.json} & \texttt{ef9f918bd64c09a7\ldots} \\
 \texttt{year\_allcorpora\_pulled.json} & \texttt{df5526b2f6da45fd\ldots} \\
 \texttt{year\_core.json} & \texttt{463b9ded8dcbbb81\ldots} \\
 \texttt{year\_sourcetype.json} & \texttt{6f8c37c1e6d11f05\ldots} \\
 \texttt{oql\_othervenue\_topic\_2022\_2025.csv} & \texttt{3cc1f8e4bcb0c499\ldots} \\
 \texttt{oql\_repository\_topic\_year\_2015\_2025.csv} & \texttt{a9d28ce9e2ff8b3e\ldots} \\
-\texttt{esearch\_counts.jsonl} & \texttt{b8da0874073676d2\ldots} \\
 \texttt{pubmed\_date\_coverage.csv} & \texttt{71c9a5272226b8a4\ldots} \\
+\texttt{pubmed\_histories.csv.gz} & \texttt{7a290b70e7e1aa23\ldots} \\
 \texttt{scinet\_correlations.csv} & \texttt{da2b1418aea2776b\ldots} \\
 \texttt{scinet\_subfield\_clocks.csv} & \texttt{f4373efc86a83484\ldots} \\
 \texttt{aea\_distributions.csv} & \texttt{faacec59eb76ef24\ldots} \\
+\texttt{aea\_trials.csv.gz} & \texttt{b358eb0d299efe60\ldots} \\
 \texttt{clinical\_distributions.csv} & \texttt{cc27fe89d7576917\ldots} \\
+\texttt{clinical\_trials.csv.gz} & \texttt{02f6f2c98b72ff90\ldots} \\
+\texttt{ctgov\_mesh\_2015\_2018.csv.gz} & \texttt{92583d367e58f017\ldots} \\
 \texttt{real\_world\_waiting\_clocks\_master.csv} & \texttt{0de2c3f8cfd04a47\ldots} \\
 \texttt{scinet\_paper\_task\_clocks.csv} & \texttt{d64e26da5ba67404\ldots} \\
 \texttt{scinet\_universal\_task\_clocks.csv} & \texttt{354d69163b316068\ldots} \\
 \texttt{merged\_318\_subfields\_master.csv} & \texttt{48aefbdc01671b7d\ldots} \\
 \texttt{openalex\_318\_subfields\_panel\_2015\_2026.csv} & \texttt{2296094ee4d5467e\ldots} \\
+\texttt{openalex\_topic\_subfield\_mapping.csv} & \texttt{684146cbdd5747d6\ldots} \\
 \texttt{scinet\_318\_subfields\_features.csv} & \texttt{5fdfecbfd67e0fa9\ldots} \\
+\texttt{sources\_journals\_compact.csv.gz} & \texttt{f9383ccaa08ce0d3\ldots} \\
+\texttt{universes\_6\_subfield\_panel.csv.gz} & \texttt{bcc8a263b060672a\ldots} \\
 \texttt{openalex\_318\_cwts\_core\_journals.csv} & \texttt{ea17b567840d8502\ldots} \\
 \texttt{pubmed\_rct\_pt\_check.csv} & \texttt{9b4419a4343e5a4f\ldots} \\
-\texttt{pubmed\_histories.csv.gz} & \texttt{7a290b70e7e1aa23\ldots} \\
-\texttt{aea\_trials.csv.gz} & \texttt{b358eb0d299efe60\ldots} \\
-\texttt{clinical\_trials.csv.gz} & \texttt{02f6f2c98b72ff90\ldots} \\
-\texttt{balanced\_journals\_min50.csv} & \texttt{7799dee6ebebd40e\ldots} \\
-\texttt{scinet\_vs\_ctgov\_clinical\_clock.csv} & \texttt{ac40ee14ea2c1c76\ldots} \\
 \end{longtable}
 \normalsize
 

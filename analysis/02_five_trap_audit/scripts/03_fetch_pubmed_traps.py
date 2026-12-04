@@ -1,4 +1,4 @@
-"""Trap 3 (query syntax) and Trap 4 (indexing lag) PubMed counts. Snapshot = run date (Dec 2026).
+"""T3 publication-type agreement and monthly tagging PubMed counts. Frozen snapshot 4 December 2026.
 Outputs out/pubmed_trap_yearly.csv and out/pubmed_trap_monthly.csv (long format)."""
 import os, sys, calendar
 import pandas as pd
@@ -47,7 +47,7 @@ for y in YEARS:
     print("year", y, flush=True)
 pd.DataFrame(rows).to_csv(os.path.join(OUT, "pubmed_trap_yearly.csv"), index=False)
 
-# monthly [edat] Jan 2024 .. Nov 2026: completeness of indexer-assigned [pt] and of MEDLINE indexing for recent months
+# monthly [edat] Jan 2024 .. Nov 2026: publication-type agreement and MEDLINE share
 mrows = []
 for y in (2024, 2025, 2026):
     for m in range(1, 13):

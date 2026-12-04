@@ -37,18 +37,14 @@ N = p.pivot_table(index=KEYS, columns="year", values="works_core", aggfunc="sum"
 # --- R: repositories, exact by topic ----------------------------------------------------------------
 r = pd.read_csv(f"{CACHE}/oql_repository_topic_year_2015_2025.csv")
 r["topic_id"] = r["topic id"].str.replace("T", "").astype(int)
+n_repo_raw = len(r)
 r = r.merge(mp[["topic_id"] + KEYS], on="topic_id", how="inner")
 R = r.pivot_table(index=KEYS, columns="year", values="count", aggfunc="sum").reindex(columns=YEARS).fillna(0)
-print("repository rows mapped:", len(r), " unmapped topics dropped")
+print(f"Repository crosswalk drops {n_repo_raw - len(r):,} of {n_repo_raw:,} rows")
 
 # --- journals: topic-share allocation ---------------------------------------------------------------
-recs = []
-for ln in open(f"{A2}/data_oa/sources_journals.jsonl"):
-    for s in json.loads(ln)["results"]:
-        cby = {c["year"]: c["works_count"] for c in s.get("counts_by_year") or []}
-        tops = [(int(t["id"].split("T")[-1]), t["count"]) for t in (s.get("topics") or [])]
-        recs.append(dict(id=s["id"], is_core=s.get("is_core"), **{f"w_{y}": cby.get(y, 0) for y in YEARS}, tops=tops))
-J = pd.DataFrame(recs).drop_duplicates("id").reset_index(drop=True)
+J = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/sources_journals_compact.csv.gz",
+                converters={"tops": json.loads}, keep_default_na=False)
 bal_ids = set(pd.read_csv(f"{A2}/balanced_journals_min50.csv").id)
 pre = J[[f"w_{y}" for y in range(2015, 2020)]].sum(axis=1)
 J["cls"] = np.where(J.id.isin(bal_ids), "Jbal", np.where(pre < 50, "Jnew", "Jold"))
@@ -143,7 +139,9 @@ cs.corr()["z"].to_csv(f"{OUT}/gradient_accounting_corr_z_share2022.csv")
 # ebook platform, other, unknown source) + J (journals = N - R - O, exact up to snapshot differences)
 o = pd.read_csv(f"{CACHE}/oql_othervenue_topic_2022_2025.csv")
 o["topic_id"] = o["topic id"].str.replace("T", "").astype(int)
-O = o.merge(mp[["topic_id"] + KEYS], on="topic_id").pivot_table(index=KEYS, columns="year", values="count", aggfunc="sum").reindex(index=idx, columns=[2022, 2025]).fillna(0)
+other_mapped = o.merge(mp[["topic_id"] + KEYS], on="topic_id")
+print(f"Other-venue crosswalk drops {len(o) - len(other_mapped):,} of {len(o):,} rows")
+O = other_mapped.pivot_table(index=KEYS, columns="year", values="count", aggfunc="sum").reindex(index=idx, columns=[2022, 2025]).fillna(0)
 Jx = N[[2022, 2025]] - R[[2022, 2025]] - O
 print("\nExact 2022/2025 totals: N", N[[2022, 2025]].sum().to_dict(), "R", R[[2022, 2025]].sum().to_dict(), "O", O.sum().to_dict(), "J", Jx.sum().to_dict())
 print("negative J cells:", int((Jx < 0).sum().sum()))
@@ -156,6 +154,10 @@ ex = {"TOTAL": 100 * (N.loc[ok, 2025] - base) / base / 3,
 jb = comp["Jbal"]
 ex["J_balanced_alloc"] = 100 * (jb.loc[ok, 2025] - jb.loc[ok, 2022]) / base / 3
 ex["J_nonbalanced_exact_minus_alloc"] = ex["J_journals_exact"] - ex["J_balanced_alloc"]
+# Change only the annual scaling of the journal counts, holding the denominator and support fixed.
+raw_balanced_growth = jb.loc[ok, 2025] / scale[2025] - jb.loc[ok, 2022] / scale[2022]
+ex["J_balanced_alloc_unscaled"] = 100 * raw_balanced_growth / base / 3
+ex["J_nonbalanced_residual_unscaled"] = ex["J_journals_exact"] - ex["J_balanced_alloc_unscaled"]
 erows = []
 for fe in ["domain", "field"]:
     for k, y in ex.items():

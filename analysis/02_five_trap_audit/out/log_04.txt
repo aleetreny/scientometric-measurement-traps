@@ -10,7 +10,7 @@
        2023        14129                  336.0              603.00                6236           0.306      560.0          0.373          0.575                       817.0               1431
        2024        11804                  254.5              450.25               10473           0.470      721.0          0.350          0.504                         NaN               1066
        2025         8389                  168.0              279.00               15735           0.652        NaN          0.305          0.375                         NaN                700
-{'pooled_completed_only_n': 151760, 'pooled_completed_only_median': np.float64(432.0), 'pooled_completed_q25': np.float64(189.0), 'pooled_completed_q75': np.float64(860.0), 'pooled_km_median_2015_25': np.float64(630.0), 'km_2015_18_median': np.float64(619.0), 'km_p_done_365_pooled': np.float64(0.3417221688877168), 'km_p_done_730_pooled': np.float64(0.5519735294453276)}
+{'pooled_completed_only_n': 151760, 'pooled_completed_only_median': np.float64(432.0), 'pooled_completed_q25': np.float64(189.0), 'pooled_completed_q75': np.float64(860.0), 'pooled_km_median_2015_25': np.float64(630.0), 'km_2015_18_median': np.float64(619.0), 'km_p_done_365_pooled': np.float64(0.3417221688877168), 'km_p_done_730_pooled': np.float64(0.5519735294453276), 'completed_only_median_2015_25': np.float64(432.0), 'completed_only_median_2015_17': np.float64(608.0), 'km_median_2015_17': np.float64(634.0)}
 Naive completed-only median 2016-19 starts 581 d vs 2023-25 starts 253 d -> spurious 56% 'acceleration'
 
 received->Entrez lag by receipt year (sampled by publication year; recent receipt years are truncated):
@@ -30,6 +30,10 @@ ry
 2024  4565.0   203.0  119.0    14.0   119.0   177.0   254.0   364.0   972.0
 2025  4548.0   189.0   96.0     3.0   120.0   173.0   243.0   323.0   658.0
 2026  1786.0   140.0   62.0     4.0    93.0   135.0   185.0   225.0   324.0
+Editorial lag sensitivity by journal (at least 30 observed receipts):
+          at6      at12
+min  0.089844  0.617188
+max  0.981273  1.000000
 
 Completeness of a received-date series at snapshot (reference receipts 2018-21, n=17397):
   months_before_snapshot  share_of_eventual_records_visible

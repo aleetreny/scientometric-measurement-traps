@@ -15,7 +15,8 @@ def _ipv4_only(*args, **kwargs):
     return [r for r in res if r[0] == socket.AF_INET] or res
 socket.getaddrinfo = _ipv4_only
 
-OUT_DIR = Path("/Users/alejandrotreny/Proyectos/science-waits/manuscript_nhb/data")
+OUT_DIR = Path(__file__).resolve().parent / "acquisition"
+OUT_DIR.mkdir(exist_ok=True)
 CACHE = OUT_DIR / "pubmed_rct_pt_cache.json"
 CSV_OUT = OUT_DIR / "pubmed_rct_pt_check.csv"
 
@@ -43,7 +44,7 @@ def esearch_count(term, year):
     )
     for attempt in range(5):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "science-waits-nhb/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "bibliometric-measurement-audit/1.0"})
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 return int(data["esearchresult"]["count"])

@@ -41,13 +41,8 @@ print(CL.round(4).to_string(index=False))
 # (b) specification curve on balanced construction (journal level, post-pre)
 mp = pd.read_csv(os.path.join(ROOT, "data", "inputs", "05_direction_of_science", "openalex_topic_subfield_mapping.csv")).merge(feats[KEYS + ["physical_deployment_paper_hw"]], on=KEYS)
 tmap = mp.set_index("topic_id")
-recs = []
-for ln in open(f"{A2}/data_oa/sources_journals.jsonl"):
-    for s in json.loads(ln)["results"]:
-        cby = {c["year"]: c["works_count"] for c in s.get("counts_by_year") or []}
-        tops = [(int(t["id"].split("T")[-1]), t["count"]) for t in (s.get("topics") or [])]
-        recs.append(dict(id=s["id"], **{f"w_{y}": cby.get(y, 0) for y in YEARS}, tops=tops))
-J = pd.DataFrame(recs).drop_duplicates("id").reset_index(drop=True)
+J = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/sources_journals_compact.csv.gz",
+                converters={"tops": json.loads}, keep_default_na=False)
 ph, dom, fld = [], [], []
 for t in J.tops:
     tt = [(tid, c) for tid, c in t if tid in tmap.index]; tot = sum(c for _, c in tt)

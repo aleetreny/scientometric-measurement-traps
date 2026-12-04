@@ -9,14 +9,8 @@ mp = pd.read_csv(os.path.join(ROOT, "data", "inputs", "05_direction_of_science",
 f = pd.read_csv(FEATS)[KEYS + ["physical_deployment_paper_hw", "medium_materials_paper_hw", "log_wait_paper_hw", "medium_people_paper_hw"]]
 mp = mp.merge(f, on=KEYS)
 tmap = mp.set_index("topic_id")
-recs = []
-for ln in open("data_oa/sources_journals.jsonl"):
-    for s in json.loads(ln)["results"]:
-        cby = {c["year"]: c["works_count"] for c in s.get("counts_by_year") or []}
-        tops = [(int(t["id"].split("T")[-1]), t["count"]) for t in (s.get("topics") or [])]
-        recs.append(dict(id=s["id"], name=s["display_name"], is_core=s.get("is_core"), doaj=s.get("is_in_doaj"), country=s.get("country_code"),
-                         publisher=s.get("host_organization_name"), **{f"w_{y}": cby.get(y, 0) for y in YEARS}, tops=tops))
-J = pd.DataFrame(recs).drop_duplicates("id")
+J = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/sources_journals_compact.csv.gz",
+                converters={"tops": json.loads}, keep_default_na=False)
 print("journals fetched:", len(J))
 # topic profile
 prof = []
@@ -67,7 +61,7 @@ for lab, (mw, ra) in specs.items():
             yrows.append(dict(sample=lab, fe=fe, year=f"{y-1}->{y}", b=r.params["z_phys"], lo=lo, hi=hi, p=r.pvalues["z_phys"],
                               agg_growth=100 * (B[f"w_{y}"].sum() / B[f"w_{y-1}"].sum() - 1)))
     if lab == "balanced_min50_stable3x":
-        B.drop(columns=["tops"]).to_csv("balanced_journals_min50.csv", index=False)
+        B.drop(columns=["tops"]).to_csv(os.path.join(HERE, "balanced_journals_min50.csv"), index=False)
         # (B) subfield-level reaggregation
         Pm = P[P.id.isin(B.id)].merge(B[["id"] + [f"w_{y}" for y in YEARS]], on="id")
         S = Pm.assign(**{f"n_{y}": Pm.share * Pm[f"w_{y}"] for y in YEARS}).groupby(KEYS)[[f"n_{y}" for y in YEARS]].sum().reset_index()
@@ -82,8 +76,8 @@ for lab, (mw, ra) in specs.items():
             for fe in ["domain", "field"]:
                 r = smf.ols(f"{dep} ~ z{ctl} + C({fe})", S).fit(cov_type="HC3"); lo, hi = r.conf_int().loc["z"]
                 rows.append(dict(sample="SUBFIELD re-agg of balanced_min50", n=int(r.nobs), treat="z_phys", dep=dep + ctl, fe=fe, wls=False, b=r.params["z"], lo=lo, hi=hi, p=r.pvalues["z"]))
-R = pd.DataFrame(rows); R.to_csv("balanced_journal_results.csv", index=False)
-Y = pd.DataFrame(yrows); Y.to_csv("balanced_journal_yearly_slopes.csv", index=False)
+R = pd.DataFrame(rows); R.to_csv(os.path.join(HERE, "balanced_journal_results.csv"), index=False)
+Y = pd.DataFrame(yrows); Y.to_csv(os.path.join(HERE, "balanced_journal_yearly_slopes.csv"), index=False)
 pd.set_option("display.width", 250)
 R["s"] = R.b.round(2).astype(str) + " [" + R.lo.round(2).astype(str) + "," + R.hi.round(2).astype(str) + "] p=" + R.p.round(3).astype(str)
 print(R[(R.treat == "z_phys") & (~R.wls)].pivot_table(index=["sample", "dep"], columns="fe", values="s", aggfunc="first").to_string())

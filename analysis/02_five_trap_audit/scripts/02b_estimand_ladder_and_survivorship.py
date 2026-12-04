@@ -24,13 +24,8 @@ core.columns = [int(c.split("_")[-1]) for c in core.columns]
 r = pd.read_csv(f"{CACHE}/oql_repository_topic_year_2015_2025.csv"); r["topic_id"] = r["topic id"].str.replace("T", "").astype(int)
 R = r.merge(mp[["topic_id"] + KEYS], on="topic_id").pivot_table(index=KEYS, columns="year", values="count", aggfunc="sum").reindex(index=N.index, columns=YEARS).fillna(0)
 
-recs = []
-for ln in open(f"{A2}/data_oa/sources_journals.jsonl"):
-    for s in json.loads(ln)["results"]:
-        cby = {c["year"]: c["works_count"] for c in s.get("counts_by_year") or []}
-        tops = [(int(t["id"].split("T")[-1]), t["count"]) for t in (s.get("topics") or [])]
-        recs.append(dict(id=s["id"], **{f"w_{y}": cby.get(y, 0) for y in YEARS}, tops=tops))
-J = pd.DataFrame(recs).drop_duplicates("id").reset_index(drop=True)
+J = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/sources_journals_compact.csv.gz",
+                converters={"tops": json.loads}, keep_default_na=False)
 alloc = []
 for i, row in J.iterrows():
     tt = [(t, c) for t, c in row.tops if t in tmap.index]; tot = sum(c for _, c in tt)
@@ -46,12 +41,12 @@ def reagg(mask):
 
 
 W = J[[f"w_{y}" for y in YEARS]].values
-bal_agent2 = J.id.isin(set(pd.read_csv(f"{A2}/balanced_journals_min50.csv").id)).values
+balanced_ids_mask = J.id.isin(set(pd.read_csv(f"{A2}/balanced_journals_min50.csv").id)).values
 pre_only = (J[[f"w_{y}" for y in range(2015, 2023)]].min(axis=1) >= 50) & \
            (J.w_2019 / J.w_2015).between(1 / 3, 3) & (J.w_2022 / J.w_2019).between(1 / 3, 3)
 pre_only = pre_only.values
 all_large = np.ones(len(J), bool)
-print("balanced (balanced-panel, survive to 2025):", bal_agent2.sum(), "| balanced on 2015-22 only:", pre_only.sum(),
+print("balanced (balanced-panel, survive to 2025):", balanced_ids_mask.sum(), "| balanced on 2015-22 only:", pre_only.sum(),
       "| of which shrink below 50 in some 2023-25 year:", (pre_only & ~(J[[f"w_{y}" for y in (2023, 2024, 2025)]].min(axis=1) >= 50).values).sum())
 
 UNIV = {
@@ -60,7 +55,7 @@ UNIV = {
     "3 large journals (>1000 works), allocated": reagg(all_large),
     "4 CWTS-core articles (is_core, type:article)": core.reindex(N.index),
     "5 balanced on 2015-22 only (exits allowed)": reagg(pre_only),
-    "6 balanced balanced-panel (survive to 2025)": reagg(bal_agent2),
+    "6 balanced journals (through 2025)": reagg(balanced_ids_mask),
 }
 zraw = feats.physical_deployment_paper_hw.reindex(N.index)
 rows = []

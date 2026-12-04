@@ -8,6 +8,7 @@ import os
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
+from scipy.stats import t
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -60,3 +61,45 @@ for _, r in res.iterrows():
     assert abs(ref.b.iloc[0] - r.b) < 1e-9, (r.universe, r.spec, ref.b.iloc[0], r.b)
 res.to_csv(f"{OUT}/estimand_ladder_clustered.csv", index=False)
 print(res[res.spec == "principal"][["universe", "n", "b", "se_hc3", "p_hc3", "se_field_cluster", "p_field_cluster"]].round(4).to_string(index=False))
+
+# Matched subfields, with a common standardisation in each comparison.
+panel = {name.split()[0]: grp.set_index(KEYS)[YCOLS].astype(float)
+         for name, grp in up.groupby("universe")}
+paired_rows = []
+for left, right, spec in [("1", "6", "placebo"), ("1", "6", "principal"), ("5", "6", "principal")]:
+    a, b = panel[left].align(panel[right], join="inner", axis=0)
+    zraw = feats.physical_deployment_paper_hw.reindex(a.index)
+    ok = a.ge(20).all(axis=1) & b.ge(20).all(axis=1) & zraw.notna()
+    z = (zraw[ok] - zraw[ok].mean()) / zraw[ok].std()
+    groups = z.index.get_level_values("field")
+
+    def sample(counts):
+        log = np.log(counts.loc[ok])
+        return pd.DataFrame(dict(z=z, gpre=25 * (log["2019"] - log["2015"]),
+                                 gcov=100 / 3 * (log["2022"] - log["2019"]),
+                                 gpost=100 / 3 * (log["2025"] - log["2022"]))).reset_index()
+
+    da, db = sample(a), sample(b)
+    if spec == "placebo":
+        da["difference"] = da.gpre - db.gpre
+        fit = smf.ols("difference ~ z + C(domain)", da).fit(
+            cov_type="cluster", cov_kwds={"groups": groups})
+        term = "z"
+        slope_left = smf.ols("gpre ~ z + C(domain)", da).fit().params.z
+        slope_right = smf.ols("gpre ~ z + C(domain)", db).fit().params.z
+    else:
+        stacked = pd.concat([db.assign(left=0), da.assign(left=1)])
+        fit = smf.ols("gpost ~ left * (z + gpre + gcov + C(domain))", stacked).fit(
+            cov_type="cluster", cov_kwds={"groups": stacked.field})
+        term = "left:z"
+        slope_right = fit.params.z
+        slope_left = slope_right + fit.params[term]
+    delta, se = fit.params[term], fit.bse[term]
+    crit = t.ppf(.975, groups.nunique() - 1)
+    paired_rows.append(dict(left=left, right=right, spec=spec, n=len(z),
+                            b_left=slope_left, b_right=slope_right, delta=delta, se=se,
+                            p_normal=fit.pvalues[term], p_t=2 * t.sf(abs(delta / se), groups.nunique() - 1),
+                            lo_t=delta - crit * se, hi_t=delta + crit * se))
+paired = pd.DataFrame(paired_rows)
+paired.to_csv(f"{OUT}/estimand_ladder_paired_common_support.csv", index=False)
+print(paired.round(4).to_string(index=False))

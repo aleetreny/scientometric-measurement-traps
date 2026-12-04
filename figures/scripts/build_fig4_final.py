@@ -60,16 +60,19 @@ spec = [("broad_tiab", S.OI_ORANGE), ("rct_tiab_phrase", S.ARTEFACT), ("rct_pt",
 for col, c in spec:
     axA.plot(yrs, idx[col].values, color=c, lw=1.3, zorder=3)
     axA.plot(2022, idx.loc[2022, col], "o", ms=3.4, mfc=c, mec="white", mew=0.5, zorder=4)
-axA.text(2025.4, idx.loc[2025, "rct_tiab_phrase"] + 0.04,
-         f"Phrase [tiab]\n+{g_ph * 100:.0f}% by 2022", va="center", ha="left", fontsize=S.FS_ANNOT,
-         color=S.ARTEFACT_TXT, fontweight="bold", linespacing=1.1)
-axA.text(2025.4, idx.loc[2025, "broad_tiab"] - 0.20, "Broad [tiab]\n+58% by 2022", va="center", ha="left",
-         fontsize=S.FS_ANNOT, color=ORANGE_TXT, linespacing=1.1)
-axA.text(2025.4, idx.loc[2025, "rct_pt"] - 0.02, f"RCT [pt]\n{m}{abs(g_pt) * 100:.1f}% by 2022", va="center",
-         ha="left", fontsize=S.FS_ANNOT, color=S.STABLE_TXT, fontweight="bold", linespacing=1.1)
-axA.text(2016, 2.22, f"Phrase recall\nof [pt]: {rec16:.2f} (2016)\n{S.ARROW} {rec25:.2f} (2025)", va="top",
-         ha="left", fontsize=S.FS_ANNOT, color=S.INK2, linespacing=1.15,
-         bbox=dict(fc="white", ec="none", pad=1.0))
+for col, label, color, dy in [
+    ("rct_tiab_phrase", "Phrase [tiab]", S.ARTEFACT_TXT, 0.04),
+    ("broad_tiab", "Broad [tiab]", ORANGE_TXT, -0.07),
+    ("rct_pt", "RCT [pt]", S.STABLE_TXT, -.02),
+]:
+    axA.text(2025.4, idx.loc[2025, col] + dy, label, va="center", ha="left",
+             fontsize=S.FS_ANNOT, color=color)
+late = idx.loc[2025] / idx.loc[2022] - 1
+axA.text(2016.0, 2.26, "Phrase / [pt] growth\n"
+         f"2016–22  {g_ph:+.1%} / {g_pt:+.1%}\n"
+         f"2022–25  {late.rct_tiab_phrase:+.1%} / {late.rct_pt:+.1%}".replace("-", m),
+         ha="left", va="top", fontsize=S.FS_ANNOT, color=S.INK,
+         bbox=dict(fc="white", ec="none", pad=1))
 axA.set_xlim(2015.6, 2025.4)
 axA.set_xticks([2016, 2019, 2022, 2025])
 axA.set_ylim(0.8, 2.3)
@@ -97,7 +100,7 @@ axB.text(lab_x, mo.pt_completeness_phrase.iloc[-1] - 0.025, f"[pt] among\nphrase
 axB.text(lab_x, mo.pt_completeness_broad.iloc[-1] - 0.075, f"[pt] among\nbroad hits {mo.pt_completeness_broad.iloc[-1]:.2f}",
          va="center", ha="left", fontsize=S.FS_ANNOT, color=S.ARTEFACT_TXT, fontweight="bold", linespacing=1.1)
 axB.text(0, mature - 0.035, f"2024 level {mature:.2f}", va="top", ha="left", fontsize=S.FS_ANNOT, color=S.INK2)
-axB.text(t[-6] - 0.2, 0.72, f"Last 6 months\n{ratio:.2f} of 2024", va="top", ha="right", fontsize=S.FS_ANNOT,
+axB.text(t[-6] - 0.2, 0.72, f"Broad hits tagged [pt]\nJun–Nov: {ratio:.2f} of 2024", va="top", ha="right", fontsize=S.FS_ANNOT,
          color=S.INK, linespacing=1.1)
 axB.set_xlim(-0.8, t[-1] + 0.8)
 ticks = [0, 12, 24, 34]
@@ -111,8 +114,8 @@ axB.set_xlabel("Entrez month [edat]")
 S.clean_ax(axB, grid="y")
 
 fig.canvas.draw()
-S.panel_letter(fig, axA, "a", "Recall drift manufactures a trend (D3a, D3b)")
-S.panel_letter(fig, axB, "b", "Indexing lag at the right edge (D3c)")
+S.panel_letter(fig, axA, "a", "Phrase and publication-type counts (D3a, D3b)")
+S.panel_letter(fig, axB, "b", "Monthly tagging shares (D3c)")
 
 paths = S.save(fig, STEM, formats=("png", "pdf", "eps"))
 print("\n".join(paths))

@@ -1,4 +1,4 @@
-balanced (Agent2, survive to 2025): 7802 | balanced on 2015-22 only: 8715 | of which shrink below 50 in some 2023-25 year: 913
+balanced (balanced-panel, survive to 2025): 7802 | balanced on 2015-22 only: 8715 | of which shrink below 50 in some 2023-25 year: 913
 
 === FE = domain ===
 spec                                                             2024->25                     post-pre          pre placebo 2015-19 principal g_post|g_pre+g_covid (the -2.16 spec)
@@ -8,7 +8,7 @@ universe
 3 large journals (>1000 works), allocated     +1.43 [+0.35,+2.51] p=0.009  +0.04 [-1.53,+1.62] p=0.957  +0.01 [-1.13,+1.15] p=0.984                     +0.24 [-0.65,+1.14] p=0.598
 4 CWTS-core articles (is_core, type:article)  -1.02 [-2.36,+0.31] p=0.134  -0.07 [-0.90,+0.77] p=0.874  -0.34 [-1.07,+0.40] p=0.368                     -0.49 [-1.32,+0.34] p=0.251
 5 balanced on 2015-22 only (exits allowed)    +1.10 [+0.05,+2.16] p=0.040  +1.01 [+0.39,+1.63] p=0.001  -0.40 [-0.77,-0.04] p=0.030                     +0.91 [+0.35,+1.46] p=0.001
-6 balanced Agent2 (survive to 2025)           +1.34 [+0.31,+2.36] p=0.011  +1.07 [+0.46,+1.68] p=0.001  -0.49 [-0.88,-0.11] p=0.011                     +0.87 [+0.33,+1.40] p=0.001
+6 balanced journals (through 2025)            +1.34 [+0.31,+2.36] p=0.011  +1.07 [+0.46,+1.68] p=0.001  -0.49 [-0.88,-0.11] p=0.011                     +0.87 [+0.33,+1.40] p=0.001
 
 === FE = field ===
 spec                                                             2024->25                     post-pre          pre placebo 2015-19 principal g_post|g_pre+g_covid (the -2.16 spec)
@@ -18,7 +18,7 @@ universe
 3 large journals (>1000 works), allocated     -0.63 [-2.38,+1.11] p=0.476  -0.02 [-2.26,+2.23] p=0.989  -0.34 [-2.01,+1.34] p=0.693                     -0.30 [-1.71,+1.11] p=0.673
 4 CWTS-core articles (is_core, type:article)  -1.77 [-3.70,+0.16] p=0.073  -0.74 [-2.23,+0.75] p=0.331  -0.18 [-1.50,+1.14] p=0.791                     -1.13 [-2.48,+0.23] p=0.102
 5 balanced on 2015-22 only (exits allowed)    -0.38 [-2.22,+1.46] p=0.685  +0.53 [-0.53,+1.59] p=0.324  -0.40 [-0.89,+0.10] p=0.115                     +0.27 [-0.69,+1.22] p=0.582
-6 balanced Agent2 (survive to 2025)           -0.13 [-1.84,+1.58] p=0.884  +0.68 [-0.37,+1.73] p=0.205  -0.46 [-0.97,+0.04] p=0.072                     +0.28 [-0.63,+1.20] p=0.545
+6 balanced journals (through 2025)            -0.13 [-1.84,+1.58] p=0.884  +0.68 [-0.37,+1.73] p=0.205  -0.46 [-0.97,+0.04] p=0.072                     +0.28 [-0.63,+1.20] p=0.545
                                                 n    works_2025
 universe                                                       
 1 all-venue (manuscript)                      318  8.249090e+06
@@ -26,4 +26,4 @@ universe
 3 large journals (>1000 works), allocated     315  5.092782e+06
 4 CWTS-core articles (is_core, type:article)  315  3.362658e+06
 5 balanced on 2015-22 only (exits allowed)    314  2.557039e+06
-6 balanced Agent2 (survive to 2025)           314  2.516220e+06
+6 balanced journals (through 2025)            314  2.516220e+06

@@ -49,15 +49,15 @@ T1_ROWS = [
     ("OpenAlex CWTS-core articles", "2 Dec 2026",
      "\\texttt{type:article}, \\texttt{primary\\_location.\\allowbreak source.\\allowbreak is\\_core:true}, 2015--2025",
      "Core corpus; pulled works excluded", "315 subfields; 3.36\\,M works in 2025", "T1"),
-    ("OpenAlex balanced journal panel", "2 Dec 2026",
+    ("OpenAlex balanced journal panel", "3--4 Dec 2026",
      "Journal records (\\texttt{counts\\_by\\_year}); $\\geq$50 works in every year 2015--2025; 2019/2015 and 2022/2019 volume ratios within [1/3, 3]",
-     "Core corpus", "7,802 journals; 2.52\\,M works in 2025", "T1"),
+     "Source endpoint scope", "7,802 journals; 2.52\\,M works in 2025", "T1"),
     ("OpenAlex OQL exports", "4 Dec 2026",
-     "Repository works by topic and year, 2015--2025; conference, book-series and unsourced works by topic, 2022 and 2025",
-     "Core corpus; OQL text archived with each export", "48,175 topic-year rows (repositories)", "T1"),
+     "Repository works by topic and year, 2015--2025; other non-journal venue works by topic, 2022 and 2025",
+     "Core corpus; other-venue query text unavailable", "48,175 topic-year rows (repositories)", "T1"),
     ("OpenAlex yearly totals", "4 Dec 2026",
-     "Articles, preprints and conference papers by year and source type, 2015--2026",
-     "Core corpus, pulled excluded; and all corpora with pulled works included", "12 years $\\times$ 6 source types", "T1, T2"),
+     "Articles, preprints and conference papers by year, 2015--2026; separate core-only export by source type",
+     "Core corpus, pulled excluded; and all corpora with pulled works included", "12 years; 6 labels in the source-type export", "T1, T2"),
     ("OpenAlex concept counts", "4 Dec 2026",
      "Title-abstract counts of NHANES, Mendelian randomisation, Global Burden of Disease, FAERS, UK Biobank and `delve', article or review, 2016--2025",
      "Core corpus", "6 series $\\times$ 10 years", "T1"),
@@ -66,10 +66,10 @@ T1_ROWS = [
      "Full PubMed; MEDLINE subset flagged", "Yearly and monthly counts", "T1, T3"),
     ("PubMed editorial histories", "2 Dec 2026",
      "Received, accepted and Entrez dates for articles in 28 journals, publication years 2016--2026",
-     "Sampled within journal and year", "48,458 records", "T5"),
+     "Sampled within journal and year", "48,458 sampled; 45,400 eligible", "T4, T5"),
     ("ClinicalTrials.gov", "2 Dec 2026",
      "Registrations with a valid start date, 2015--2025 starts; start to primary completion",
-     "Withdrawn studies excluded; ongoing studies censored at the snapshot", "279,219 registrations; 151,760 completed", "T4, T5"),
+     "Withdrawn studies excluded; ongoing studies censored at the snapshot", "279,219 raw; 241,064 valid nonwithdrawn; 195,531 in KM", "T4, T5"),
     ("AEA RCT Registry", "2 Dec 2026",
      "Registered economics trials with start and end dates (field and digital interventions)",
      "Completed records with both dates", "549 records", "T4"),
@@ -82,6 +82,7 @@ T1_ROWS = [
 def table1():
     head = r"""\begin{landscape}\singlespacing
 \centering
+\captionsetup{hypcap=false}
 \captionof{table}{Data sources, snapshot dates, queries and corpus flags.}
 \label{tab:data}
 \footnotesize
@@ -97,7 +98,7 @@ Source & Snapshot & Query or filter & Corpus and flags & Unit and size & Traps \
 \end{tabularx}
 \par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
-\textit{Note.} Query strings for the PubMed filters are given in Section 2.6. All OpenAlex counts refer to frozen extracts whose query text and SHA-256 checksums are in the data deposit. The 222,170 registry clock records comprise 151,760 ClinicalTrials.gov primary completions, 30,754 ClinicalTrials.gov results postings, 549 AEA trials and 39,107 PubMed submission-to-acceptance intervals.
+\textit{Note.} Query strings for the PubMed filters are given in Section 2.6. All OpenAlex counts refer to frozen extracts with SHA-256 checksums and query text where available in the replication package. The 195,531 Kaplan--Meier observations include 151,760 actual primary completions and 43,771 eligible ongoing trials. Of the eligible editorial histories, 40,099 have a receipt date and 40,937 have an acceptance date.
 \end{minipage}
 \end{landscape}
 """
@@ -105,86 +106,40 @@ Source & Snapshot & Query or filter & Corpus and flags & Unit and size & Traps \
 
 
 # =============================================================== Table 2
-def clean_value(v):
-    v = str(v).replace("->", "$\\to$").replace("-", M).replace("+", "+")
-    v = v.replace("$$\\to$$", "$\\to$")
-    return v.replace(",", ", ").replace(",  ", ", ")
+def scorecard_tex(value):
+    import re
 
-
-T2_TEXT = {
-    # (diagnostic_id, role) -> (short diagnostic, case, threshold, observed)
-    ("D1a", "trap case"): ("Fixed-venue replication of a gradient", "OpenAlex physical-deployment gradient, 2022--25",
-                           "Same sign, overlapping 95\\% CIs", f"{M}2.17 [{M}3.19, {M}1.14] vs +0.87 [+0.33, +1.40]"),
-    ("D1a", "negative control"): ("Fixed-venue replication, pre-AI window", "Same gradient, 2015--19 placebo",
-                                  "Same sign, overlapping 95\\% CIs", f"+0.30 [{M}0.34, +0.94] vs {M}0.49 [{M}0.88, {M}0.11]"),
-    ("D1b", "trap case"): ("Gradient accounting, share of slope from stable venues", "OpenAlex gradient, 2022--25",
-                           "$\\geq$ 0.5", f"{M}0.46"),
-    ("D1c", "trap case"): ("Source-type wave detector", "OpenAlex repository works, 2025 $\\to$ 2026",
-                           "$<$ +25\\% per year", "1,085,801 $\\to$ 2,098,075 (+93\\%)"),
-    ("D1d", "replication"): ("Cross-database replication of counts", None, "$|$fold ratio $-$ 1$|$ $<$ 0.15", None),
-    ("D1e", "trap case"): ("Cross-database replication of shares", "Five open-dataset share folds, 2022--25",
-                           "$|$fold ratio $-$ 1$|$ $<$ 0.15", "0.295 (maximum)"),
-    ("D2a", "trap case"): ("Corpus-definition sensitivity of growth", "OpenAlex global growth, 2024 $\\to$ 2025",
-                           "$|$difference$|$ $<$ 1 pp", "+16.7\\% (core) vs +11.3\\% (all corpora)"),
-    ("D3a", "trap case"): ("Recall of a text filter against an indexed gold standard",
-                           "Phrase \\texttt{[tiab]} vs RCT \\texttt{[pt]}", "Recall $\\geq$ 0.8", "0.24 / 0.31 / 0.35 (2016 / 2022 / 2025)"),
-    ("D3b", "trap case"): ("Recall drift over the comparison window", "Same, 2016 $\\to$ 2025", "$|$drift$|$ $<$ 3 pp",
-                           "+11.6 pp"),
-    ("D3c", "trap case"): ("Completeness of indexer-assigned fields, recent months",
-                           "RCT \\texttt{[pt]} among broad \\texttt{[tiab]} hits, Jun--Nov 2026", "$\\geq$ 0.95 of the mature level",
-                           "0.58"),
-    ("D4a", "trap case"): ("Level calibration (median truth / median proxy)", "SciNet wait vs CT.gov KM, 16 subfields",
-                           "Within [0.5, 2]", "20.6"),
-    ("D4b", "trap case"): ("Scale fidelity (elasticity of log proxy on log truth)", "Same", "95\\% CI within [0.5, 2]",
-                           f"0.31 [{M}0.01, 0.56]"),
-    ("D4c", "trap case"): ("Rank validity (Pearson $r$, log scale)", "SciNet \\texttt{log\\_wait\\_paper\\_hw} vs CT.gov KM, 16 subfields",
-                           "Lower 95\\% bound $\\geq$ 0.5", "0.57 [0.01, 0.83]"),
-    ("D4d", "trap case"): ("Sign stability with the treatment across strata", "$r$(wait, physical deployment) within six domains",
-                           "No sign reversal", f"{M}0.42 to +0.77"),
-    ("D5a", "trap case"): ("Completed-only vs Kaplan--Meier median", "CT.gov start to primary completion, 2015--25 pooled",
-                           "Ratio within [0.9, 1.1]", "432 vs 630 days"),
-    ("D5a", "negative control"): ("Completed-only vs Kaplan--Meier median, mature cohorts", "CT.gov 2015--17 starts",
-                                  "Ratio within [0.9, 1.1]", "0.968"),
-    ("D5b", "trap case"): ("Cohort maturity (share censored)", "CT.gov 2023 / 2024 / 2025 starts", "$<$ 0.05",
-                           "0.31 / 0.47 / 0.65"),
-    ("D5c", "trap case"): ("Received-date completeness at the snapshot", "PubMed received dates, 28 journals",
-                           "$\\geq$ 0.95 at the last month analysed", "0.58 at 6 months; 0.94 at 12 months"),
-}
-TRAP_LABEL = {"T1": "T1 Coverage and composition drift", "T2": "T2 Snapshot and corpus drift",
-              "T3": "T3 Query-syntax recall drift and indexing lag", "T4": "T4 Proxy invalidity",
-              "T5": "T5 Right-censoring and index-date lag"}
+    value = tex_escape(value).replace("|", "$|$").replace(">=", r"$\geq$").replace("<", "$<$")
+    value = re.sub(r"(?<!\w)-(\d)", r"$-$\1", value)
+    return re.sub(r"(?<=\w)-(?=\d)", "--", value)
 
 
 def table2():
-    sc = pd.read_csv(f"{OUT6}/five_trap_scorecard_renumbered.csv")
-    assert len(sc) == 19 and (sc.verdict_short == "FAIL").sum() == 15
+    sc = pd.read_csv(f"{OUT6}/five_trap_scorecard.csv")
+    assert len(sc) == 19
     lines = []
     cur = None
-    for _, r in sc.iterrows():
-        if r.trap_id != cur:
-            if cur is not None:
+    for _, row in sc.iterrows():
+        if row.trap_id != cur:
+            if row.trap_id == "T5":
+                lines.append(r"\pagebreak[4]")
+            elif cur is not None:
                 lines.append(r"\addlinespace[3pt]")
-            lines.append(r"\multicolumn{6}{@{}l}{\textit{" + TRAP_LABEL[r.trap_id] + r"}} \\")
-            cur = r.trap_id
-        key = (r.diagnostic_id, r.role)
-        diag, case, thr, obs = T2_TEXT[key]
-        if r.diagnostic_id == "D1d":
-            if "delve" in r.case:
-                case, obs = "`delve' count decline, 2024 $\\to$ 2025", "0.49 vs 0.53"
-            else:
-                case, obs = "Five open-dataset count folds, 2022--25", "0.095 (maximum)"
-        verdict = r.verdict_short
-        if r.role == "negative control":
-            verdict += " (control)"
-        elif r.role == "replication":
-            verdict += " (replication)"
-        lines.append(f"{r.diagnostic_id} & {diag} & {case} & {thr} & {obs} & {verdict} \\\\")
+            lines.append(r"\multicolumn{6}{@{}l}{\textit{" + row.trap_id + " " + row.trap + r"}} \\*")
+            cur = row.trap_id
+        verdict = row.verdict_short
+        if row.role != "case":
+            role = "control" if row.role == "negative control" else row.role
+            verdict += f" ({role})"
+        cells = [row.diagnostic_id, row.diagnostic, row.case, row.threshold, row.value, verdict]
+        lines.append(" & ".join(map(scorecard_tex, cells)) + r" \\")
+    counts = sc.verdict_short.value_counts()
     head = r"""\begin{landscape}\singlespacing
 \footnotesize
 \renewcommand{\arraystretch}{1.1}
 \setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
-\caption{The Five-Trap Stress Test. Nineteen pre-declared diagnostics, ordered along the measurement pipeline, with thresholds and observed values.}\label{tab:stress}\\
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\caption{The Five-Trap Stress Test. 19 evaluations of 15 scored diagnostics, with explicitly specified thresholds.}\label{tab:stress}\\
 \toprule
 ID & Diagnostic & Case & Threshold & Observed & Verdict \\
 \midrule
@@ -201,7 +156,7 @@ ID & Diagnostic & Case & Threshold & Observed & Verdict \\
 \end{longtable}
 \vspace{-6pt}
 \noindent\begin{minipage}{\linewidth}\footnotesize
-\textit{Note.} FAIL means the trap is present in the case examined. Fifteen diagnostics fail; two negative controls (D1a on the pre-AI window, D5a on mature cohorts) and two cross-database replications (D1d) pass. Thresholds were fixed before the diagnostics were computed on the cases. D2b, a reporting checklist (snapshot date, corpus, pulled and parts flags, known upstream rule changes), is part of the protocol but is not scored. KM, Kaplan--Meier; CT.gov, ClinicalTrials.gov; pp, percentage points.
+\textit{Note.} """ + f"{counts.FAIL} evaluations fail and {counts.PASS} pass." + r""" D3a and D3b evaluate the level and drift of a single phrase-recall diagnostic. D2b is an unscored reporting checklist covering the snapshot date, corpus, pulled-work and component flags, and known upstream changes. KM, Kaplan--Meier.
 \end{minipage}
 \end{landscape}
 """
@@ -235,12 +190,12 @@ def table3():
 \caption{The same subfield-level specification estimated in six OpenAlex universes. Slope of growth on physical deployment (percentage points per year per standard deviation), domain fixed effects.}
 \label{tab:ladder}
 \footnotesize
-\setlength{\tabcolsep}{2.6pt}
+\setlength{\tabcolsep}{1.5pt}
 \begin{tabular}{@{}llllrrl@{}}
 \toprule
- & \multicolumn{3}{c}{Principal, $g_{\mathrm{post}} \mid g_{\mathrm{pre}}, g_{\mathrm{covid}}$} & Post & & Pre placebo \\
+ & \multicolumn{3}{c}{Principal, $g_{\mathrm{post}} \mid g_{\mathrm{pre}}, g_{\mathrm{covid}}$} & & & Pre placebo \\
 \cmidrule(lr){2-4}
-Universe (works 2025, M) & Slope [95\% CI] & SE HC3 ($P$) & SE field ($P$) & $-$pre & 2024--25 & 2015--19 ($P$) \\
+Universe (works 2025, M) & Slope [95\% CI] & SE HC3 ($P$) & SE field ($P$) & Post$-$pre & 2024--25 & 2015--19 ($P$) \\
 \midrule
 """
     foot = r"""
@@ -248,7 +203,7 @@ Universe (works 2025, M) & Slope [95\% CI] & SE HC3 ($P$) & SE field ($P$) & $-$
 \end{tabular}
 \par\smallskip
 \begin{minipage}{\textwidth}\footnotesize
-\textit{Note.} Estimates use the 314 to 318 subfields with at least 20 works in every year. $g$, annualised log growth (\%) over 2015--19 (pre), 2019--22 (covid) and 2022--25 (post). SE field, standard errors clustered on the 34 SciNet fields across all six universes. Post$-$pre, 2024--25 and placebo columns show HC3 point estimates. Universe 3 holds journals with more than 1,000 lifetime works; universe 5 is balanced on 2015--22 only and lets journals exit afterwards; universe 6 is the panel of 7,802 journals balanced through 2025. The balanced universes carry a negative pre-period placebo, so part of their positive post$-$pre contrast reverses a pre-trend; the principal specification conditions on $g_{\mathrm{pre}}$. With field fixed effects the balanced estimates fall to +0.27 and +0.28 (not significant) while the all-venue estimate stays negative ($-$1.91, $P$ = 0.022; Supplementary Table S3). The journal-level post$-$pre contrast on the balanced panel is """ + f"{num(jl.b)} (HC3 $P$ = {jl.p_hc3:.3f}; field-clustered $P$ = {jl.p_field_cluster:.3f})." + r"""
+\textit{Note.} Estimates use the 314 to 318 subfields with at least 20 works in every year. $g$, annualised log growth (\%) over 2015--19 (pre), 2019--22 (covid) and 2022--25 (post). Intervals are marginal 95\% HC3 intervals. Field SEs use 34 SciNet fields and the reported field $P$ values use a normal reference. Placebo $P$ values use HC3. Universe 3 holds journals with more than 1,000 lifetime works; universe 5 is balanced on 2015--22 only and lets journals exit afterwards; universe 6 is the panel of 7,802 journals balanced through 2025. The balanced universes carry a negative pre-period placebo, so part of their positive post$-$pre contrast reverses a pre-trend; the principal specification conditions on $g_{\mathrm{pre}}$. With field fixed effects the balanced estimates fall to +0.27 and +0.28 (not significant) while the all-venue estimate stays negative ($-$1.91, $P$ = 0.022; Supplementary Table S3). The journal-level post$-$pre contrast on the balanced panel is """ + f"{num(jl.b)} (HC3 $P$ = {jl.p_hc3:.3f}; field-clustered $P$ = {jl.p_field_cluster:.3f})." + r"""
 \end{minipage}
 \end{table}
 """

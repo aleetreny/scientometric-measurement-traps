@@ -8,15 +8,15 @@ import pandas as pd
 import numpy as np
 import statsmodels.formula.api as smf
 
-ROOT = "/Users/alejandrotreny/Proyectos/science-waits"
-SCINET_MAP = f"{ROOT}/_local/scinet/data/openalex_topic_subfield_mapping.csv"
-SCINET_FEATS = f"{ROOT}/research_data/05_direction_of_science/scinet_318_subfields_features.csv"
-OUT_DIR = f"{ROOT}/manuscript_nhb/data"
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCINET_MAP = os.path.join(HERE, "../05_direction_of_science/openalex_topic_subfield_mapping.csv")
+SCINET_FEATS = os.path.join(HERE, "../05_direction_of_science/scinet_318_subfields_features.csv")
+OUT_DIR = os.path.join(HERE, "acquisition")
 os.makedirs(OUT_DIR, exist_ok=True)
 CACHE_PATH = f"{OUT_DIR}/openalex_cwts_core_cache.jsonl"
 OUT_CSV = f"{OUT_DIR}/openalex_318_cwts_core_journals.csv"
 
-MAILTO = "research@science-waits.org"
+MAILTO = "alejandro.ortega.26@ucl.ac.uk"
 YEARS = list(range(2015, 2026))
 
 
@@ -65,7 +65,7 @@ class FastOpenAlex:
             try:
                 self.conn.request("GET", path, headers={
                     "Host": "api.openalex.org",
-                    "User-Agent": f"science-waits-nhb/2.0 (mailto:{MAILTO})",
+                    "User-Agent": f"bibliometric-measurement-audit/2.0 (mailto:{MAILTO})",
                     "Connection": "keep-alive",
                 })
                 r = self.conn.getresponse()

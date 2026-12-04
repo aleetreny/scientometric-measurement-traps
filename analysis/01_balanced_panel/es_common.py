@@ -1,6 +1,7 @@
 import os
 import pandas as pd, numpy as np
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 FEATS = f"{ROOT}/data/inputs/05_direction_of_science/scinet_318_subfields_features.csv"
 CORE = f"{ROOT}/data/inputs/manuscript_data/openalex_318_cwts_core_journals.csv"
 ALLV = f"{ROOT}/data/inputs/05_direction_of_science/openalex_318_subfields_panel_2015_2026.csv"

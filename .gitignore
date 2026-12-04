@@ -24,8 +24,5 @@ __pycache__/
 **/data_oa/
 **/data_ctgov/
 
-# Local working notes (never committed)
-AGENTS.md
-
-# Local working notes (never committed)
-**/agent*_findings.md
+# Live acquisition outputs
+**/acquisition/

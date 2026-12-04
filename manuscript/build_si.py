@@ -117,7 +117,7 @@ s2b = table("HC3 and field-clustered inference across all six universes (domain 
             ["Universe", "Specification", "Slope", "SE HC3", "$P$ HC3", "SE field", "$P$ field"], rows,
             note="All six subfield-level universes are computed from the self-contained panel deposited with the code.")
 parts.append(r"""\section{Field fixed effects and clustered inference}\label{sec:s2}
-Table~\ref{tab:s2} repeats the estimand ladder of main-text Table 3 with field instead of domain fixed effects. The all-venue estimate remains negative and significant, whereas the balanced estimates shrink towards zero; the sign reversal survives and the positive estimate does not. Table~\ref{tab:s2b} compares HC3 with field-clustered standard errors.
+Table~\ref{tab:s2} repeats the estimand ladder of main-text Table 3 with field instead of domain fixed effects. The all-venue estimate remains negative. The two balanced point estimates are small and positive, with intervals spanning both signs. Table~\ref{tab:s2b} compares HC3 with field-clustered standard errors. Reported field $P$ values use a normal reference with 34 clusters.
 """ + s2a + s2b)
 
 # ------------------------------------------------------------------ S3 shift-share
@@ -143,7 +143,7 @@ for comp in ["TOTAL", "R", "Jbal", "Jnew", "Jold", "X"]:
 s4a = table("Allocated decomposition of the all-venue slope by window (arithmetic growth, domain FE, HC3).", "tab:s4a",
             "@{}lllll@{}", ["Component", "2015--19", "2019--22", "2022--25", "2024$\\to$25"], rows,
             size=r"\scriptsize\setlength{\tabcolsep}{2.5pt}",
-            note="Journals are allocated to subfields by topic shares; repositories are exact. The exact 2022--25 decomposition in main-text Figure 2a separates conference, book-series and unsourced records exactly and treats all journals outside the balanced panel as one component.")
+            note="Journals are allocated to subfields by topic shares; the mapped repository and other-venue counts use the 4 December export. The four-way decomposition in main-text Figure 2a uses an outside-balanced residual absorbing coverage and allocation differences.")
 cz = pd.read_csv(f"{OUT6}/gradient_accounting_corr_z_share2022.csv", index_col=0)
 shares = pd.read_csv(f"{OUT6}/gradient_accounting_component_shares.csv", index_col=0)
 rows = [[lab[k], num(cz.loc[k, "z"]), f"{shares.loc[k, '2015'] * 100:.1f}", f"{shares.loc[k, '2022'] * 100:.1f}",
@@ -151,7 +151,7 @@ rows = [[lab[k], num(cz.loc[k, "z"]), f"{shares.loc[k, '2015'] * 100:.1f}", f"{s
 s4b = table("Correlation of the physical-deployment score with 2022 component shares, and component shares of all-venue output (\\%).",
             "tab:s4b", "@{}lrrrr@{}", ["Component", "$r$ with $z$", "2015", "2022", "2025"], rows)
 parts.append(r"""\section{Gradient accounting details}\label{sec:s4}
-Table~\ref{tab:s4a} gives the allocated decomposition for four windows. Before 2020 every component is close to zero. The negative 2022--25 and 2024--25 slopes come from repositories and from the residual of small journals, conference and unsourced records, while balanced journals contribute positively. Large journals first indexed after 2019 grow to a tenth of output but contribute little to the slope. Table~\ref{tab:s4b} shows why. The physical-deployment score correlates negatively with the share of output in repositories and in the residual, and positively with the share in balanced journals.
+Table~\ref{tab:s4a} gives the allocated decomposition for four windows. Before 2020 every component is close to zero. The negative 2022--25 and 2024--25 slopes come from repositories and from the residual of small journals, conference and unsourced records, while balanced journals contribute positively. Large journals with fewer than 50 works in 2015--19 account for about a tenth of 2025 output but contribute little to the slope. Table~\ref{tab:s4b} shows why. The physical-deployment score correlates negatively with the share of output in repositories and in the residual, and positively with the share in balanced journals.
 """ + s4a + s4b)
 
 # ------------------------------------------------------------------ S5 full specification curve
@@ -167,7 +167,7 @@ Table~\ref{tab:s5} lists every specification of main-text Figure 2c, ranked by e
 """ + table("All 72 balanced-panel specifications, ranked by estimate.", "tab:s5", "@{}rrllllrlll@{}",
             ["Rank", "Min.", "Stability", "Survive", "FE", "Weight", "Journals", "Slope", "95\\% CI", "$P$"], rows,
             size=r"\scriptsize", longt=True,
-            note="Min., minimum works per year; Stability, maximum ratio of 2019/2015 and 2022/2019 volumes; Survive, survival to 2025 required; Weight, square root of 2019 volume."))
+            note="Min., minimum works per year; Stability, maximum ratio of 2019/2015 and 2022/2019 volumes; Survive, annual volume threshold enforced through 2025; all specifications require positive counts in every year and winsorize the outcome at the 1st and 99th percentiles. Weight, square root of 2019 volume."))
 
 # ------------------------------------------------------------------ S6 proxy validity
 D = pd.read_csv(f"{A2}/scinet_vs_ctgov_clinical_clock.csv")
@@ -188,10 +188,10 @@ s6a = table("Clinical subfields used for proxy validation.", "tab:s6a", "@{}llrr
             ["SciNet subfield", "MeSH category", "KM median (d)", "SciNet wait (d)", "log\\_wait", "Ratio"], rows,
             size=r"\scriptsize", note="KM median, Kaplan--Meier median from start to primary completion on ClinicalTrials.gov. SciNet wait, \\texttt{wait\\_hours\\_paper\\_hw}/24. log\\_wait, \\texttt{log\\_wait\\_paper\\_hw}.")
 rev = pm.iloc[2]
-parts.append(r"""\section{Proxy validity: details and sensitivity}\label{sec:s6}
-Table~\ref{tab:s6a} lists the 16 matched subfields. Two SciNet quantities are involved. The rank-validity statistic of the main text uses \texttt{log\_wait\_paper\_hw}, the log waiting score that enters SciNet-based analyses, with Pearson $r$ = 0.57, bootstrap 95\% CI [0.01, 0.83], leave-one-out range """ + f"{min(loo):.2f} to {max(loo):.2f}" + r""". The level ratio (20.6) and the elasticity (0.31 [$-$0.01, 0.56]) require a clock in days and use \texttt{wait\_hours\_paper\_hw}/24, the hours-weighted arithmetic mean of the same task-level waits; on that variable the Pearson correlation of logs is 0.51. For transparency we also report the slope of \texttt{log\_wait\_paper\_hw} on the log registry clock, """ + f"{b_lw:.2f} [{num(lo_lw, sign=False)}, {hi_lw:.2f}]" + r""". It is larger than the elasticity in days because the log score averages logs across tasks, which compresses the long right tail of task waits differently; it is not directly comparable to an elasticity of durations, and its interval is wide. Under either variable the proxy fails the rank-validity diagnostic D4c, whose lower bound is below 0.5. The Spearman correlation is 0.37 [$-$0.22, 0.79], and 0.30 without oncology.
+parts.append(r"""\section{Waiting scores and trial durations}\label{sec:s6}
+Table~\ref{tab:s6a} lists the 16 matched subfields. Two SciNet quantities are involved. The Pearson association of the main text uses \texttt{log\_wait\_paper\_hw}, the log waiting score that enters SciNet-based analyses, with Pearson $r$ = 0.57, bootstrap 95\% CI [0.01, 0.83], leave-one-out range """ + f"{min(loo):.2f} to {max(loo):.2f}" + r""". The level ratio (20.6) and the elasticity (0.31 [$-$0.01, 0.56]) require a clock in days and use \texttt{wait\_hours\_paper\_hw}/24, the hours-weighted arithmetic mean of the same task-level waits; on that variable the Pearson correlation of logs is 0.51. For transparency we also report the slope of \texttt{log\_wait\_paper\_hw} on the log registry clock, """ + f"{b_lw:.2f} [{num(lo_lw, sign=False)}, {hi_lw:.2f}]" + r""". It is larger than the elasticity in days because the log score averages logs across tasks, which compresses the long right tail of task waits differently; it is not directly comparable to an elasticity of durations, and its interval is wide. The lower bound of the Pearson interval is below the D4c threshold of 0.5. The Spearman correlation is 0.37 [$-$0.22, 0.79], and 0.30 without oncology.
 
-A second, smaller comparison relates SciNet revision time to PubMed median intervals from receipt to acceptance in the """ + f"{int(rev.n)}" + r""" subfields with at least 30 sampled papers. The Spearman correlation is """ + num(rev.spearman) + r""", with the wrong sign, and the sample is too small to carry weight; it is consistent with the main result.
+A second, smaller comparison relates SciNet revision time to PubMed median intervals from receipt to acceptance in the """ + f"{int(rev.n)}" + r""" subfields with at least 30 sampled papers. The Spearman correlation is """ + num(rev.spearman) + r""", across seven paired subfield aggregates. This comparison concerns time from receipt to acceptance.
 """ + s6a)
 
 # ------------------------------------------------------------------ S7 censoring
@@ -201,7 +201,7 @@ rows = [[str(r.start_year), f"{r.n_completed:,}", f"{r.completed_only_median:.0f
          f"{r.max_followup_days:,}"] for r in ct.itertuples()]
 s7a = table("ClinicalTrials.gov durations by start year (days).", "tab:s7a", "@{}rrrrrrr@{}",
             ["Start", "Completed", "Completed-only", "KM", "Censored (\\%)", "KM, unknown censored", "Max. follow-up"], rows,
-            note="KM, Kaplan--Meier median with ongoing trials censored at 2 December 2026. The 2024 KM median (721 d) is unreliable because about half the cohort is censored with at most 1,066 days of follow-up; the 2025 median is not estimable. ``Unknown censored'' also treats unknown-status trials without an actual completion date as censored.")
+            note="KM, Kaplan--Meier median with ongoing trials censored at 2 December 2026. The 2024 KM median (721 d) is unreliable because about half the cohort is censored with at most 1,066 days of follow-up; the 2025 median is not estimable. ``Unknown censored'' also treats unknown-status trials without an actual completion date as censored at the snapshot, capped at 3,650 days.")
 rv = pd.read_csv(f"{OUT6}/censoring_pubmed_review_by_receipt_year.csv")
 lg = pd.read_csv(f"{OUT6}/censoring_pubmed_lag_by_receipt_year.csv").set_index("ry")
 rows = [[str(r.ry), f"{r.n:,}", f"{r.naive_median_review_days:.0f}", f"{r.fixed_window_365_median:.0f}",
@@ -209,7 +209,7 @@ rows = [[str(r.ry), f"{r.n:,}", f"{r.naive_median_review_days:.0f}", f"{r.fixed_
 s7b = table("PubMed editorial histories by receipt year (days).", "tab:s7b", "@{}rrrrr@{}",
             ["Receipt year", "$n$", "Naive review median", "Fixed-window median", "Receipt to visibility median"], rows,
             note="Fixed window, review durations of at most 365 days for papers received January to August. Sample of 48,458 records from 28 journals.")
-parts.append(r"""\section{Right-censoring: registry and editorial details}\label{sec:s7}
+parts.append(r"""\section{Registry and editorial censoring details}\label{sec:s7}
 Table~\ref{tab:s7a} gives the trial durations behind main-text Figure 6a, including the sensitivity analysis that treats unknown-status trials as censored. Table~\ref{tab:s7b} gives the PubMed editorial histories behind Figure 6b and the two-sided truncation of naive review durations.
 """ + s7a + s7b)
 
@@ -219,10 +219,13 @@ qs = []
 for f in sorted(os.listdir(mcp)):
     if f.endswith(".json"):
         q = json.load(open(os.path.join(mcp, f))).get("oql", "").replace(" via OpenAlex MCP", "")
+        # Render literal search terms as code so prose checks do not flag the query.
+        q = q.replace("delve OR delves OR delving", r"\texttt{delve OR delves OR delving}")
         qs.append(f"\\item \\texttt{{{f.replace('_', chr(92) + '_')}}}. {q.replace('&', 'and').replace('%', chr(92) + '%').replace('_', chr(92) + '_').replace('|', ' or ').replace('[', '(').replace(']', ')').replace('–', '--')}")
-rn = pd.read_csv(f"{OUT6}/five_trap_scorecard_renumbered.csv")
-rmap = rn.drop_duplicates(["old_diagnostic_id", "diagnostic_id"])[["old_trap", "old_diagnostic_id", "trap_id", "diagnostic_id"]]
-rows = [[r.old_diagnostic_id, r.diagnostic_id, r.trap_id] for r in rmap.itertuples()]
+rn = pd.read_csv(f"{OUT6}/five_trap_scorecard.csv").drop_duplicates("diagnostic_id")
+rows = [[r.diagnostic_id, r.diagnostic, r.trap_id] for r in rn.itertuples()]
+rows.append(["D2b", "Snapshot documentation checklist (unscored)", "T2"])
+rows.sort()
 cks = [l.split() for l in open(os.path.join(HERE, "snapshot_checksums_sha256.txt")) if not l.startswith("#") and l.strip()]
 krows = [[f"\\texttt{{{os.path.basename(p).replace('_', chr(92) + '_')}}}", f"\\texttt{{{h[:16]}\\ldots}}"] for h, p in cks]
 parts.append(r"""\section{Query texts, diagnostic codes and checksums}\label{sec:s8}
@@ -230,9 +233,9 @@ The OpenAlex aggregate requests were made on 4 December 2026; their query text, 
 \begin{itemize}\footnotesize
 """ + "\n".join(qs) + r"""
 \end{itemize}
-PubMed queries are given in main-text Section 2.6 and Table 1. Table~\ref{tab:s8a} maps the diagnostic codes of an earlier internal ordering of the stress test to the pipeline order used in the paper; values and thresholds are unchanged. Table~\ref{tab:s8b} lists the first 16 hexadecimal characters of the SHA-256 checksum of every frozen extract; full checksums are in the deposit.
-""" + table("Diagnostic codes before and after renumbering to pipeline order.", "tab:s8a", "@{}lll@{}",
-            ["Earlier code", "Code in paper", "Trap"], rows)
+PubMed queries are given in main-text Section 2.6 and Table 1. Table~\ref{tab:s8a} lists the diagnostic codes used in the paper, including the unscored D2b checklist. Table~\ref{tab:s8b} lists the first 16 hexadecimal characters of the SHA-256 checksum of every frozen extract; full checksums are in the deposit.
+""" + table("Diagnostic codes in the stress test.", "tab:s8a", "@{}lll@{}",
+            ["Code", "Diagnostic", "Trap"], rows)
     + table("SHA-256 checksums of frozen extracts (first 16 characters).", "tab:s8b", "@{}ll@{}", ["File", "SHA-256"], krows,
             size=r"\scriptsize", longt=True))
 
@@ -261,5 +264,5 @@ doc = r"""\documentclass[11pt]{article}
 \end{document}
 """
 open(os.path.join(HERE, "Supplementary_Information_QSS.tex"), "w").write(doc)
-print("SI written; elasticity of log_wait_paper_hw on log KM:", round(b_lw, 3), [round(lo_lw, 2), round(hi_lw, 2)],
+print(f"SI written; slope of log_wait_paper_hw on log KM: {b_lw:.3f} [{lo_lw:.2f}, {hi_lw:.2f}]",
       "LOO", round(min(loo), 2), round(max(loo), 2))

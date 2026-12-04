@@ -91,7 +91,7 @@ for key, lab, col, tcol in series:
 j25, c25 = idx["journal"].loc[2025], idx["conference"].loc[2025]
 r25, r26 = idx["repository"].loc[2025], idx["repository"].loc[2026]
 rep_yoy = r26 / r25 - 1
-axA.text(2026.75, r26, f"Repositories\n{r26:.2f} in 2026,\n{rep_yoy * 100:+.0f}% y/y", va="center",
+axA.text(2026.75, r26, f"Repositories\n2026 to date\n{rep_yoy * 100:+.0f}% vs full 2025", va="center",
          ha="left", fontsize=S.FS_ANNOT, color=S.ARTEFACT_TXT, fontweight="bold", linespacing=1.1)
 axA.text(2026.75, idx["journal"].loc[2026] + 0.13, f"Journals\n{j25:.2f} in 2025", va="center", ha="left",
          fontsize=S.FS_ANNOT, color=S.STABLE_TXT, linespacing=1.1)
@@ -111,13 +111,13 @@ S.clean_ax(axA, grid="y")
 # ================================================================= b  corpus definition (D2a)
 yrs = g_core.index.values
 axB.axhline(0, color=S.INK, lw=0.6, zorder=1)
-axB.plot(yrs, g_all.values, color=S.STABLE, lw=1.3, zorder=3, marker="o", ms=3.0, mfc=S.STABLE,
+axB.plot(yrs, g_all.values, color=S.STABLE, lw=1.3, zorder=3, marker="s", ms=3.0, mfc=S.STABLE,
          mec="white", mew=0.5)
 axB.plot(yrs, g_core.values, color=S.ARTEFACT, lw=1.3, zorder=4, marker="o", ms=3.0, mfc=S.ARTEFACT,
          mec="white", mew=0.5)
 axB.annotate("", xy=(2025, g_all.loc[2025] + 0.5), xytext=(2025, g_core.loc[2025] - 0.5),
              arrowprops=dict(arrowstyle="<->", color=S.INK2, lw=0.7, shrinkA=0, shrinkB=0))
-axB.text(2025.45, g_core.loc[2025], f"Default core\ncorpus {g_core.loc[2025]:+.1f}%", va="center", ha="left",
+axB.text(2025.45, g_core.loc[2025], f"Core corpus,\npulled excluded\n{g_core.loc[2025]:+.1f}%", va="center", ha="left",
          fontsize=S.FS_ANNOT, color=S.ARTEFACT_TXT, fontweight="bold", linespacing=1.1)
 axB.text(2025.45, g_all.loc[2025] - 1.4, f"All corpora,\npulled works\nincluded {g_all.loc[2025]:+.1f}%",
          va="center", ha="left", fontsize=S.FS_ANNOT, color=S.STABLE_TXT, fontweight="bold", linespacing=1.1)
@@ -140,16 +140,16 @@ axC.axvline(0, color=S.INK, lw=0.6, zorder=1)
 for y, (_, r) in zip(yc, cx.iterrows()):
     axC.plot([r["share"], r["count"]], [y, y], color=S.GREY_LT, lw=1.0, zorder=2, solid_capstyle="butt")
     axC.plot(r["count"], y, "o", ms=4.4, mfc=S.STABLE, mec="white", mew=0.6, zorder=4)
-    axC.plot(r["share"], y, "o", ms=4.4, mfc=S.ARTEFACT, mec="white", mew=0.6, zorder=4)
+    axC.plot(r["share"], y, "s", ms=4.4, mfc=S.ARTEFACT, mec="white", mew=0.6, zorder=4)
     tx = axC.get_yaxis_transform()
     axC.text(1.13, y, f"{r['count']:+.1f}".replace("-", m), va="center", ha="right", fontsize=S.FS_ANNOT,
              color=S.STABLE_TXT, transform=tx)
     axC.text(1.34, y, f"{r['share']:+.1f}".replace("-", m), va="center", ha="right", fontsize=S.FS_ANNOT,
              color=S.ARTEFACT_TXT, transform=tx)
 top = yc[0] + 0.95
-axC.text(1.13, top, "Counts", va="center", ha="right", fontsize=S.FS_ANNOT, color=S.STABLE_TXT,
+axC.text(1.13, top, "Counts (%)", va="center", ha="right", fontsize=S.FS_ANNOT, color=S.STABLE_TXT,
          fontweight="bold", transform=axC.get_yaxis_transform())
-axC.text(1.34, top, "Shares", va="center", ha="right", fontsize=S.FS_ANNOT, color=S.ARTEFACT_TXT,
+axC.text(1.34, top, "Shares (%)", va="center", ha="right", fontsize=S.FS_ANNOT, color=S.ARTEFACT_TXT,
          fontweight="bold", transform=axC.get_yaxis_transform())
 axC.text(0, top, f"Replication band ±15%", va="center", ha="center", fontsize=S.FS_ANNOT, color=S.INK2)
 axC.set_yticks(yc)
@@ -164,10 +164,10 @@ S.clean_ax(axC, grid="x", left=False)
 # ---------------------------------------------------------------- panel letters + titles
 fig.canvas.draw()
 S.panel_letter(fig, axA, "a", "Source-type wave (D1c)")
-S.panel_letter(fig, axB, "b", "Corpus definition (D2a)")
+S.panel_letter(fig, axB, "b", "Corpus and pulled works (D2a)")
 fig.text(0.06 / W, (axC.get_position().y1 * H + 0.30) / H, "c", fontsize=S.FS_LETTER, fontweight="bold",
          color=S.INK, ha="left", va="bottom")
-fig.text(0.22 / W, (axC.get_position().y1 * H + 0.30) / H, "Counts replicate across databases, shares do not "
+fig.text(0.22 / W, (axC.get_position().y1 * H + 0.30) / H, "Cross-index count and share concordance "
          "(D1d, D1e)", fontsize=S.FS_TITLE, fontweight="bold", color=S.INK, ha="left", va="bottom")
 
 paths = S.save(fig, STEM, formats=("png", "pdf", "eps"))

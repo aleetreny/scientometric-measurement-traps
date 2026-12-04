@@ -15,7 +15,7 @@ src = open(os.path.join(MS, "manuscript_qss.tex"), encoding="utf-8").read()
 cites = {}
 for lab, key in re.findall(r"\\bibitem\[(.+?)\]\{(.+?)\}", src):
     lab = lab.replace("~", " ").replace("{", "").replace("}", "")
-    m = re.match(r"(.*)\((\d{4})\)$", lab)
+    m = re.match(r"(.*)\((\d{4}[a-z]?)\)$", lab)
     cites[key] = (m.group(1).strip(), m.group(2))
 
 
@@ -72,7 +72,7 @@ def table_md(path, number):
     rows = []
     for ln in t.splitlines():
         if "&" in ln and ln.rstrip().endswith("\\\\") and "multicolumn" not in ln and "cmidrule" not in ln:
-            cells = [inline(c.strip()) for c in ln.rstrip()[:-2].split("&")]
+            cells = [inline(c.strip()) for c in re.split(r"(?<!\\)&", ln.rstrip()[:-2])]
             rows.append(cells)
     note = re.search(r"\\textit\{Note\.\}(.*?)\\end\{minipage\}", t, re.S)
     out = [f"**Table {number}.** {inline(cap.group(1)) if cap else ''}", ""]

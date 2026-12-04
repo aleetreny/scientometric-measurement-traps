@@ -1,12 +1,4 @@
-"""
-Figure 1 (final, approved option B): two-track matrix, naive workflow vs stress-tested workflow.
-Top track: a standard open-index AI-era study manufactures a false signal at every stage.
-Middle row: the trap gate (Five-Trap Stress Test diagnostics) at that stage.
-Bottom track: the stress-tested design, with the corrected estimate; genuine signals pass.
-QSS full width 6.5 in, PNG 300 dpi + PDF.
-
-Run:  .venv/bin/python figures/scripts/build_fig1_final.py
-"""
+"""Figure 1. Five independent measurement comparisons and the scorecard tally."""
 import os
 import sys
 
@@ -41,8 +33,8 @@ def col_x(i):
 
 
 # ---------------------------------------------------------------- track labels (rotated)
-for (y, h), lab, col in ((R_NAIVE, "Naive", S.ARTEFACT_TXT), (R_GATE, "Gate", S.INK2),
-                         (R_TEST, "Stress-tested", S.STABLE_TXT)):
+for (y, h), lab, col in ((R_NAIVE, "Design A", S.ARTEFACT_TXT), (R_GATE, "Diagnostic", S.INK2),
+                         (R_TEST, "Design B", S.STABLE_TXT)):
     cv.ax.text(LM / 2 - 0.02, y + h / 2, lab, rotation=90, ha="center", va="center",
                fontsize=S.FS_ANNOT, color=col, fontweight="bold")
 
@@ -82,11 +74,6 @@ for i, st in enumerate(STAGES):
     cv.text(x + PAD, y + PAD, st["tested_out"], size=S.FS_ANNOT, color=S.STABLE_TXT, weight="bold",
             va="bottom", within=(x, y, x + CW, y + h), pad=0.03)
 
-    # horizontal flow arrows within each track
-    x_next = x + CW + (GAP if i < N - 1 else GO)
-    for (y, h), col in ((R_NAIVE, S.ARTEFACT), (R_TEST, S.STABLE)):
-        cv.arrow(x + CW + 0.012, y + h / 2, x_next - 0.012, y + h / 2, color=col, lw=0.9, ms=6)
-
 # ---------------------------------------------------------------- outcome column
 sc = SCORECARD
 y, h = R_HEAD
@@ -96,24 +83,25 @@ cv.line([OX, OX + OW], [y - 0.02, y - 0.02], color=S.INK, lw=0.8)
 
 y, h = R_NAIVE
 cv.box(OX, y, OW, h, fc=S.ARTEFACT, ec=S.ARTEFACT, lw=0.7, r=0.04)
-cv.text(OX + PAD, y + h - PAD, "A manufactured\nAI era", size=S.FS_LABEL, color="white", weight="bold",
+cv.text(OX + PAD, y + h - PAD, "Measurement\ncontrasts", size=S.FS_LABEL, color="white", weight="bold",
         within=(OX, y, OX + OW, y + h), pad=0.03, ls=1.1)
-cv.text(OX + PAD, y + PAD, "5 of 5 stages\nproduce a false signal", size=S.FS_ANNOT, color="white", va="bottom",
+cv.text(OX + PAD, y + PAD, "Five independent\ncases", size=S.FS_ANNOT, color="white", va="bottom",
         within=(OX, y, OX + OW, y + h), pad=0.03, ls=1.1)
 
 y, h = R_GATE
-cv.text(OX + PAD, y + h / 2, f"{sc['n_diag']} diagnostics,\npre-declared\nthresholds", size=S.FS_ANNOT,
+cv.text(OX + PAD, y + h / 2, f"{sc['n_diag']} evaluations of 15\nscored diagnostics", size=S.FS_ANNOT,
         color=S.INK2, va="center", within=(OX, y, OX + OW, y + h), pad=0.0, ls=1.1)
 
 y, h = R_TEST
 cv.box(OX, y, OW, h, fc=S.STABLE, ec=S.STABLE, lw=0.7, r=0.04)
-cv.text(OX + PAD, y + h - PAD, f"{sc['n_fail']} traps caught", size=S.FS_LABEL, color="white", weight="bold",
+cv.text(OX + PAD, y + h - PAD, f"{sc['n_fail']} FAIL", size=S.FS_LABEL, color="white", weight="bold",
         within=(OX, y, OX + OW, y + h), pad=0.03)
-cv.text(OX + PAD, y + PAD, f"{sc['n_pass']} checks pass;\ncount surges and\n‘delve’ drop replicate",
+cv.text(OX + PAD, y + PAD, f"{sc['n_pass']} PASS\nD2b unscored",
         size=S.FS_ANNOT, color="white", va="bottom", within=(OX, y, OX + OW, y + h), pad=0.03, ls=1.1)
 
 bad = cv.check_containment()
-print("containment:", "OK" if not bad else bad)
+assert not bad, bad
+print("containment: OK")
 paths = S.save(cv.fig, STEM, formats=("png", "pdf", "eps"))
 print("\n".join(paths))
 S.audit_pdf(STEM + ".pdf", S.FULL_W)

@@ -102,7 +102,7 @@ x0, x1 = LM, W - RM
 cv.box(x0, y, x1 - x0, h, fc="white", ec=S.STABLE, lw=0.9, r=0.04)
 sc = SCORECARD
 cv.text((x0 + x1) / 2, y + h / 2,
-        f"Five-Trap Stress Test:  {sc['n_diag']} pre-declared diagnostics,  "
+        f"Five-Trap Stress Test:  {sc['n_diag']} evaluations,  "
         f"{sc['n_fail']} flag a trap,  {sc['n_pass']} negative controls and replications pass",
         size=S.FS_LABEL, color=S.STABLE_TXT, weight="bold", ha="center", va="center",
         within=(x0, y, x1, y + h), pad=0.03)

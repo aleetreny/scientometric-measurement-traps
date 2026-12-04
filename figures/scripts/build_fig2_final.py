@@ -57,8 +57,8 @@ axC = axes_in(0.72, 0.42, 5.02, 1.80)
 # ================================================================= a  exact gradient accounting (waterfall)
 rows = [
     ("Repositories", "R_repositories", S.ARTEFACT),
-    ("Conference, book\nseries, unsourced", "O_conf_bookseries_unsourced", S.ARTEFACT),
-    ("Journals outside\nbalanced panel", "J_nonbalanced_exact_minus_alloc", S.ARTEFACT),
+    ("Other venues\n(mapped export)", "O_conf_bookseries_unsourced", S.ARTEFACT),
+    ("Outside-balanced\nresidual", "J_nonbalanced_exact_minus_alloc", S.ARTEFACT),
     ("7,802 balanced\njournals", "J_balanced_alloc", S.STABLE),
 ]
 total = ga.loc["TOTAL"]
@@ -124,7 +124,7 @@ axB.set_ylim(-0.6, len(lad) - 0.0)
 axB.set_xlim(-3.4, 1.7)
 axB.set_xticks([-3, -2, -1, 0, 1])
 axB.set_xticklabels([f"{m}3", f"{m}2", f"{m}1", "0", "1"])
-axB.set_xlabel("Slope on physical deployment,\n" + f"2022{S.EN}25 (95% CI)")
+axB.set_xlabel("Log-growth pp/year per SD,\n" + f"2022{S.EN}25 (95% HC3 CI)")
 S.clean_ax(axB, grid="x", left=False)
 
 # ================================================================= c  72-specification curve (horizontal)
@@ -134,19 +134,20 @@ sigpos = (sc.lo > 0).values
 for flag, col, z, lw in ((False, S.GREY_LT, 2, 0.9), (True, S.STABLE, 3, 1.0)):
     sel = sigpos == flag
     axC.vlines(xx[sel], sc.lo[sel], sc.hi[sel], color=col, lw=lw, zorder=z)
-axC.plot(xx, sc.b, "o", ms=2.6, mfc=S.INK, mec="none", zorder=4)
+axC.plot(xx[~sigpos], sc.b[~sigpos], "o", ms=2.6, mfc=S.INK, mec="none", zorder=4)
+axC.plot(xx[sigpos], sc.b[sigpos], "^", ms=4, mfc=S.STABLE, mec=S.INK, mew=.35, zorder=4)
 med = sc.b.median()
 axC.axhline(0, color=S.INK, lw=0.6, zorder=1)
-axC.axhline(OPEN_INDEX_POSTPRE, color=S.ARTEFACT, lw=1.0, ls=(0, (3, 2)), zorder=1)
+axC.axhline(OPEN_INDEX_POSTPRE, color=S.GREY, lw=.65, ls=(0, (3, 2)), zorder=1)
 axC.axhline(med, color=S.STABLE, lw=0.8, ls=(0, (1, 1.5)), zorder=1)
 axC.text(n + 1.6, OPEN_INDEX_POSTPRE, f"Open index\n{S.fmt(OPEN_INDEX_POSTPRE)}\n(subfield)", ha="left", va="center",
-         fontsize=S.FS_ANNOT, color=S.ARTEFACT_TXT, fontweight="bold", linespacing=1.1)
+         fontsize=S.FS_ANNOT, color=S.INK2, linespacing=1.1)
 axC.text(n + 1.6, med, f"Median\n{S.fmt(med)}", ha="left", va="center", fontsize=S.FS_ANNOT,
          color=S.STABLE_TXT, fontweight="bold", linespacing=1.1)
 summary = (f"{(sc.b > 0).mean():.0%} of estimates positive; {sigpos.mean():.0%} significantly positive\n"
            f"{(sc.hi < 0).mean():.0%} significantly negative; lowest lower 95% bound {S.fmt(sc.lo.min())}")
 axC.text(1, 3.6, summary, ha="left", va="top", fontsize=S.FS_ANNOT, color=S.INK, linespacing=1.2)
-axC.text(1, -1.6, "Blue whiskers: 95% CI excludes 0; grey: includes 0",
+axC.text(1, -1.6, "Triangles: 95% HC3 CI excludes zero",
          ha="left", va="center", fontsize=S.FS_ANNOT, color=S.INK2)
 axC.set_xlim(0, n + 1)
 axC.set_xticks([1, 18, 36, 54, 72])
@@ -154,14 +155,14 @@ axC.set_xlabel("Specification, ranked by estimate")
 axC.set_ylim(-2.75, 3.7)
 axC.set_yticks([-2, -1, 0, 1, 2, 3])
 axC.set_yticklabels([f"{m}2", f"{m}1", "0", "1", "2", "3"])
-axC.set_ylabel("Slope, post" + m + "pre\n(95% CI)")
+axC.set_ylabel("Post" + m + "pre log-growth pp/year/SD\n(95% HC3 CI)")
 S.clean_ax(axC, grid="y")
 
 # ---------------------------------------------------------------- panel letters + titles
 fig.canvas.draw()
 S.panel_letter(fig, axA, "a", "Exact gradient accounting, 2022" + S.EN + "25")
 S.panel_letter(fig, axB, "b", "Same specification, six universes")
-S.panel_letter(fig, axC, "c", "72 journal-level specifications on the balanced panel")
+S.panel_letter(fig, axC, "c", "72 specifications across 3,322–15,550 journals")
 
 paths = S.save(fig, STEM, formats=("png", "pdf", "eps"))
 print("\n".join(paths))
