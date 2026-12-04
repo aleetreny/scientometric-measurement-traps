@@ -1,19 +1,18 @@
 Dear Editors,
 
-Please consider the manuscript *Five measurement traps that can manufacture an AI era in bibliometric data* for publication as an Article in *Quantitative Science Studies*.
+I submit *Five measurement traps that can manufacture an AI era in bibliometric data* for consideration as an Article in *Quantitative Science Studies*.
 
-The paper examines how venue coverage, corpus and pulled-work policies, search syntax, generated proxies and cohort maturity affect bibliometric estimates. The 2022–25 OpenAlex growth gradient changes from −2.17 across all venues to +0.87 on 7,802 continuously publishing journals. Varying the corpus and pulled-work policies together changes 2024–25 growth by 5.4 percentage points. In PubMed, phrase-query and publication-type counts change by +67.2% and −0.3% in 2016–22, then by +26.9% and +8.7% in 2022–25. The median registry duration is 20.6 times the median hours-weighted model waiting time across 16 clinical subfields. The unweighted mean of annual completed-only trial medians is 56% lower in 2023–25 than in 2016–19. Of 19 evaluations of 15 scored diagnostics, 16 fail and three pass, including two cross-index count comparisons.
+This paper grew out of a mistake I almost made myself. While trying to measure whether generative AI had altered scientific output across fields, an all-venue OpenAlex specification gave a 2022–25 gradient of −2.17. Under the identical specification on 7,802 continuously publishing journals, the slope reversed to +0.87. Checking the rest of a standard workflow showed the same vulnerability at every step. Varying OpenAlex corpus and pulled-work policies together shifts 2024–25 growth by 5.4 percentage points. In PubMed, phrase and publication-type trial counts moved by +67.2% against −0.3% in 2016–22 (+26.9% against +8.7% in 2022–25). Across 16 clinical subfields, median registry duration is 20.6 times the median hours-weighted model waiting time. Completed-only trial medians sit 56% lower in 2023–25 than in 2016–19.
 
-**Companion manuscript.** *Hospital clinicians added template database studies without abandoning laboratory research* is intended for *Nature Human Behaviour*. It estimates who produced the growth in open-database biomedical papers and how research portfolios changed. The present paper uses public index counts, registry records, editorial histories and model-generated subfield measures to audit measurement sensitivity. The studies share public sources and some search terms, and have separate reported estimates, tables and figures. I can provide the companion for confidential review.
+Because I rely on OpenAlex and public registries in my own work, I wanted to build a practical, fair safeguard rather than another critique. The paper contributes exact gradient accounting and a stress test of 19 evaluations across 15 scored diagnostics (16 fail and three pass, showing where cross-index count findings genuinely hold).
 
-The frozen replication package, including code and checksums, will be deposited at Zenodo upon submission. This manuscript is not under consideration elsewhere, and I declare no competing interests.
+A companion manuscript, *Hospital clinicians added template database studies without abandoning laboratory research*, is intended for *Nature Human Behaviour*. It studies who drove open-database biomedical growth and how research portfolios shifted. Both papers draw on public sources and some shared terms, with separate estimates, tables and figures. I can attach the companion confidentially.
 
-Sincerely,
+The frozen, offline-reproducible package and checksums will be deposited at Zenodo upon submission. This work is not under consideration elsewhere, received no specific funding, and I declare no competing interests.
+
+Yours sincerely,
 
 Alejandro Treny Ortega
-
 ORCID 0009-0006-5270-0481
-
 alejandro.ortega.26@ucl.ac.uk
-
 University College London
