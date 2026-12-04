@@ -1,0 +1,253 @@
+sample,period,group,measure,n,q25,median,q75
+completed,2015–2024,All,reported_trial_days,2777,59.0,236.0,575.0
+completed,2015–2024,All,reported_intervention_days,2777,27.0,87.0,244.0
+completed,2015–2024,All,actual_intervention_days,1155,28.0,89.0,280.5
+completed,2015–2024,All,start_to_actual_data_days,1103,39.0,151.0,431.5
+completed,2015–2024,All,actual_intervention_to_actual_data_days,1025,0.0,0.0,56.0
+completed,2015–2024,All,registration_to_trial_end_days_signed,2777,-75.0,56.0,322.0
+completed,2015–2024,All,registration_to_actual_data_days_signed,1105,-80.0,39.0,210.0
+completed,2015–2024,Digital,reported_trial_days,335,15.0,87.0,273.0
+completed,2015–2024,Digital,reported_intervention_days,335,10.0,30.0,104.5
+completed,2015–2024,Digital,actual_intervention_days,144,10.0,26.0,84.25
+completed,2015–2024,Digital,start_to_actual_data_days,139,12.5,31.0,109.5
+completed,2015–2024,Digital,actual_intervention_to_actual_data_days,127,0.0,0.0,0.0
+completed,2015–2024,Digital,registration_to_trial_end_days_signed,335,4.0,41.0,202.5
+completed,2015–2024,Digital,registration_to_actual_data_days_signed,139,4.0,23.0,77.0
+completed,2015–2024,Field/institutional,reported_trial_days,1003,149.0,376.0,745.5
+completed,2015–2024,Field/institutional,reported_intervention_days,1003,54.0,128.0,339.5
+completed,2015–2024,Field/institutional,actual_intervention_days,443,56.0,150.0,392.5
+completed,2015–2024,Field/institutional,start_to_actual_data_days,410,109.5,263.5,669.5
+completed,2015–2024,Field/institutional,actual_intervention_to_actual_data_days,384,0.0,0.0,118.75
+completed,2015–2024,Field/institutional,registration_to_trial_end_days_signed,1003,-202.5,78.0,375.0
+completed,2015–2024,Field/institutional,registration_to_actual_data_days_signed,410,-250.75,53.5,285.5
+completed,2015–2024,Lab,reported_trial_days,97,52.0,121.0,228.0
+completed,2015–2024,Lab,reported_intervention_days,97,24.0,75.0,179.0
+completed,2015–2024,Lab,actual_intervention_days,49,27.0,56.0,126.0
+completed,2015–2024,Lab,start_to_actual_data_days,50,25.5,56.0,121.75
+completed,2015–2024,Lab,actual_intervention_to_actual_data_days,45,0.0,0.0,0.0
+completed,2015–2024,Lab,registration_to_trial_end_days_signed,97,11.0,81.0,197.0
+completed,2015–2024,Lab,registration_to_actual_data_days_signed,51,7.5,43.0,82.5
+completed,2015–2024,Mixed digital/field,reported_trial_days,74,54.5,121.5,406.5
+completed,2015–2024,Mixed digital/field,reported_intervention_days,74,22.0,57.5,149.25
+completed,2015–2024,Mixed digital/field,actual_intervention_days,32,17.5,48.0,127.5
+completed,2015–2024,Mixed digital/field,start_to_actual_data_days,34,14.5,67.0,170.5
+completed,2015–2024,Mixed digital/field,actual_intervention_to_actual_data_days,30,0.0,0.0,0.75
+completed,2015–2024,Mixed digital/field,registration_to_trial_end_days_signed,74,-171.5,44.5,205.0
+completed,2015–2024,Mixed digital/field,registration_to_actual_data_days_signed,34,-601.0,9.0,44.75
+completed,2015–2024,Unclassified,reported_trial_days,1268,43.0,211.5,515.0
+completed,2015–2024,Unclassified,reported_intervention_days,1268,21.0,71.5,220.0
+completed,2015–2024,Unclassified,actual_intervention_days,487,25.0,79.0,251.5
+completed,2015–2024,Unclassified,start_to_actual_data_days,470,33.25,135.0,409.5
+completed,2015–2024,Unclassified,actual_intervention_to_actual_data_days,439,0.0,0.0,60.5
+completed,2015–2024,Unclassified,registration_to_trial_end_days_signed,1268,-66.0,48.0,312.0
+completed,2015–2024,Unclassified,registration_to_actual_data_days_signed,471,-8.5,49.0,232.0
+completed,2015–2021,All,reported_trial_days,1871,89.5,319.0,719.0
+completed,2015–2021,All,reported_intervention_days,1871,30.0,101.0,310.0
+completed,2015–2021,All,actual_intervention_days,872,29.0,102.5,323.75
+completed,2015–2021,All,start_to_actual_data_days,828,46.75,198.5,533.0
+completed,2015–2021,All,actual_intervention_to_actual_data_days,773,0.0,0.0,90.0
+completed,2015–2021,All,registration_to_trial_end_days_signed,1871,-168.5,59.0,369.0
+completed,2015–2021,All,registration_to_actual_data_days_signed,829,-130.0,37.0,248.0
+completed,2015–2021,Digital,reported_trial_days,200,19.25,93.0,364.25
+completed,2015–2021,Digital,reported_intervention_days,200,11.0,31.5,126.75
+completed,2015–2021,Digital,actual_intervention_days,98,10.0,22.0,88.75
+completed,2015–2021,Digital,start_to_actual_data_days,94,10.5,23.5,95.0
+completed,2015–2021,Digital,actual_intervention_to_actual_data_days,84,0.0,0.0,0.0
+completed,2015–2021,Digital,registration_to_trial_end_days_signed,200,1.0,45.0,220.0
+completed,2015–2021,Digital,registration_to_actual_data_days_signed,94,4.0,21.0,67.0
+completed,2015–2021,Field/institutional,reported_trial_days,741,182.0,461.0,894.0
+completed,2015–2021,Field/institutional,reported_intervention_days,741,59.0,147.0,381.0
+completed,2015–2021,Field/institutional,actual_intervention_days,351,60.5,180.0,428.5
+completed,2015–2021,Field/institutional,start_to_actual_data_days,326,127.0,346.5,747.25
+completed,2015–2021,Field/institutional,actual_intervention_to_actual_data_days,308,0.0,0.0,145.75
+completed,2015–2021,Field/institutional,registration_to_trial_end_days_signed,741,-363.0,78.0,414.0
+completed,2015–2021,Field/institutional,registration_to_actual_data_days_signed,326,-328.5,49.5,334.25
+completed,2015–2021,Lab,reported_trial_days,63,60.5,135.0,278.0
+completed,2015–2021,Lab,reported_intervention_days,63,22.5,89.0,196.5
+completed,2015–2021,Lab,actual_intervention_days,37,27.0,58.0,127.0
+completed,2015–2021,Lab,start_to_actual_data_days,37,27.0,58.0,138.0
+completed,2015–2021,Lab,actual_intervention_to_actual_data_days,33,0.0,0.0,0.0
+completed,2015–2021,Lab,registration_to_trial_end_days_signed,63,-1.0,84.0,234.5
+completed,2015–2021,Lab,registration_to_actual_data_days_signed,38,6.0,39.5,85.5
+completed,2015–2021,Mixed digital/field,reported_trial_days,51,75.5,198.0,447.5
+completed,2015–2021,Mixed digital/field,reported_intervention_days,51,28.5,60.0,189.5
+completed,2015–2021,Mixed digital/field,actual_intervention_days,26,20.25,48.0,140.5
+completed,2015–2021,Mixed digital/field,start_to_actual_data_days,26,16.5,88.0,205.0
+completed,2015–2021,Mixed digital/field,actual_intervention_to_actual_data_days,24,0.0,0.0,8.5
+completed,2015–2021,Mixed digital/field,registration_to_trial_end_days_signed,51,-138.0,52.0,218.5
+completed,2015–2021,Mixed digital/field,registration_to_actual_data_days_signed,26,-601.0,13.5,74.0
+completed,2015–2021,Unclassified,reported_trial_days,816,65.0,303.0,661.75
+completed,2015–2021,Unclassified,reported_intervention_days,816,26.0,91.0,300.5
+completed,2015–2021,Unclassified,actual_intervention_days,360,28.0,90.5,299.0
+completed,2015–2021,Unclassified,start_to_actual_data_days,345,45.0,182.0,469.0
+completed,2015–2021,Unclassified,actual_intervention_to_actual_data_days,324,0.0,0.0,122.0
+completed,2015–2021,Unclassified,registration_to_trial_end_days_signed,816,-111.25,55.5,374.25
+completed,2015–2021,Unclassified,registration_to_actual_data_days_signed,345,-19.0,47.0,282.0
+completed,2022–2024,All,reported_trial_days,906,31.0,122.5,334.5
+completed,2022–2024,All,reported_intervention_days,906,18.0,56.5,157.5
+completed,2022–2024,All,actual_intervention_days,283,21.0,62.0,154.5
+completed,2022–2024,All,start_to_actual_data_days,275,27.5,75.0,188.0
+completed,2022–2024,All,actual_intervention_to_actual_data_days,252,0.0,0.0,0.25
+completed,2022–2024,All,registration_to_trial_end_days_signed,906,-1.0,50.0,223.5
+completed,2022–2024,All,registration_to_actual_data_days_signed,276,1.75,50.0,142.0
+completed,2022–2024,Digital,reported_trial_days,135,11.0,70.0,201.5
+completed,2022–2024,Digital,reported_intervention_days,135,8.0,27.0,84.0
+completed,2022–2024,Digital,actual_intervention_days,46,11.0,29.5,78.25
+completed,2022–2024,Digital,start_to_actual_data_days,45,21.0,53.0,113.0
+completed,2022–2024,Digital,actual_intervention_to_actual_data_days,43,0.0,0.0,0.0
+completed,2022–2024,Digital,registration_to_trial_end_days_signed,135,5.5,30.0,179.5
+completed,2022–2024,Digital,registration_to_actual_data_days_signed,45,8.0,30.0,89.0
+completed,2022–2024,Field/institutional,reported_trial_days,262,76.5,223.5,479.75
+completed,2022–2024,Field/institutional,reported_intervention_days,262,38.25,88.0,214.5
+completed,2022–2024,Field/institutional,actual_intervention_days,92,42.75,86.0,219.75
+completed,2022–2024,Field/institutional,start_to_actual_data_days,84,61.75,155.5,294.25
+completed,2022–2024,Field/institutional,actual_intervention_to_actual_data_days,76,0.0,0.0,45.25
+completed,2022–2024,Field/institutional,registration_to_trial_end_days_signed,262,-10.5,76.0,297.0
+completed,2022–2024,Field/institutional,registration_to_actual_data_days_signed,84,-91.0,61.0,170.0
+completed,2022–2024,Lab,reported_trial_days,34,52.0,100.5,165.75
+completed,2022–2024,Lab,reported_intervention_days,34,25.0,61.5,135.5
+completed,2022–2024,Lab,actual_intervention_days,12,27.0,49.0,68.25
+completed,2022–2024,Lab,start_to_actual_data_days,13,18.0,43.0,66.0
+completed,2022–2024,Lab,actual_intervention_to_actual_data_days,12,0.0,0.0,0.0
+completed,2022–2024,Lab,registration_to_trial_end_days_signed,34,37.25,80.0,144.75
+completed,2022–2024,Lab,registration_to_actual_data_days_signed,13,22.0,43.0,70.0
+completed,2022–2024,Mixed digital/field,reported_trial_days,23,22.0,66.0,308.0
+completed,2022–2024,Mixed digital/field,reported_intervention_days,23,18.5,33.0,110.0
+completed,2022–2024,Mixed digital/field,actual_intervention_days,6,17.0,45.5,86.75
+completed,2022–2024,Mixed digital/field,start_to_actual_data_days,8,6.0,39.5,76.25
+completed,2022–2024,Mixed digital/field,actual_intervention_to_actual_data_days,6,0.0,0.0,0.0
+completed,2022–2024,Mixed digital/field,registration_to_trial_end_days_signed,23,-107.5,30.0,114.5
+completed,2022–2024,Mixed digital/field,registration_to_actual_data_days_signed,8,-371.75,6.5,11.0
+completed,2022–2024,Unclassified,reported_trial_days,452,26.0,109.5,305.25
+completed,2022–2024,Unclassified,reported_intervention_days,452,16.0,48.5,153.5
+completed,2022–2024,Unclassified,actual_intervention_days,127,20.5,58.0,162.0
+completed,2022–2024,Unclassified,start_to_actual_data_days,125,22.0,72.0,183.0
+completed,2022–2024,Unclassified,actual_intervention_to_actual_data_days,115,0.0,0.0,0.0
+completed,2022–2024,Unclassified,registration_to_trial_end_days_signed,452,-18.75,41.0,198.0
+completed,2022–2024,Unclassified,registration_to_actual_data_days_signed,126,3.25,53.0,131.75
+early registered completed,2015–2024,All,reported_trial_days,1368,30.0,130.0,368.25
+early registered completed,2015–2024,All,reported_intervention_days,1368,15.0,51.0,141.0
+early registered completed,2015–2024,All,actual_intervention_days,600,16.75,54.0,156.5
+early registered completed,2015–2024,All,start_to_actual_data_days,585,21.0,66.0,231.0
+early registered completed,2015–2024,All,actual_intervention_to_actual_data_days,536,0.0,0.0,10.25
+early registered completed,2015–2024,All,registration_to_trial_end_days_signed,1368,36.0,145.0,386.25
+early registered completed,2015–2024,All,registration_to_actual_data_days_signed,586,24.0,72.5,244.75
+early registered completed,2015–2024,Digital,reported_trial_days,248,14.0,73.5,243.25
+early registered completed,2015–2024,Digital,reported_intervention_days,248,8.0,28.0,91.0
+early registered completed,2015–2024,Digital,actual_intervention_days,109,10.0,24.0,68.0
+early registered completed,2015–2024,Digital,start_to_actual_data_days,105,10.0,28.0,85.0
+early registered completed,2015–2024,Digital,actual_intervention_to_actual_data_days,95,0.0,0.0,0.0
+early registered completed,2015–2024,Digital,registration_to_trial_end_days_signed,248,16.75,81.5,257.75
+early registered completed,2015–2024,Digital,registration_to_actual_data_days_signed,105,14.0,30.0,93.0
+early registered completed,2015–2024,Field/institutional,reported_trial_days,354,78.0,262.5,557.25
+early registered completed,2015–2024,Field/institutional,reported_intervention_days,354,35.0,74.5,212.75
+early registered completed,2015–2024,Field/institutional,actual_intervention_days,171,38.0,89.0,276.5
+early registered completed,2015–2024,Field/institutional,start_to_actual_data_days,163,53.5,154.0,380.0
+early registered completed,2015–2024,Field/institutional,actual_intervention_to_actual_data_days,150,0.0,0.0,62.0
+early registered completed,2015–2024,Field/institutional,registration_to_trial_end_days_signed,354,82.25,273.0,587.5
+early registered completed,2015–2024,Field/institutional,registration_to_actual_data_days_signed,163,55.0,168.0,404.5
+early registered completed,2015–2024,Lab,reported_trial_days,75,54.0,111.0,217.0
+early registered completed,2015–2024,Lab,reported_intervention_days,75,15.0,69.0,167.5
+early registered completed,2015–2024,Lab,actual_intervention_days,39,25.5,56.0,86.5
+early registered completed,2015–2024,Lab,start_to_actual_data_days,40,16.75,55.5,81.75
+early registered completed,2015–2024,Lab,actual_intervention_to_actual_data_days,35,0.0,0.0,0.0
+early registered completed,2015–2024,Lab,registration_to_trial_end_days_signed,75,59.5,112.0,234.5
+early registered completed,2015–2024,Lab,registration_to_actual_data_days_signed,40,25.75,56.0,84.75
+early registered completed,2015–2024,Mixed digital/field,reported_trial_days,40,27.25,91.5,372.0
+early registered completed,2015–2024,Mixed digital/field,reported_intervention_days,40,16.75,30.0,83.75
+early registered completed,2015–2024,Mixed digital/field,actual_intervention_days,17,14.0,28.0,89.0
+early registered completed,2015–2024,Mixed digital/field,start_to_actual_data_days,19,10.0,16.0,80.0
+early registered completed,2015–2024,Mixed digital/field,actual_intervention_to_actual_data_days,16,0.0,0.0,0.0
+early registered completed,2015–2024,Mixed digital/field,registration_to_trial_end_days_signed,40,36.25,96.0,376.75
+early registered completed,2015–2024,Mixed digital/field,registration_to_actual_data_days_signed,19,13.5,21.0,97.0
+early registered completed,2015–2024,Unclassified,reported_trial_days,651,24.5,117.0,364.0
+early registered completed,2015–2024,Unclassified,reported_intervention_days,651,14.0,43.0,124.5
+early registered completed,2015–2024,Unclassified,actual_intervention_days,264,17.0,50.5,157.0
+early registered completed,2015–2024,Unclassified,start_to_actual_data_days,258,21.0,65.0,246.75
+early registered completed,2015–2024,Unclassified,actual_intervention_to_actual_data_days,240,0.0,0.0,28.25
+early registered completed,2015–2024,Unclassified,registration_to_trial_end_days_signed,651,30.5,124.0,368.5
+early registered completed,2015–2024,Unclassified,registration_to_actual_data_days_signed,259,27.5,72.0,256.0
+early registered completed,2015–2021,All,reported_trial_days,823,40.0,195.0,455.0
+early registered completed,2015–2021,All,reported_intervention_days,823,15.0,56.0,164.5
+early registered completed,2015–2021,All,actual_intervention_days,415,15.0,54.0,171.5
+early registered completed,2015–2021,All,start_to_actual_data_days,404,17.75,66.5,277.0
+early registered completed,2015–2021,All,actual_intervention_to_actual_data_days,372,0.0,0.0,30.0
+early registered completed,2015–2021,All,registration_to_trial_end_days_signed,823,44.0,205.0,477.0
+early registered completed,2015–2021,All,registration_to_actual_data_days_signed,404,21.0,76.5,308.5
+early registered completed,2015–2021,Digital,reported_trial_days,144,23.0,90.0,330.5
+early registered completed,2015–2021,Digital,reported_intervention_days,144,10.75,30.0,104.0
+early registered completed,2015–2021,Digital,actual_intervention_days,73,9.0,21.0,64.0
+early registered completed,2015–2021,Digital,start_to_actual_data_days,71,10.0,21.0,68.5
+early registered completed,2015–2021,Digital,actual_intervention_to_actual_data_days,62,0.0,0.0,0.0
+early registered completed,2015–2021,Digital,registration_to_trial_end_days_signed,144,25.0,93.5,354.75
+early registered completed,2015–2021,Digital,registration_to_actual_data_days_signed,71,14.0,29.0,77.0
+early registered completed,2015–2021,Field/institutional,reported_trial_days,228,118.25,319.0,670.5
+early registered completed,2015–2021,Field/institutional,reported_intervention_days,228,38.0,88.5,267.25
+early registered completed,2015–2021,Field/institutional,actual_intervention_days,121,29.0,102.0,288.0
+early registered completed,2015–2021,Field/institutional,start_to_actual_data_days,117,47.0,199.0,491.0
+early registered completed,2015–2021,Field/institutional,actual_intervention_to_actual_data_days,110,0.0,0.0,91.0
+early registered completed,2015–2021,Field/institutional,registration_to_trial_end_days_signed,228,129.5,327.5,707.0
+early registered completed,2015–2021,Field/institutional,registration_to_actual_data_days_signed,117,47.0,204.0,529.0
+early registered completed,2015–2021,Lab,reported_trial_days,45,65.0,152.0,255.0
+early registered completed,2015–2021,Lab,reported_intervention_days,45,15.0,73.0,181.0
+early registered completed,2015–2021,Lab,actual_intervention_days,27,25.5,57.0,101.5
+early registered completed,2015–2021,Lab,start_to_actual_data_days,27,18.5,57.0,86.5
+early registered completed,2015–2021,Lab,actual_intervention_to_actual_data_days,23,0.0,0.0,0.0
+early registered completed,2015–2021,Lab,registration_to_trial_end_days_signed,45,70.0,169.0,317.0
+early registered completed,2015–2021,Lab,registration_to_actual_data_days_signed,27,28.5,62.0,90.0
+early registered completed,2015–2021,Mixed digital/field,reported_trial_days,26,61.25,100.5,406.5
+early registered completed,2015–2021,Mixed digital/field,reported_intervention_days,26,16.25,32.5,87.25
+early registered completed,2015–2021,Mixed digital/field,actual_intervention_days,14,14.5,32.0,91.25
+early registered completed,2015–2021,Mixed digital/field,start_to_actual_data_days,14,13.25,31.5,91.25
+early registered completed,2015–2021,Mixed digital/field,actual_intervention_to_actual_data_days,13,0.0,0.0,0.0
+early registered completed,2015–2021,Mixed digital/field,registration_to_trial_end_days_signed,26,56.0,105.0,412.75
+early registered completed,2015–2021,Mixed digital/field,registration_to_actual_data_days_signed,14,16.0,42.5,136.75
+early registered completed,2015–2021,Unclassified,reported_trial_days,380,30.0,177.5,430.5
+early registered completed,2015–2021,Unclassified,reported_intervention_days,380,13.0,47.0,152.0
+early registered completed,2015–2021,Unclassified,actual_intervention_days,180,15.75,51.0,181.75
+early registered completed,2015–2021,Unclassified,start_to_actual_data_days,175,20.0,72.0,298.0
+early registered completed,2015–2021,Unclassified,actual_intervention_to_actual_data_days,164,0.0,0.0,42.75
+early registered completed,2015–2021,Unclassified,registration_to_trial_end_days_signed,380,33.0,187.0,438.25
+early registered completed,2015–2021,Unclassified,registration_to_actual_data_days_signed,175,24.0,78.0,306.0
+early registered completed,2022–2024,All,reported_trial_days,545,22.0,84.0,252.0
+early registered completed,2022–2024,All,reported_intervention_days,545,14.0,43.0,102.0
+early registered completed,2022–2024,All,actual_intervention_days,185,21.0,55.0,124.0
+early registered completed,2022–2024,All,start_to_actual_data_days,181,25.0,63.0,156.0
+early registered completed,2022–2024,All,actual_intervention_to_actual_data_days,164,0.0,0.0,0.0
+early registered completed,2022–2024,All,registration_to_trial_end_days_signed,545,24.0,91.0,259.0
+early registered completed,2022–2024,All,registration_to_actual_data_days_signed,182,28.0,71.0,165.75
+early registered completed,2022–2024,Digital,reported_trial_days,104,7.75,41.0,171.5
+early registered completed,2022–2024,Digital,reported_intervention_days,104,7.0,23.0,80.5
+early registered completed,2022–2024,Digital,actual_intervention_days,36,10.75,29.5,81.75
+early registered completed,2022–2024,Digital,start_to_actual_data_days,34,15.0,35.0,104.0
+early registered completed,2022–2024,Digital,actual_intervention_to_actual_data_days,33,0.0,0.0,0.0
+early registered completed,2022–2024,Digital,registration_to_trial_end_days_signed,104,8.0,49.0,184.5
+early registered completed,2022–2024,Digital,registration_to_actual_data_days_signed,34,17.75,44.0,103.25
+early registered completed,2022–2024,Field/institutional,reported_trial_days,126,57.75,161.0,362.25
+early registered completed,2022–2024,Field/institutional,reported_intervention_days,126,28.25,61.5,159.0
+early registered completed,2022–2024,Field/institutional,actual_intervention_days,50,46.0,70.5,250.5
+early registered completed,2022–2024,Field/institutional,start_to_actual_data_days,46,64.25,109.0,226.25
+early registered completed,2022–2024,Field/institutional,actual_intervention_to_actual_data_days,40,0.0,0.0,14.25
+early registered completed,2022–2024,Field/institutional,registration_to_trial_end_days_signed,126,60.25,182.5,371.5
+early registered completed,2022–2024,Field/institutional,registration_to_actual_data_days_signed,46,62.0,123.0,239.25
+early registered completed,2022–2024,Lab,reported_trial_days,30,52.0,78.5,144.75
+early registered completed,2022–2024,Lab,reported_intervention_days,30,19.5,54.5,96.25
+early registered completed,2022–2024,Lab,actual_intervention_days,12,27.0,49.0,68.25
+early registered completed,2022–2024,Lab,start_to_actual_data_days,13,18.0,43.0,66.0
+early registered completed,2022–2024,Lab,actual_intervention_to_actual_data_days,12,0.0,0.0,0.0
+early registered completed,2022–2024,Lab,registration_to_trial_end_days_signed,30,54.5,83.0,144.75
+early registered completed,2022–2024,Lab,registration_to_actual_data_days_signed,13,22.0,43.0,70.0
+early registered completed,2022–2024,Mixed digital/field,reported_trial_days,14,22.0,42.0,212.75
+early registered completed,2022–2024,Mixed digital/field,reported_intervention_days,14,18.25,27.5,66.75
+early registered completed,2022–2024,Mixed digital/field,actual_intervention_days,3,10.0,16.0,43.5
+early registered completed,2022–2024,Mixed digital/field,start_to_actual_data_days,5,6.0,6.0,16.0
+early registered completed,2022–2024,Mixed digital/field,actual_intervention_to_actual_data_days,3,0.0,0.0,0.0
+early registered completed,2022–2024,Mixed digital/field,registration_to_trial_end_days_signed,14,25.0,42.5,210.0
+early registered completed,2022–2024,Mixed digital/field,registration_to_actual_data_days_signed,5,9.0,9.0,17.0
+early registered completed,2022–2024,Unclassified,reported_trial_days,271,21.0,68.0,227.0
+early registered completed,2022–2024,Unclassified,reported_intervention_days,271,15.0,38.0,99.5
+early registered completed,2022–2024,Unclassified,actual_intervention_days,84,20.5,48.5,102.0
+early registered completed,2022–2024,Unclassified,start_to_actual_data_days,83,23.0,58.0,126.5
+early registered completed,2022–2024,Unclassified,actual_intervention_to_actual_data_days,76,0.0,0.0,0.0
+early registered completed,2022–2024,Unclassified,registration_to_trial_end_days_signed,271,21.5,78.0,252.5
+early registered completed,2022–2024,Unclassified,registration_to_actual_data_days_signed,84,34.5,67.0,148.0

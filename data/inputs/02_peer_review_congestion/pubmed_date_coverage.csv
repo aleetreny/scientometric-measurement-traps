@@ -1,0 +1,253 @@
+journal,group,pubyear,sampled,eligible,exact_ordered,received,accepted,revised
+American Journal of Pathology,comparison,2018,220,204,204,220,220,210
+American Journal of Pathology,comparison,2019,206,190,190,206,206,189
+American Journal of Pathology,comparison,2020,210,200,198,208,208,200
+American Journal of Pathology,comparison,2021,183,160,160,183,183,159
+American Journal of Pathology,comparison,2022,128,122,122,128,128,120
+American Journal of Pathology,comparison,2023,176,164,164,176,176,164
+American Journal of Pathology,comparison,2024,179,167,165,177,177,167
+American Journal of Pathology,comparison,2025,189,168,166,187,187,169
+American Journal of Pathology,comparison,2026,150,142,142,150,150,140
+American Journal of Surgery,comparison,2018,220,178,177,206,206,166
+American Journal of Surgery,comparison,2019,220,185,184,197,197,178
+American Journal of Surgery,comparison,2020,220,164,164,215,215,200
+American Journal of Surgery,comparison,2021,220,155,155,219,219,194
+American Journal of Surgery,comparison,2022,220,159,159,208,208,186
+American Journal of Surgery,comparison,2023,220,146,145,219,219,195
+American Journal of Surgery,comparison,2024,220,161,161,219,219,204
+American Journal of Surgery,comparison,2025,220,153,153,215,215,203
+American Journal of Surgery,comparison,2026,220,133,133,212,212,192
+Artificial Intelligence in Medicine,computational,2018,111,107,105,110,108,105
+Artificial Intelligence in Medicine,computational,2019,111,110,110,110,110,109
+Artificial Intelligence in Medicine,computational,2020,145,143,142,143,143,141
+Artificial Intelligence in Medicine,computational,2021,137,133,133,135,135,133
+Artificial Intelligence in Medicine,computational,2022,144,143,143,144,144,142
+Artificial Intelligence in Medicine,computational,2023,182,181,181,182,182,181
+Artificial Intelligence in Medicine,computational,2024,210,207,207,208,208,207
+Artificial Intelligence in Medicine,computational,2025,189,188,188,189,189,188
+Artificial Intelligence in Medicine,computational,2026,141,139,139,141,141,140
+BMC Bioinformatics,computational,2018,220,216,156,156,157,0
+BMC Bioinformatics,computational,2019,220,209,155,155,155,0
+BMC Bioinformatics,computational,2020,220,210,192,193,193,1
+BMC Bioinformatics,computational,2021,220,215,215,215,215,1
+BMC Bioinformatics,computational,2022,220,217,217,217,217,0
+BMC Bioinformatics,computational,2023,220,213,212,214,214,0
+BMC Bioinformatics,computational,2024,220,217,217,217,217,0
+BMC Bioinformatics,computational,2025,220,219,219,219,219,0
+BMC Bioinformatics,computational,2026,220,219,219,219,219,0
+Biochemical Society Transactions,comparison,2018,173,171,171,172,172,172
+Biochemical Society Transactions,comparison,2019,155,151,151,151,151,151
+Biochemical Society Transactions,comparison,2020,220,218,217,217,217,217
+Biochemical Society Transactions,comparison,2021,220,219,219,219,219,219
+Biochemical Society Transactions,comparison,2022,170,170,170,170,170,170
+Biochemical Society Transactions,comparison,2023,177,173,173,174,174,174
+Biochemical Society Transactions,comparison,2024,209,208,198,198,198,198
+Biochemical Society Transactions,comparison,2025,123,121,119,121,120,110
+Biochemical Society Transactions,comparison,2026,126,124,124,124,124,124
+Bioinformatics,computational,2018,220,217,188,188,188,5
+Bioinformatics,computational,2019,220,213,199,200,200,175
+Bioinformatics,computational,2020,220,216,182,182,190,180
+Bioinformatics,computational,2021,220,215,193,204,198,200
+Bioinformatics,computational,2022,220,217,177,199,177,197
+Bioinformatics,computational,2023,220,212,174,198,175,197
+Bioinformatics,computational,2024,220,217,164,185,164,183
+Bioinformatics,computational,2025,220,215,190,193,191,189
+Bioinformatics,computational,2026,220,215,199,199,199,194
+Briefings in Bioinformatics,computational,2018,120,118,3,112,3,0
+Briefings in Bioinformatics,computational,2019,190,187,28,184,28,154
+Briefings in Bioinformatics,computational,2020,173,168,164,169,165,169
+Briefings in Bioinformatics,computational,2021,220,216,200,217,205,217
+Briefings in Bioinformatics,computational,2022,220,214,212,219,218,218
+Briefings in Bioinformatics,computational,2023,220,218,216,219,218,219
+Briefings in Bioinformatics,computational,2024,220,211,201,212,204,210
+Briefings in Bioinformatics,computational,2025,220,218,217,217,217,216
+Briefings in Bioinformatics,computational,2026,220,215,213,217,217,209
+Computer Methods and Programs in Biomedicine,computational,2018,220,207,206,208,209,208
+Computer Methods and Programs in Biomedicine,computational,2019,220,217,217,218,218,216
+Computer Methods and Programs in Biomedicine,computational,2020,220,219,219,220,220,87
+Computer Methods and Programs in Biomedicine,computational,2021,220,220,220,220,220,29
+Computer Methods and Programs in Biomedicine,computational,2022,220,220,220,220,220,219
+Computer Methods and Programs in Biomedicine,computational,2023,220,217,216,217,217,217
+Computer Methods and Programs in Biomedicine,computational,2024,220,217,216,216,216,215
+Computer Methods and Programs in Biomedicine,computational,2025,220,220,220,220,220,220
+Computer Methods and Programs in Biomedicine,computational,2026,220,214,214,217,217,216
+FEBS Letters,comparison,2018,220,156,154,206,206,197
+FEBS Letters,comparison,2019,220,206,205,209,209,203
+FEBS Letters,comparison,2020,220,208,206,210,210,200
+FEBS Letters,comparison,2021,212,189,188,193,193,190
+FEBS Letters,comparison,2022,220,203,202,206,206,195
+FEBS Letters,comparison,2023,204,188,187,196,196,186
+FEBS Letters,comparison,2024,220,190,189,212,212,200
+FEBS Letters,comparison,2025,220,195,187,203,215,187
+FEBS Letters,comparison,2026,220,205,201,214,217,201
+Genome Biology,computational,2018,220,190,170,173,173,0
+Genome Biology,computational,2019,220,184,177,195,195,1
+Genome Biology,computational,2020,220,197,194,200,200,0
+Genome Biology,computational,2021,220,196,196,198,198,0
+Genome Biology,computational,2022,220,206,206,206,206,0
+Genome Biology,computational,2023,220,213,212,215,215,0
+Genome Biology,computational,2024,220,206,206,210,210,0
+Genome Biology,computational,2025,220,213,213,213,213,0
+Genome Biology,computational,2026,220,217,217,217,217,0
+Genome Biology and Evolution,computational,2018,220,207,0,0,216,0
+Genome Biology and Evolution,computational,2019,220,196,0,0,214,0
+Genome Biology and Evolution,computational,2020,220,210,0,0,216,0
+Genome Biology and Evolution,computational,2021,220,197,5,5,212,5
+Genome Biology and Evolution,computational,2022,180,167,8,8,170,7
+Genome Biology and Evolution,computational,2023,220,213,10,10,215,9
+Genome Biology and Evolution,computational,2024,220,214,0,0,214,0
+Genome Biology and Evolution,computational,2025,220,211,0,0,210,0
+Genome Biology and Evolution,computational,2026,220,210,0,3,207,3
+Genome Research,computational,2018,197,187,185,185,185,0
+Genome Research,computational,2019,180,175,174,174,174,0
+Genome Research,computational,2020,164,161,160,160,160,0
+Genome Research,computational,2021,195,193,189,189,189,0
+Genome Research,computational,2022,146,142,139,139,139,0
+Genome Research,computational,2023,157,156,156,156,156,0
+Genome Research,computational,2024,184,180,174,174,174,0
+Genome Research,computational,2025,211,210,201,202,202,0
+Genome Research,computational,2026,220,215,214,214,214,0
+GigaScience,computational,2018,169,159,157,159,158,0
+GigaScience,computational,2019,173,161,160,162,161,149
+GigaScience,computational,2020,163,157,145,157,145,157
+GigaScience,computational,2021,105,101,93,99,93,98
+GigaScience,computational,2022,220,212,204,213,206,207
+GigaScience,computational,2023,8,8,8,8,8,8
+GigaScience,computational,2024,118,116,115,116,115,115
+GigaScience,computational,2025,169,166,164,164,164,163
+GigaScience,computational,2026,120,118,113,113,113,111
+Human Pathology,comparison,2018,220,200,200,220,220,198
+Human Pathology,comparison,2019,130,125,125,130,130,98
+Human Pathology,comparison,2020,155,151,151,155,155,128
+Human Pathology,comparison,2021,114,112,112,114,114,93
+Human Pathology,comparison,2022,175,170,170,173,173,127
+Human Pathology,comparison,2023,145,137,137,145,145,113
+Human Pathology,comparison,2024,137,125,125,136,136,117
+Human Pathology,comparison,2025,182,168,168,182,182,128
+Human Pathology,comparison,2026,171,164,164,171,171,138
+JAMIA,computational,2018,220,200,198,205,205,17
+JAMIA,computational,2019,213,186,186,193,193,153
+JAMIA,computational,2020,220,201,198,213,210,178
+JAMIA,computational,2021,220,192,187,207,203,124
+JAMIA,computational,2022,220,196,195,209,208,185
+JAMIA,computational,2023,220,202,199,213,207,195
+JAMIA,computational,2024,220,208,207,215,212,201
+JAMIA,computational,2025,220,207,196,211,200,175
+JAMIA,computational,2026,220,214,212,216,214,147
+Journal of Biological Chemistry,comparison,2018,220,207,0,187,0,184
+Journal of Biological Chemistry,comparison,2019,220,200,0,178,0,177
+Journal of Biological Chemistry,comparison,2020,220,197,33,190,33,189
+Journal of Biological Chemistry,comparison,2021,220,209,201,203,203,199
+Journal of Biological Chemistry,comparison,2022,220,212,211,212,213,210
+Journal of Biological Chemistry,comparison,2023,220,218,212,212,217,209
+Journal of Biological Chemistry,comparison,2024,220,215,212,212,215,210
+Journal of Biological Chemistry,comparison,2025,220,213,210,210,210,206
+Journal of Biological Chemistry,comparison,2026,220,215,213,213,213,210
+Journal of Biomedical Informatics,computational,2018,201,186,186,193,193,186
+Journal of Biomedical Informatics,computational,2019,216,212,200,201,201,200
+Journal of Biomedical Informatics,computational,2020,220,211,211,215,215,211
+Journal of Biomedical Informatics,computational,2021,220,214,214,217,217,213
+Journal of Biomedical Informatics,computational,2022,211,202,202,211,211,204
+Journal of Biomedical Informatics,computational,2023,220,218,218,220,220,216
+Journal of Biomedical Informatics,computational,2024,153,148,148,153,153,148
+Journal of Biomedical Informatics,computational,2025,200,194,194,197,197,197
+Journal of Biomedical Informatics,computational,2026,146,139,139,145,145,141
+Journal of Cell Science,comparison,2018,220,207,169,169,169,0
+Journal of Cell Science,comparison,2019,220,202,168,168,168,0
+Journal of Cell Science,comparison,2020,220,213,169,170,170,0
+Journal of Cell Science,comparison,2021,220,214,181,181,181,0
+Journal of Cell Science,comparison,2022,220,206,165,165,165,0
+Journal of Cell Science,comparison,2023,220,206,157,157,157,0
+Journal of Cell Science,comparison,2024,220,213,158,158,158,0
+Journal of Cell Science,comparison,2025,220,217,162,162,162,0
+Journal of Cell Science,comparison,2026,220,214,169,216,169,0
+Journal of Clinical Investigation,comparison,2018,220,180,162,162,162,0
+Journal of Clinical Investigation,comparison,2019,220,173,94,94,94,0
+Journal of Clinical Investigation,comparison,2020,220,190,160,160,160,0
+Journal of Clinical Investigation,comparison,2021,220,175,140,140,140,0
+Journal of Clinical Investigation,comparison,2022,220,173,146,146,146,0
+Journal of Clinical Investigation,comparison,2023,220,187,152,152,152,0
+Journal of Clinical Investigation,comparison,2024,220,203,139,139,139,0
+Journal of Clinical Investigation,comparison,2025,220,188,139,139,139,0
+Journal of Clinical Investigation,comparison,2026,220,177,126,126,126,0
+Journal of Computational Biology,computational,2018,144,141,0,0,0,0
+Journal of Computational Biology,computational,2019,184,181,0,0,0,0
+Journal of Computational Biology,computational,2020,94,93,0,0,0,0
+Journal of Computational Biology,computational,2021,63,57,0,0,0,0
+Journal of Computational Biology,computational,2022,117,113,0,0,0,0
+Journal of Computational Biology,computational,2023,84,84,0,0,0,0
+Journal of Computational Biology,computational,2024,93,92,0,0,0,0
+Journal of Computational Biology,computational,2025,69,66,0,0,0,0
+Journal of Computational Biology,computational,2026,85,85,0,0,0,0
+Journal of Experimental Medicine,comparison,2018,220,186,183,183,183,181
+Journal of Experimental Medicine,comparison,2019,198,163,160,160,160,160
+Journal of Experimental Medicine,comparison,2020,220,183,171,171,171,168
+Journal of Experimental Medicine,comparison,2021,220,189,179,179,179,179
+Journal of Experimental Medicine,comparison,2022,220,186,180,180,180,180
+Journal of Experimental Medicine,comparison,2023,203,168,149,149,149,149
+Journal of Experimental Medicine,comparison,2024,206,183,147,147,147,147
+Journal of Experimental Medicine,comparison,2025,215,195,171,171,171,171
+Journal of Experimental Medicine,comparison,2026,175,153,129,129,129,129
+Journal of Immunology,comparison,2018,220,211,207,207,207,0
+Journal of Immunology,comparison,2019,220,211,206,206,206,0
+Journal of Immunology,comparison,2020,220,211,210,210,210,0
+Journal of Immunology,comparison,2021,220,211,208,210,210,0
+Journal of Immunology,comparison,2022,220,206,202,202,202,0
+Journal of Immunology,comparison,2023,220,214,209,209,209,0
+Journal of Immunology,comparison,2024,220,208,207,209,209,0
+Journal of Immunology,comparison,2025,220,210,205,207,206,24
+Journal of Immunology,comparison,2026,220,218,217,217,217,185
+Journal of Pathology,comparison,2018,191,167,165,187,187,179
+Journal of Pathology,comparison,2019,160,141,139,151,151,146
+Journal of Pathology,comparison,2020,145,132,131,143,143,134
+Journal of Pathology,comparison,2021,136,123,121,132,131,124
+Journal of Pathology,comparison,2022,132,123,122,130,131,119
+Journal of Pathology,comparison,2023,141,131,129,137,141,127
+Journal of Pathology,comparison,2024,120,110,109,115,120,106
+Journal of Pathology,comparison,2025,127,120,118,123,127,113
+Journal of Pathology,comparison,2026,125,123,122,122,125,115
+Journal of Surgical Research,comparison,2018,220,210,209,214,214,214
+Journal of Surgical Research,comparison,2019,220,212,211,217,216,217
+Journal of Surgical Research,comparison,2020,220,205,204,212,212,207
+Journal of Surgical Research,comparison,2021,220,210,210,217,217,210
+Journal of Surgical Research,comparison,2022,220,216,216,220,220,216
+Journal of Surgical Research,comparison,2023,220,214,214,217,217,213
+Journal of Surgical Research,comparison,2024,220,210,210,219,219,211
+Journal of Surgical Research,comparison,2025,220,206,206,218,218,207
+Journal of Surgical Research,comparison,2026,220,212,212,220,220,211
+Journal of Thoracic Oncology,comparison,2018,102,98,0,0,0,0
+Journal of Thoracic Oncology,comparison,2019,95,89,0,0,0,0
+Journal of Thoracic Oncology,comparison,2020,81,79,0,0,0,0
+Journal of Thoracic Oncology,comparison,2021,114,114,0,0,0,0
+Journal of Thoracic Oncology,comparison,2022,115,115,0,0,0,0
+Journal of Thoracic Oncology,comparison,2023,127,127,0,0,0,0
+Journal of Thoracic Oncology,comparison,2024,142,141,0,0,0,0
+Journal of Thoracic Oncology,comparison,2025,127,127,0,0,0,0
+Journal of Thoracic Oncology,comparison,2026,53,47,0,0,0,0
+Laboratory Investigation,comparison,2018,183,180,180,180,180,178
+Laboratory Investigation,comparison,2019,185,178,154,158,158,152
+Laboratory Investigation,comparison,2020,141,135,111,111,111,109
+Laboratory Investigation,comparison,2021,180,168,144,145,145,143
+Laboratory Investigation,comparison,2022,115,106,82,83,83,80
+Laboratory Investigation,comparison,2023,163,161,161,161,161,158
+Laboratory Investigation,comparison,2024,108,105,105,108,108,106
+Laboratory Investigation,comparison,2025,130,119,119,121,121,120
+Laboratory Investigation,comparison,2026,79,70,69,76,76,73
+Nucleic Acids Research,computational,2018,220,215,214,214,214,0
+Nucleic Acids Research,computational,2019,220,215,215,215,215,175
+Nucleic Acids Research,computational,2020,220,216,215,215,215,213
+Nucleic Acids Research,computational,2021,220,213,213,213,213,204
+Nucleic Acids Research,computational,2022,220,211,211,211,211,210
+Nucleic Acids Research,computational,2023,220,210,210,210,210,203
+Nucleic Acids Research,computational,2024,220,207,207,208,208,204
+Nucleic Acids Research,computational,2025,220,205,204,204,204,197
+Nucleic Acids Research,computational,2026,220,208,208,208,208,204
+PLOS Computational Biology,computational,2018,220,213,204,204,204,177
+PLOS Computational Biology,computational,2019,220,206,197,198,198,164
+PLOS Computational Biology,computational,2020,220,213,206,206,206,174
+PLOS Computational Biology,computational,2021,220,205,198,198,198,171
+PLOS Computational Biology,computational,2022,220,204,195,195,195,165
+PLOS Computational Biology,computational,2023,220,211,195,195,195,162
+PLOS Computational Biology,computational,2024,220,217,206,206,206,178
+PLOS Computational Biology,computational,2025,220,217,204,204,204,163
+PLOS Computational Biology,computational,2026,220,217,203,203,203,158

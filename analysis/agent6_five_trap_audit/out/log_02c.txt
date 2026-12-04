@@ -1,0 +1,12 @@
+                       universe                     spec       b  p_hc3  p_field_cluster  se_hc3  se_cl  n_clusters
+                      all-venue                principal -2.1656 0.0000           0.0002  0.5236 0.5829          34
+                      all-venue                 post-pre -2.3018 0.0003           0.0003  0.6288 0.6330          34
+                      all-venue                 2024->25 -3.3476 0.0004           0.0016  0.9415 1.0604          34
+balanced min50 (7,802 journals) post-pre (journal level)  0.6600 0.0347           0.0771  0.3126 0.3733          34
+balanced min50 (7,802 journals) 2024->25 (journal level)  0.0041 0.9938           0.9950  0.5244 0.6480          34
+
+Spec curve (72 specs): median b = +0.50; range [-0.39, +1.53]; share b>0: 0.88; share significantly <0 at 5%: 0.00; significantly >0: 0.10
+min lower-CI across specs: -1.27 (all-venue post-pre = -2.30)
+
+222,170 composition check: 222170 {'CT.gov primary completion': 151760, 'CT.gov results posting': 30754, 'AEA field': 410, 'AEA digital': 139, 'PubMed review': 39107}
+corr(log_wait, medium_people) = 0.695 | corr(log_wait, regulatory_restriction) = 

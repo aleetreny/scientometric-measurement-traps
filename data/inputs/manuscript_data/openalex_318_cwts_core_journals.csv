@@ -1,0 +1,319 @@
+domain,field,subfield,core_j_2015,core_j_2016,core_j_2017,core_j_2018,core_j_2019,core_j_2020,core_j_2021,core_j_2022,core_j_2023,core_j_2024,core_j_2025
+Arts & Humanities,Arts,Architecture & Design,970,1000,1067,1173,1349,1482,1675,1679,2137,2593,2932
+Arts & Humanities,Arts,Digital & New Media Arts,476,514,591,509,568,560,600,582,658,663,800
+Arts & Humanities,Arts,Film Studies,499,474,481,446,509,472,520,534,643,655,760
+Arts & Humanities,Arts,Music & Musicology,1046,1131,1101,1106,1097,1180,1375,1298,1478,1722,1666
+Arts & Humanities,Arts,Theater & Performance Studies,523,532,524,545,595,613,627,689,625,640,739
+Arts & Humanities,Arts,Visual Arts & Art History,2008,2071,1985,2117,2622,2404,2638,2330,2752,3022,3227
+Arts & Humanities,History,Ancient History,858,912,758,703,763,840,945,828,949,938,907
+Arts & Humanities,History,Art & Intellectual History,1101,1275,1155,1148,997,1047,1098,958,1161,1198,1212
+Arts & Humanities,History,Colonial & Postcolonial History,398,388,422,414,415,463,456,431,469,535,537
+Arts & Humanities,History,Early Modern History,24,21,26,14,32,31,28,42,52,39,47
+Arts & Humanities,History,History of Science & Technology,5236,4988,5008,5030,5026,4988,5489,4897,4756,4898,4747
+Arts & Humanities,History,Medieval History,225,181,193,195,223,205,693,229,258,278,257
+Arts & Humanities,History,Modern & Contemporary History,437,367,428,431,369,369,516,360,408,401,334
+Arts & Humanities,History,Political & Military History,136,142,140,113,133,108,146,126,141,185,185
+Arts & Humanities,History,Regional & Area Studies,660,676,601,667,611,631,683,666,834,1087,1044
+Arts & Humanities,History,Religious History,130,175,182,158,174,176,219,187,229,249,241
+Arts & Humanities,History,Social & Cultural History,1632,1720,1662,1578,1455,1723,1853,1470,1455,1386,1368
+Arts & Humanities,Languages & Linguistics,Applied Linguistics & Language Teaching,2486,2519,2594,2740,2944,3074,3385,3432,3876,4609,4866
+Arts & Humanities,Languages & Linguistics,Computational Linguistics,109,84,84,102,83,95,72,83,95,97,90
+Arts & Humanities,Languages & Linguistics,Historical & Comparative Linguistics,328,331,336,291,303,370,393,336,335,337,350
+Arts & Humanities,Languages & Linguistics,Psycholinguistics,52,57,44,51,36,50,59,32,36,30,31
+Arts & Humanities,Languages & Linguistics,Semantics & Pragmatics,1158,1117,1199,1172,1285,1350,1458,1690,1466,1542,1516
+Arts & Humanities,Languages & Linguistics,Sociolinguistics,1621,1647,1786,1729,1915,2249,2222,2336,2320,2667,2867
+Arts & Humanities,Languages & Linguistics,Syntax & Grammar,1686,1594,1600,1765,1644,1668,1815,1867,1569,1759,1799
+Arts & Humanities,Languages & Linguistics,Translation Studies,799,902,964,920,1018,1103,1272,1410,1679,1877,2055
+Arts & Humanities,Literature,American Literature,182,162,169,169,138,179,199,179,243,273,184
+Arts & Humanities,Literature,Comparative Literature,128,203,192,158,119,118,113,130,169,201,193
+Arts & Humanities,Literature,English Literature,2,1,0,1,2,4,1,4,5,3,4
+Arts & Humanities,Literature,European Literature,215,230,227,223,244,229,251,175,182,191,178
+Arts & Humanities,Literature,Literary Theory & Criticism,2641,2994,2927,3128,3101,3424,3584,3513,3592,4047,4254
+Arts & Humanities,Literature,Medieval & Early Modern Literature,68,106,76,82,73,89,128,67,113,122,106
+Arts & Humanities,Literature,Narrative Studies,148,149,175,145,175,165,145,167,149,166,145
+Arts & Humanities,Literature,Poetry & Poetics,246,275,316,261,207,233,248,260,276,282,269
+Arts & Humanities,Literature,Postcolonial Literature,280,274,320,345,303,401,418,405,543,625,587
+Arts & Humanities,Literature,World Literature,322,268,262,280,266,285,341,288,330,335,286
+Arts & Humanities,Philosophy,Aesthetics,280,321,359,376,399,355,422,366,380,476,415
+Arts & Humanities,Philosophy,Continental Philosophy,862,799,897,916,937,982,1133,1024,1232,1245,1305
+Arts & Humanities,Philosophy,Ethics & Moral Philosophy,1090,1128,1176,1105,1253,1307,1288,1190,1318,1370,1310
+Arts & Humanities,Philosophy,History of Philosophy,605,625,534,547,641,545,657,587,663,684,679
+Arts & Humanities,Philosophy,Logic & Philosophy of Language,671,620,624,585,612,623,670,593,578,666,612
+Arts & Humanities,Philosophy,Metaphysics & Epistemology,995,1052,973,1101,1061,1111,1246,1162,1195,1179,1309
+Arts & Humanities,Philosophy,Philosophy of Mind,336,251,269,267,237,235,235,229,246,247,209
+Arts & Humanities,Philosophy,Philosophy of Science,394,415,414,413,417,467,515,429,391,467,445
+Arts & Humanities,Philosophy,Political Philosophy,93,116,98,89,121,107,126,97,97,114,113
+Arts & Humanities,Religion,Biblical Studies,79,73,79,83,95,106,136,136,140,189,180
+Arts & Humanities,Religion,Buddhist & Eastern Religions,165,167,274,241,252,271,315,318,482,556,674
+Arts & Humanities,Religion,Christian Theology,344,370,312,321,357,428,443,364,433,432,422
+Arts & Humanities,Religion,Comparative Religion,28,21,30,31,24,33,36,38,30,32,42
+Arts & Humanities,Religion,Islamic Studies,95,87,114,89,120,174,157,178,193,201,205
+Arts & Humanities,Religion,Religion & Society,822,894,953,1020,984,1097,1247,1119,1272,1255,1398
+Arts & Humanities,Religion,Theology & Ethics,164,166,143,156,238,234,284,262,286,329,380
+Formal Sciences,Computer Science,Algorithms & Theory of Computation,15125,15271,15321,15903,16785,17768,18078,18476,18061,19357,20763
+Formal Sciences,Computer Science,Artificial Intelligence & Machine Learning,13365,14082,15147,17317,20518,25099,28821,32321,36847,46158,56721
+Formal Sciences,Computer Science,Computer Graphics & Visualization,1860,2033,1929,1915,1860,1870,1940,1832,1771,1907,2017
+Formal Sciences,Computer Science,Computer Vision,12599,13292,13368,14686,17270,19538,21362,24635,27188,31514,35491
+Formal Sciences,Computer Science,Cybersecurity & Cryptography,13826,14919,15564,16802,19832,22552,24198,26337,28174,32735,37210
+Formal Sciences,Computer Science,Databases & Information Retrieval,5093,5156,5277,5252,5785,5567,5712,5999,6204,6507,7080
+Formal Sciences,Computer Science,Distributed & Parallel Computing,4314,4342,4284,3943,3701,3430,3329,3132,3138,3544,4327
+Formal Sciences,Computer Science,Human-Computer Interaction,2334,2362,2526,3002,3264,3482,4041,4167,4617,5245,5654
+Formal Sciences,Computer Science,Natural Language Processing,3841,4008,4253,4571,5517,6423,6889,7703,8713,10234,11544
+Formal Sciences,Computer Science,Robotics,1737,1942,2231,2617,3129,3775,4136,5015,5740,6710,8007
+Formal Sciences,Computer Science,Software Engineering,5351,5390,5680,5206,5622,5547,5851,5921,6636,7207,8848
+Formal Sciences,Computer Science,Systems & Networking,12516,12903,12673,12375,13327,13057,12494,11699,11218,11689,12514
+Formal Sciences,Mathematics,Algebra,5096,5560,5246,5121,5659,5452,5712,5835,5481,5708,6095
+Formal Sciences,Mathematics,Analysis & PDEs,12691,13140,13199,13352,13751,14828,15480,15736,14638,15331,15882
+Formal Sciences,Mathematics,Applied Mathematics,5389,5898,6232,6538,7047,7735,8034,7738,7559,7958,8645
+Formal Sciences,Mathematics,Combinatorics & Discrete Mathematics,2291,2321,2450,2681,2646,3077,3142,3142,3195,3361,3563
+Formal Sciences,Mathematics,Dynamical Systems,2151,2121,2172,2182,2056,2313,2436,2371,2141,2281,2469
+Formal Sciences,Mathematics,Geometry & Topology,3416,3397,3615,3692,3833,3780,3879,4171,4058,4233,4401
+Formal Sciences,Mathematics,Mathematical Logic & Foundations,1179,1149,1393,1196,1307,1292,1254,1324,1204,1230,1296
+Formal Sciences,Mathematics,Number Theory,2873,2989,3049,3096,3306,3222,3610,3638,3391,3651,3884
+Formal Sciences,Mathematics,Numerical Analysis & Scientific Computing,2431,2549,2405,2611,2761,2847,2994,2795,2877,2838,2769
+Formal Sciences,Mathematics,Optimization & Operations Research,628,622,622,629,594,698,667,712,623,729,755
+Formal Sciences,Mathematics,Probability Theory,7638,8319,8281,8550,8730,8963,9802,9561,9152,9527,10120
+Formal Sciences,Statistics,Bayesian Statistics,1162,1154,1169,1196,1223,1303,1341,1230,1172,1244,1357
+Formal Sciences,Statistics,Biostatistics,780,829,723,804,811,848,845,816,767,905,998
+Formal Sciences,Statistics,Multivariate Analysis,574,692,638,651,711,757,796,669,666,663,700
+Formal Sciences,Statistics,Nonparametric Methods,116,151,121,109,109,121,130,102,115,124,135
+Formal Sciences,Statistics,Statistical Computing,723,736,868,900,1023,1068,984,1025,977,961,969
+Formal Sciences,Statistics,Survey Methodology,939,916,976,950,956,987,1086,1001,1009,1114,1144
+Health Sciences,Medicine & Clinical Sciences,Anesthesiology & Pain Medicine,12445,12876,13206,12882,14544,14819,14441,14028,14410,15418,18040
+Health Sciences,Medicine & Clinical Sciences,Cardiology & Cardiovascular Medicine,44665,47107,46787,47093,49563,55209,55123,52838,53486,56771,64326
+Health Sciences,Medicine & Clinical Sciences,Dentistry & Oral Health,18083,18439,20010,19497,21374,24890,25577,23829,23897,27251,31113
+Health Sciences,Medicine & Clinical Sciences,Dermatology,10747,11651,12137,12631,13791,16438,16511,15877,16062,17498,19175
+Health Sciences,Medicine & Clinical Sciences,Emergency Medicine,7458,7529,7527,7291,8076,9251,8870,7966,8023,8733,9852
+Health Sciences,Medicine & Clinical Sciences,Endocrinology & Metabolism,28379,28994,29625,29774,30846,32610,32792,32662,31620,34559,38101
+Health Sciences,Medicine & Clinical Sciences,Gastroenterology & Hepatology,18434,18525,19003,18719,19972,21862,22242,22148,22578,24968,27576
+Health Sciences,Medicine & Clinical Sciences,Infectious Disease,37196,39305,38828,38398,39988,72930,78163,69517,57855,53530,52699
+Health Sciences,Medicine & Clinical Sciences,Internal Medicine & General Practice,57488,60284,62005,62709,67093,74871,76895,75072,74788,81262,90474
+Health Sciences,Medicine & Clinical Sciences,Nephrology & Urology,27033,28707,29190,29131,31210,31777,32515,31402,31744,37377,41170
+Health Sciences,Medicine & Clinical Sciences,Neurology & Neurosurgery,39430,40490,43877,42842,46832,46562,50045,47261,48541,52670,60685
+Health Sciences,Medicine & Clinical Sciences,Nursing & Allied Health,10036,10781,11357,10249,10717,11547,11937,11649,11793,13035,14427
+Health Sciences,Medicine & Clinical Sciences,Obstetrics & Gynecology,23244,24008,24383,25331,27032,30324,30985,30978,31678,32756,38468
+Health Sciences,Medicine & Clinical Sciences,Oncology,63210,65359,67999,68469,74790,80436,84017,83712,83953,91206,100623
+Health Sciences,Medicine & Clinical Sciences,Ophthalmology & Otolaryngology,20602,22350,22766,22671,24446,27942,29095,27909,26792,28662,31067
+Health Sciences,Medicine & Clinical Sciences,Orthopedics & Rehabilitation,41198,44199,45882,46019,50367,53301,55301,52987,51803,56893,62810
+Health Sciences,Medicine & Clinical Sciences,Pediatrics,15728,15916,16675,16482,17686,19323,20374,19379,18522,19442,21070
+Health Sciences,Medicine & Clinical Sciences,Psychiatry & Mental Health,16870,17477,18476,18466,19987,21297,21993,20807,20828,21618,23458
+Health Sciences,Medicine & Clinical Sciences,Pulmonary & Critical Care,24741,25649,25712,27327,28478,30608,30629,28596,27893,29415,34256
+Health Sciences,Medicine & Clinical Sciences,Radiology & Medical Imaging,16796,17844,15607,16748,17720,19519,20865,20656,22691,27036,32017
+Health Sciences,Medicine & Clinical Sciences,Surgery & Surgical Specialties,20711,21694,22295,23248,25200,27335,27333,27114,28110,31006,34160
+Health Sciences,Nutrition & Dietetics,"Clinical Nutrition, Dietetics & Obesity",5073,5124,4905,5073,5181,5367,5074,4756,4994,5030,5574
+Health Sciences,Nutrition & Dietetics,Human Nutrition & Metabolism,5644,6030,6041,6565,7365,8146,8319,8020,8457,9019,9772
+Health Sciences,Nutrition & Dietetics,Maternal & Child Nutrition,2607,2784,2920,3283,3858,4012,4166,3955,3842,4189,4367
+Health Sciences,Nutrition & Dietetics,Public Health & Community Nutrition,1511,1669,1586,1739,1848,2082,2292,2065,2040,2149,2196
+Health Sciences,Public Health & Epidemiology,"Chronic Disease, Cancer & Injury Epidemiology",1946,1885,1835,1927,1904,1840,1792,1718,1647,1621,1884
+Health Sciences,Public Health & Epidemiology,Environmental & Occupational Health,2397,2509,2463,2671,3010,3277,3506,3566,3512,3848,4413
+Health Sciences,Public Health & Epidemiology,Epidemiologic Methods & Study Design,3035,3166,3179,3282,3675,10465,11577,9381,7526,6935,6875
+Health Sciences,Public Health & Epidemiology,Global Health & Health Equity,3073,3242,3315,3471,3449,4064,4267,4065,4236,4611,5168
+Health Sciences,Public Health & Epidemiology,"Health Systems, Services & Policy",2850,2794,2883,2683,2804,3561,3577,3588,3487,3621,3974
+Health Sciences,Public Health & Epidemiology,Infectious Disease Epidemiology,6844,6705,6454,6474,6831,8391,11418,10843,9547,8505,8629
+Health Sciences,Public Health & Epidemiology,"Maternal, Child & Reproductive Health Epidemiology",2742,2884,3067,3128,3359,3631,3567,3488,3463,3466,3853
+Life Sciences,Agricultural Sciences,Agricultural Economics & Policy,1790,1890,1994,2206,2166,2343,2469,2609,2502,2516,2969
+Life Sciences,Agricultural Sciences,Animal Science,6939,7131,7384,7730,8023,8577,8565,8493,8070,8566,9294
+Life Sciences,Agricultural Sciences,Aquaculture & Fisheries,401,413,349,366,386,427,457,424,407,457,499
+Life Sciences,Agricultural Sciences,Crop Science & Agronomy,20115,20452,22763,23888,25488,28640,28832,31036,31533,36631,40768
+Life Sciences,Agricultural Sciences,Food Science & Technology,18248,18754,19696,20464,22014,25346,25618,26457,26710,29933,32561
+Life Sciences,Agricultural Sciences,Forestry & Agroforestry,2046,1902,2186,2041,2007,2361,2539,2523,2468,2696,2966
+Life Sciences,Agricultural Sciences,Horticulture,6372,5828,6596,6957,7085,7865,8045,8380,8248,9425,10195
+Life Sciences,Agricultural Sciences,Pest Management & Entomology,8325,8564,9791,9916,10446,11364,11033,10447,10580,11746,12708
+Life Sciences,Agricultural Sciences,Plant Pathology,9051,9270,9960,10030,10511,11971,12610,12666,12630,13262,14872
+Life Sciences,Agricultural Sciences,Soil Science,7376,8162,8208,8798,9317,10380,11060,11298,11313,12248,13727
+Life Sciences,Biology,Bioinformatics & Computational Biology,20,9,8,13,13,15,9,11,10,26,12
+Life Sciences,Biology,Botany & Plant Biology,2609,2616,2822,2829,3386,3405,3567,3291,2787,2940,2959
+Life Sciences,Biology,Ecology,4737,4883,5712,6463,6521,7884,8079,7656,8056,9086,10449
+Life Sciences,Biology,Evolutionary Biology,2597,2596,2469,2473,2627,2437,2490,2317,2065,2057,2169
+Life Sciences,Biology,Marine Biology,4187,4420,4630,4604,4629,5319,5490,5373,5242,5603,6255
+Life Sciences,Biology,Microbiology,2592,2726,2869,3126,3072,3442,3402,3447,3387,3827,4392
+Life Sciences,Biology,Taxonomy & Systematics,3099,3159,3189,3104,3146,3403,3424,3102,3032,3317,3457
+Life Sciences,Biology,Zoology & Animal Biology,6154,6480,6738,6809,7578,8328,8427,8542,8103,8945,9931
+Life Sciences,Biomedical Sciences,Biochemistry,43129,42992,41715,42009,41686,43601,42972,41966,40381,42156,43256
+Life Sciences,Biomedical Sciences,Biomedical Engineering & Imaging,12087,12535,12339,12965,13777,14235,14569,14906,14670,15738,16364
+Life Sciences,Biomedical Sciences,Cancer Biology,15190,15709,16636,17232,17998,19546,19929,18337,15879,16299,16992
+Life Sciences,Biomedical Sciences,Drug Discovery & Pharmaceutical Sciences,8467,8611,8627,8916,9267,9815,9619,9642,9882,10796,11434
+Life Sciences,Biomedical Sciences,Genetics & Genomic Medicine,42706,42005,42817,42566,45630,46954,50121,49070,47106,51119,52570
+Life Sciences,Biomedical Sciences,Immunology,15562,15837,15966,16045,16782,18326,19048,18697,18617,19721,21209
+Life Sciences,Biomedical Sciences,Pathology,2834,2887,2837,3144,3437,3912,4002,4121,4121,4812,5226
+Life Sciences,Biomedical Sciences,Pharmacology & Toxicology,14807,14819,14978,14756,14889,15630,15219,14716,14031,15098,16298
+Life Sciences,Biomedical Sciences,Physiology,11062,11019,10854,10642,11026,11449,11362,11055,10484,11639,11996
+Life Sciences,Biomedical Sciences,Stem Cell & Regenerative Medicine,5460,4973,4837,4829,4556,4793,4827,4764,4344,4523,4732
+Life Sciences,Biomedical Sciences,Virology & Medical Microbiology,26326,27753,28082,28789,30972,33127,33542,34442,33523,35821,38646
+Life Sciences,Neuroscience,Behavioral Neuroscience,5258,5065,5061,4838,4717,4662,4571,4292,4170,4019,4332
+Life Sciences,Neuroscience,Cellular & Molecular Neuroscience,8326,7974,8211,8045,7853,8072,8090,7806,7554,7754,8336
+Life Sciences,Neuroscience,Clinical Neuroscience,1676,1765,1808,1767,2023,2115,2226,2098,2151,2198,2545
+Life Sciences,Neuroscience,Cognitive Neuroscience,11287,10951,11090,11124,11111,11205,11647,10818,10477,10830,11619
+Life Sciences,Neuroscience,Computational Neuroscience,2110,2296,2298,2622,2681,2966,3309,3331,3541,3965,4529
+Life Sciences,Neuroscience,Developmental Neuroscience,4067,3969,4079,3962,4239,4341,4569,4552,4356,4595,4938
+Life Sciences,Neuroscience,Neuroimaging,2815,2784,3444,3317,4421,4038,4661,4863,5294,5348,7035
+Life Sciences,Neuroscience,Systems Neuroscience,7897,7643,7731,7403,7674,7965,8375,7767,7530,7552,8316
+Life Sciences,Veterinary Medicine,Veterinary Clinical Sciences & Surgery,4342,4722,4917,5097,5078,5448,5611,5364,5257,5625,6000
+Life Sciences,Veterinary Medicine,"Veterinary Infectious Disease, Zoonoses & One Health",1740,1763,1822,1816,1897,2392,2367,2157,2200,2309,2704
+Life Sciences,Veterinary Medicine,Veterinary Preventive Medicine & Animal Health,342,409,406,480,476,532,591,551,574,552,649
+Physical Sciences,Chemistry,Analytical Chemistry,17285,16992,16934,17601,17228,18155,17505,17352,17615,18094,19054
+Physical Sciences,Chemistry,Catalysis,11310,11250,11277,11200,11077,10522,10471,9657,9361,9717,9490
+Physical Sciences,Chemistry,Electrochemistry,1102,1128,1069,1014,994,1076,968,927,939,940,968
+Physical Sciences,Chemistry,Inorganic Chemistry,6272,6197,6119,5827,5614,5383,5290,5156,5059,5248,5238
+Physical Sciences,Chemistry,Materials Chemistry,3219,3271,3373,3741,3934,4079,4271,4395,4608,4969,5127
+Physical Sciences,Chemistry,Medicinal Chemistry,2548,2770,2953,2928,2839,3169,2973,3096,3137,3380,3449
+Physical Sciences,Chemistry,Nanochemistry,1687,1807,1838,1805,1920,1851,1760,1823,1708,1721,1667
+Physical Sciences,Chemistry,Organic Chemistry,16744,17237,17215,17642,17890,17628,17297,17888,18012,19348,19368
+Physical Sciences,Chemistry,Physical & Theoretical Chemistry,7557,7563,7605,7359,7163,7042,6784,6497,6039,6210,5990
+Physical Sciences,Chemistry,Polymer Chemistry,2753,2758,2708,2641,2780,2955,2903,2751,2675,2787,2712
+Physical Sciences,Earth & Planetary Sciences,Atmospheric Science & Meteorology,11116,11524,11293,12067,12327,13680,14293,14036,13004,13768,14751
+Physical Sciences,Earth & Planetary Sciences,Geology & Geochemistry,9079,10226,10560,10596,11770,12399,12641,11979,11654,11880,12651
+Physical Sciences,Earth & Planetary Sciences,Geophysics & Seismology,6223,6629,6637,6657,7244,7265,8127,7943,7412,8131,8306
+Physical Sciences,Earth & Planetary Sciences,Mineralogy & Petrology,682,726,741,770,841,810,819,940,805,842,945
+Physical Sciences,Earth & Planetary Sciences,Oceanography,8913,9500,9232,9380,10050,10588,10987,10774,10255,11282,11976
+Physical Sciences,Earth & Planetary Sciences,Paleontology,5663,5560,6039,5811,5950,6365,6566,6123,5940,5839,6224
+Physical Sciences,Earth & Planetary Sciences,Volcanology & Tectonics,1366,1384,1258,1277,1374,1379,1475,1324,1351,1181,1241
+Physical Sciences,Engineering,Aerospace Engineering,9071,9709,10105,11296,11819,12951,13759,15042,14889,16593,18817
+Physical Sciences,Engineering,Biomedical Engineering,19459,21325,21731,22509,24609,26612,27173,28019,27989,30781,33784
+Physical Sciences,Engineering,Chemical & Process Engineering,32334,35332,36095,38817,40666,44642,44973,46378,45949,50530,54254
+Physical Sciences,Engineering,Civil & Structural Engineering,28738,32288,33696,38678,42296,49628,54052,58146,61105,67503,74755
+Physical Sciences,Engineering,Computer & Software Engineering,9505,10465,10843,12300,13422,15210,15877,16838,17606,20025,22066
+Physical Sciences,Engineering,Control Systems & Automation,10684,10928,11507,12495,13062,14753,14418,14959,15195,16569,17630
+Physical Sciences,Engineering,Electrical & Electronics Engineering,39955,41034,39834,41620,43793,44379,44540,45585,45935,50825,53891
+Physical Sciences,Engineering,Energy Systems & Power Engineering,27294,30210,32352,34501,39024,44460,47225,50535,52634,60627,65559
+Physical Sciences,Engineering,Environmental Engineering,9071,9897,10169,10971,11980,13564,13966,14863,15004,16752,18155
+Physical Sciences,Engineering,Industrial & Manufacturing Engineering,16907,17977,17666,20673,22696,25451,26483,28129,28692,32169,34977
+Physical Sciences,Engineering,Materials Science & Engineering,60970,66819,70006,79174,86867,94753,98056,106741,109172,123062,131287
+Physical Sciences,Engineering,Mechanical Engineering,25878,28025,28738,31140,33253,35405,37304,38875,38470,42286,43773
+Physical Sciences,Engineering,Nanotechnology & Microsystems,11542,11815,11522,12238,12487,12732,12649,12919,12713,13550,13972
+Physical Sciences,Engineering,Telecommunications Engineering,14358,14701,15517,16485,17385,17482,17216,17089,17087,18720,20225
+Physical Sciences,Engineering,Transportation Engineering,11671,12596,12222,14249,15424,17833,18656,19661,20727,22582,25497
+Physical Sciences,Environmental Science,Climate Science & Climate Change,7298,7968,7965,8232,8815,9810,10834,11547,11930,13551,15587
+Physical Sciences,Environmental Science,Conservation & Biodiversity,11090,11511,12019,12215,13114,14270,15620,14231,14469,15084,16614
+Physical Sciences,Environmental Science,Ecology & Ecosystem Science,21314,22134,22060,22314,23334,24862,26054,25330,24810,25976,28181
+Physical Sciences,Environmental Science,Environmental Chemistry & Pollution,33152,35367,37292,39948,44003,50461,52876,56143,56674,61695,66125
+Physical Sciences,Environmental Science,Natural Hazards & Disaster Science,3334,3591,3636,4083,4491,5334,5798,6004,6097,7154,8197
+Physical Sciences,Environmental Science,Remote Sensing & GIS,3230,3533,3632,4177,4808,5211,5749,6163,6115,6720,7464
+Physical Sciences,Environmental Science,Soil & Land Use Science,3053,3472,3509,4008,4506,4912,5812,6799,6658,7559,8427
+Physical Sciences,Environmental Science,Sustainability Science,7567,8258,8360,8916,9895,11308,12577,13239,13967,15723,17591
+Physical Sciences,Environmental Science,Waste Management & Circular Economy,3678,3874,3987,4206,4376,5076,5228,5494,5471,6046,6271
+Physical Sciences,Environmental Science,Water Resources & Hydrology,14062,14556,15080,16050,16341,18754,19495,20077,19535,21071,22160
+Physical Sciences,Materials Science,Biomaterials,6752,7465,7329,7800,8610,9431,9538,10014,9963,11136,11539
+Physical Sciences,Materials Science,Ceramics & Glass Science,7941,8285,7991,8543,8644,8764,9023,9147,9107,9970,9946
+Physical Sciences,Materials Science,Composite Materials,5292,5212,5401,5472,5885,6394,6365,6603,6651,7553,7597
+Physical Sciences,Materials Science,Computational Materials Science,1012,1208,1367,1562,1767,2312,2563,2749,3182,3868,4890
+Physical Sciences,Materials Science,Electronic Materials,16919,17757,17994,18798,19746,20468,20459,21013,20986,22219,22997
+Physical Sciences,Materials Science,Energy Materials,7790,8347,9070,9539,10302,10707,10734,11232,11798,13276,14038
+Physical Sciences,Materials Science,Magnetic Materials,5690,5594,5744,5514,5494,5633,5382,5144,5334,5428,5368
+Physical Sciences,Materials Science,Materials Characterization & Analysis,4813,4883,4884,4806,4870,4662,4894,4746,4919,4569,4628
+Physical Sciences,Materials Science,Metallurgy & Alloy Design,7209,7219,7270,7626,7815,8080,7972,7901,7639,8267,8504
+Physical Sciences,Materials Science,Nanomaterials & Nanotechnology,29906,30862,31049,31605,33006,34374,34186,34901,35342,38545,40015
+Physical Sciences,Materials Science,Polymers & Soft Materials,13454,13811,13565,13670,14054,14519,14430,14866,14800,16076,16850
+Physical Sciences,Materials Science,Thin Films & Coatings,5509,5816,5737,6276,6831,7077,6975,7179,6954,7427,7665
+Physical Sciences,Physics & Astronomy,Applied Physics & Instrumentation,9727,10350,8373,9210,8559,9230,9108,9898,10327,12623,13766
+Physical Sciences,Physics & Astronomy,Astrophysics & Cosmology,22066,22271,22708,23579,24069,24745,25375,25523,25954,28468,30417
+Physical Sciences,Physics & Astronomy,"Atomic, Molecular & Optical Physics",5430,5462,5134,5104,5180,5404,4963,5011,4859,5263,5347
+Physical Sciences,Physics & Astronomy,Biophysics,311,310,324,344,363,391,420,387,374,387,414
+Physical Sciences,Physics & Astronomy,Condensed Matter Physics,14355,14541,14300,13915,14155,14489,14194,13821,13674,14373,14483
+Physical Sciences,Physics & Astronomy,Fluid Dynamics,2259,2402,2631,2901,2976,3339,4048,4123,4093,4558,4294
+Physical Sciences,Physics & Astronomy,Nuclear Physics,4040,3783,3779,3528,3691,3675,3705,3602,3524,3637,3928
+Physical Sciences,Physics & Astronomy,Optics & Photonics,7473,7909,7571,8143,7964,8283,8532,8581,8657,9181,9396
+Physical Sciences,Physics & Astronomy,Particle & High-Energy Physics,5190,5822,5166,4765,4849,5056,5048,5261,5097,5224,5588
+Physical Sciences,Physics & Astronomy,Plasma Physics,7831,8257,8254,8207,8059,8076,8668,8326,8100,8625,9062
+Physical Sciences,Physics & Astronomy,Quantum Physics & Quantum Information,3356,3628,3696,3762,3888,4454,4503,4635,4570,4907,5350
+Physical Sciences,Physics & Astronomy,Statistical Mechanics & Thermodynamics,8325,8567,8344,8647,8664,8988,8573,8370,8210,8299,8792
+Social Sciences,Anthropology,Archaeology,459,496,435,494,481,504,488,419,507,543,494
+Social Sciences,Anthropology,Biological & Physical Anthropology,2210,2218,2113,2004,2080,2234,2331,2125,2063,2114,2312
+Social Sciences,Anthropology,Cultural & Social Anthropology,2080,2343,2237,2286,2231,2550,2589,2492,2744,2757,2948
+Social Sciences,Anthropology,Linguistic Anthropology,88,89,71,85,65,59,69,66,64,60,71
+Social Sciences,Anthropology,Medical Anthropology,471,631,532,641,743,828,989,998,977,1087,1133
+Social Sciences,Business & Management,Entrepreneurship & Innovation,6235,6412,6608,6874,7141,7970,8473,8378,8496,9323,9761
+Social Sciences,Business & Management,Finance & Accounting,9033,9297,9744,10308,10852,12155,13393,13568,15900,17868,18709
+Social Sciences,Business & Management,Information Systems & Digital Business,6285,6641,6880,7459,8088,9230,10160,10689,11431,13895,15438
+Social Sciences,Business & Management,International Business,1828,1912,1923,2001,1942,1986,2222,2064,2102,2181,2154
+Social Sciences,Business & Management,Marketing,7318,7424,7714,7865,8467,9012,9424,9160,10338,11667,12548
+Social Sciences,Business & Management,Operations & Supply Chain Management,14432,15015,15010,16592,17707,19388,21190,21069,21061,22359,23443
+Social Sciences,Business & Management,Organizational Behavior & Human Resources,7543,7810,8144,8601,9405,10766,11139,11396,12080,13482,14597
+Social Sciences,Business & Management,Strategic Management,7447,7385,7702,8096,8517,9642,10048,10701,12015,13950,15906
+Social Sciences,Business & Management,Tourism & Hospitality Management,3091,3291,3310,3452,3996,4851,5304,5067,5161,5790,6103
+Social Sciences,Communication & Media Studies,Digital & Social Media,235,221,407,563,852,1467,2063,2281,2280,2569,2834
+Social Sciences,Communication & Media Studies,Health Communication,523,566,630,654,712,1611,2261,1959,1796,1566,1512
+Social Sciences,Communication & Media Studies,Information Science & Library Science,783,809,773,787,764,819,917,793,736,790,836
+Social Sciences,Communication & Media Studies,Intercultural Communication,781,799,793,848,873,954,941,940,969,1161,1195
+Social Sciences,Communication & Media Studies,Mass Communication & Journalism,2722,3020,2950,2872,3098,3335,3344,2985,3230,3722,4092
+Social Sciences,Communication & Media Studies,Media Studies & Cultural Criticism,694,743,685,706,715,773,864,836,1037,1166,1164
+Social Sciences,Communication & Media Studies,Political Communication,831,868,873,847,890,957,1040,835,994,1054,1191
+Social Sciences,Communication & Media Studies,Rhetoric & Public Discourse,51,43,57,46,66,77,79,53,91,76,86
+Social Sciences,Economics,Behavioral & Experimental Economics,1158,1173,1200,1247,1216,1370,1343,1336,1284,1536,1529
+Social Sciences,Economics,Development Economics,3844,3840,3864,3789,3905,4367,4576,4315,4582,5239,5416
+Social Sciences,Economics,Econometrics,1063,1128,1101,1057,1141,1182,1156,1066,998,958,1023
+Social Sciences,Economics,Economic History,416,370,395,394,371,388,455,389,384,366,382
+Social Sciences,Economics,Environmental & Energy Economics,2628,3095,3181,3467,3983,4753,5969,7814,8756,9200,9602
+Social Sciences,Economics,Finance & Financial Economics,8176,8384,8493,8561,8925,9771,10229,10093,11101,12111,13098
+Social Sciences,Economics,Health Economics,5046,5196,5418,5330,5506,5879,5949,5638,5563,5918,6651
+Social Sciences,Economics,Industrial Organization,1856,1859,1810,1756,1783,2067,2007,2069,1982,2059,2172
+Social Sciences,Economics,International Trade,1517,1567,1694,1686,1950,2149,2176,1988,2227,2500,2564
+Social Sciences,Economics,Labor Economics,1853,1964,2109,2143,2204,2286,2275,2217,2283,2515,2566
+Social Sciences,Economics,Macroeconomics,4614,4668,4737,4970,5022,6895,7847,7276,7532,7104,6690
+Social Sciences,Economics,Microeconomic Theory,1031,992,1071,1053,1017,1058,1113,993,977,941,999
+Social Sciences,Economics,Political Economy,1547,1525,1497,1612,1584,1674,1600,1500,1569,1577,1691
+Social Sciences,Economics,Public Economics,1338,1336,1453,1403,1497,1660,1649,1628,1724,1906,1983
+Social Sciences,Economics,Urban & Real Estate Economics,2053,2003,2112,2175,2324,2480,2698,2925,2958,3218,3341
+Social Sciences,Education,Assessment & Evaluation,2457,2412,2371,2583,2505,2821,2890,2551,2916,3175,3545
+Social Sciences,Education,Curriculum & Instruction,4043,4539,4439,4562,4796,5467,5388,5045,5421,6313,6614
+Social Sciences,Education,Early Childhood Education,1134,1320,1324,1404,1524,1632,1787,1783,1855,1992,2321
+Social Sciences,Education,Educational Policy & Leadership,4560,5130,4954,5370,5637,6078,6598,6529,7641,8392,8852
+Social Sciences,Education,Educational Psychology,966,1096,1044,1137,1108,1331,1278,1302,1369,1604,1729
+Social Sciences,Education,Educational Technology,1805,1914,1723,1827,1807,4455,7007,6331,5184,4128,3021
+Social Sciences,Education,Higher Education,3848,4070,4113,4117,4644,4759,4867,4663,4973,5658,6180
+Social Sciences,Education,Language & Literacy Education,522,497,508,526,554,557,581,496,624,681,659
+Social Sciences,Education,Medical & Health Professions Education,392,447,449,486,541,624,645,644,673,769,917
+Social Sciences,Education,Physical Education & Kinesiology,268,356,271,324,332,351,337,353,368,424,495
+Social Sciences,Education,STEM Education,3761,4000,4043,4832,4530,4970,5420,5222,5173,5686,5724
+Social Sciences,Education,Special Education,1456,1647,1768,1867,1961,2298,2449,2140,2328,2644,3042
+Social Sciences,Geography,Cultural Geography,592,781,717,712,883,865,887,872,934,982,1026
+Social Sciences,Geography,Economic Geography,380,387,403,393,397,445,500,465,445,488,514
+Social Sciences,Geography,Geographic Information Science,888,968,917,1002,1000,1028,1143,1008,947,939,990
+Social Sciences,Geography,Human Geography,770,722,766,773,850,822,882,847,923,911,869
+Social Sciences,Geography,Physical Geography,164,167,150,161,185,156,225,151,138,157,137
+Social Sciences,Geography,Tourism & Leisure Geography,91,122,107,128,126,155,182,152,184,200,245
+Social Sciences,Geography,Urban Studies & Planning,3345,3748,3755,4102,4327,4774,5042,4971,4886,5480,6121
+Social Sciences,Law,Comparative Law,82,98,101,89,95,121,100,90,95,119,94
+Social Sciences,Law,Constitutional Law,376,387,482,357,420,482,567,508,528,496,526
+Social Sciences,Law,Corporate & Commercial Law,83,81,88,79,80,86,95,83,81,85,111
+Social Sciences,Law,Criminal Law & Criminology,2108,2279,2231,2195,2317,2797,2680,2759,2666,2709,2942
+Social Sciences,Law,Environmental Law,249,237,272,291,329,373,437,408,498,563,586
+Social Sciences,Law,Family Law,120,113,111,97,77,107,121,126,146,179,181
+Social Sciences,Law,Health Law & Bioethics,87,82,116,92,100,98,102,69,84,93,110
+Social Sciences,Law,Human Rights Law,820,811,842,868,852,959,1054,896,1114,1081,1252
+Social Sciences,Law,Immigration Law,72,95,106,91,70,91,70,80,72,49,63
+Social Sciences,Law,Intellectual Property Law,669,672,807,822,779,1045,1121,1084,1218,1566,1774
+Social Sciences,Law,Legal Theory & Jurisprudence,688,780,771,778,837,819,815,771,875,974,948
+Social Sciences,Library & Information Science,"Bibliometrics, Scientometrics & Scholarly Communication",2080,2089,2253,2376,2350,2863,3043,3283,3161,3412,3444
+Social Sciences,Library & Information Science,"Libraries, Archives & Information Services",4316,4301,4203,3569,3658,3795,3542,3086,3096,3267,3319
+Social Sciences,Political Science,American Politics,448,487,476,438,408,335,428,393,297,365,311
+Social Sciences,Political Science,Comparative Politics,1681,1782,1882,1952,2116,2322,2351,2146,2023,2268,2433
+Social Sciences,Political Science,Electoral Politics & Public Opinion,1494,1590,1583,1696,1594,1867,1894,1651,1630,1891,2089
+Social Sciences,Political Science,Governance & Institutions,371,345,393,388,377,441,520,464,531,703,809
+Social Sciences,Political Science,International Relations,4577,4929,4781,4475,4610,4981,4905,4560,4719,5189,5484
+Social Sciences,Political Science,Political Economy,2661,2637,2579,2696,2523,2751,2752,2661,2631,2917,2917
+Social Sciences,Political Science,Political Theory,1759,1811,1749,1643,1884,2009,2036,1834,1922,1849,2016
+Social Sciences,Political Science,Public Administration & Policy,6513,6965,7214,7031,7217,7822,8395,7817,8037,8752,9726
+Social Sciences,Political Science,Security & Conflict Studies,2828,3245,3251,3259,3264,3305,3536,3442,3505,3546,3800
+Social Sciences,Psychology,Clinical Psychology,15545,15629,15991,15577,16148,17831,18694,18108,18172,19482,22260
+Social Sciences,Psychology,Cognitive Psychology,7113,7025,7008,7035,7683,8057,8717,8728,8799,9384,10652
+Social Sciences,Psychology,Developmental Psychology,9323,10026,10191,10618,11258,12340,12830,12537,12826,14045,16039
+Social Sciences,Psychology,Educational Psychology,6277,6926,7114,7143,7437,8330,8408,8423,8656,9829,10732
+Social Sciences,Psychology,Forensic Psychology,1775,1742,1787,1805,1695,1802,1811,1615,1621,1614,1617
+Social Sciences,Psychology,Health Psychology,11032,12500,12303,12821,14248,21212,26586,24950,22496,21886,23111
+Social Sciences,Psychology,Neuropsychology,1650,1604,1754,1699,1693,1824,1961,2026,2120,2239,2525
+Social Sciences,Psychology,Organizational & Industrial Psychology,5334,5606,5788,5953,6472,7109,7319,7417,7776,8510,9480
+Social Sciences,Psychology,Personality Psychology,2822,3026,3060,3035,2951,3235,3333,3253,3019,3349,3676
+Social Sciences,Psychology,Social Psychology,1761,1697,1890,1897,1859,2301,2477,2305,2168,2073,2233
+Social Sciences,Sociology,Criminology & Deviance,2950,3248,3144,3195,3262,3667,3762,3515,3536,3863,4127
+Social Sciences,Sociology,Cultural Sociology,3841,4045,4163,3989,4170,4708,4998,4538,4660,4977,5184
+Social Sciences,Sociology,Economic Sociology,1528,1730,1843,1832,2060,2275,2658,2487,2776,2968,3299
+Social Sciences,Sociology,Family & Demography,1995,2089,2045,2002,2196,2254,2471,2373,2478,2611,2822
+Social Sciences,Sociology,Gender & Sexuality Studies,4289,4756,5090,5260,5660,6223,6832,6488,7053,7537,8274
+Social Sciences,Sociology,Migration & Immigration,1913,2154,2376,2466,2631,2810,2871,2715,2654,2859,3117
+Social Sciences,Sociology,Political Sociology,1481,1546,1518,1643,1572,1717,2155,1679,1828,1781,1857
+Social Sciences,Sociology,Race & Ethnicity,1029,1122,1196,1166,1376,1716,2043,1974,1916,1862,1873
+Social Sciences,Sociology,Social Movements & Collective Action,38,28,29,39,26,21,27,20,27,26,22
+Social Sciences,Sociology,Social Stratification & Inequality,1769,1941,1837,1883,2195,2101,2310,2315,2348,2542,2717
+Social Sciences,Sociology,Sociology of Health & Medicine,843,1173,1093,1508,1727,2288,2530,2820,2830,3090,3228
+Social Sciences,Sociology,Urban Sociology,268,300,286,307,292,331,374,333,304,376,396

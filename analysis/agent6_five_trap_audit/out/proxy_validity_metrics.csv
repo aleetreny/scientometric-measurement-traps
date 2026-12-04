@@ -1,0 +1,4 @@
+comparison,n,spearman,spearman_ci,pearson_log,pearson_log_ci,elasticity_log_proxy_on_log_truth,elasticity_ci,truth_range_ratio,proxy_range_ratio,level_ratio_truth_over_proxy_median
+SciNet wait_days vs CT.gov KM median (16 clinical subfields),16,0.3664460153215245,[-0.22338831  0.79199664],0.514116523956374,[-0.02520565  0.80690886],0.3127045171223267,[-0.01486248  0.55984282],3.069327731092437,1.6309562346472406,20.55695358152548
+SciNet physical_deployment vs CT.gov KM median (16),16,-0.23546731908210405,[-0.69643527  0.37093102],-0.36713621943720054,,,,,,
+"SciNet revision_days vs PubMed median receipt->acceptance (7 subfields, n>=30)",7,-0.5179323973782373,[-0.97128586  0.3721042 ],-0.6402167307593202,[nan nan],-1.2959471630431791,[-2.50574437 -0.24493177],2.139784946236559,2.952710263230304,2.0277448172606807

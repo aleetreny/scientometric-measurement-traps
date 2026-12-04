@@ -1,0 +1,30 @@
+  pearson_log=r, pearson_log_ci=boot_ci(lt, lp, lambda a, b: stats.pearsonr(a, b)[0]),
+                                                                                                0                                                    1                                                                               2
+comparison                           SciNet wait_days vs CT.gov KM median (16 clinical subfields)  SciNet physical_deployment vs CT.gov KM median (16)  SciNet revision_days vs PubMed median receipt->acceptance (7 subfields, n>=30)
+n                                                                                              16                                                   16                                                                               7
+spearman                                                                                 0.366446                                            -0.235467                                                                       -0.517932
+spearman_ci                                                                 [-0.223388, 0.791997]                                [-0.696435, 0.370931]                                                           [-0.971286, 0.372104]
+pearson_log                                                                              0.514117                                            -0.367136                                                                       -0.640217
+pearson_log_ci                                                              [-0.025206, 0.806909]                                                  NaN                                                                      [nan, nan]
+elasticity_log_proxy_on_log_truth                                                        0.312705                                                  NaN                                                                       -1.295947
+elasticity_ci                                                               [-0.014862, 0.559843]                                                  NaN                                                          [-2.505744, -0.244932]
+truth_range_ratio                                                                        3.069328                                                  NaN                                                                        2.139785
+proxy_range_ratio                                                                        1.630956                                                  NaN                                                                         2.95271
+level_ratio_truth_over_proxy_median                                                     20.556954                                                  NaN                                                                        2.027745
+
+LOO Pearson(log KM, log_wait): min 0.40 max 0.67; dropping Oncology: 0.56
+Spearman dropping Oncology: 0.30
+
+Within-domain corr(log_wait, physical_deployment):
+                        n     r
+domain                        
+Arts & Humanities   51.0  0.77
+Formal Sciences     29.0 -0.08
+Health Sciences     32.0 -0.42
+Life Sciences       40.0 -0.18
+Physical Sciences   66.0 -0.39
+Social Sciences    100.0  0.45
+
+SciNet wait/paper (days): median 22.4 max 65.6
+
+Headline Pearson(log KM, log_wait_paper_hw) = 0.567 (P = 0.022), bootstrap 95% CI [0.01, 0.83]

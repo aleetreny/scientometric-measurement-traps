@@ -1,0 +1,122 @@
+{"q": "\"Breast Neoplasms\"[mh] AND 2024[dp]", "n": 16204}
+{"q": "\"Breast Neoplasms\"[mh] AND 2025[dp]", "n": 17009}
+{"q": "\"Breast Neoplasms\"[mh] AND \"Randomized Controlled Trial\"[pt] AND 2025[dp]", "n": 654}
+{"q": "\"Breast Neoplasms\"[mh] AND \"Retrospective Studies\"[mh] AND 2025[dp]", "n": 2568}
+{"q": "2024[dp] AND hasabstract", "n": 1559736}
+{"q": "2025[dp] AND hasabstract", "n": 1687765}
+{"q": "2025[dp] AND medline[sb]", "n": 1096928}
+{"q": "2024[dp] AND medline[sb]", "n": 1112253}
+{"q": "\"Pain\"[mh] AND 2016[dp]", "n": 18034}
+{"q": "\"Pain\"[mh] AND 2016[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2059}
+{"q": "\"Pain\"[mh] AND 2016[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 28}
+{"q": "\"Pain\"[mh] AND 2016[dp] AND \"Retrospective Studies\"[mh]", "n": 1691}
+{"q": "\"Pain\"[mh] AND 2016[dp] AND \"Prospective Studies\"[mh]", "n": 1746}
+{"q": "\"Pain\"[mh] AND 2017[dp]", "n": 18170}
+{"q": "\"Pain\"[mh] AND 2017[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2093}
+{"q": "\"Pain\"[mh] AND 2017[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 22}
+{"q": "\"Pain\"[mh] AND 2017[dp] AND \"Retrospective Studies\"[mh]", "n": 1718}
+{"q": "\"Pain\"[mh] AND 2017[dp] AND \"Prospective Studies\"[mh]", "n": 1754}
+{"q": "\"Pain\"[mh] AND 2018[dp]", "n": 18719}
+{"q": "\"Pain\"[mh] AND 2018[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2013}
+{"q": "\"Pain\"[mh] AND 2018[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 36}
+{"q": "\"Pain\"[mh] AND 2018[dp] AND \"Retrospective Studies\"[mh]", "n": 1802}
+{"q": "\"Pain\"[mh] AND 2018[dp] AND \"Prospective Studies\"[mh]", "n": 1700}
+{"q": "\"Pain\"[mh] AND 2019[dp]", "n": 19349}
+{"q": "\"Pain\"[mh] AND 2019[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2048}
+{"q": "\"Pain\"[mh] AND 2019[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 33}
+{"q": "\"Pain\"[mh] AND 2019[dp] AND \"Retrospective Studies\"[mh]", "n": 1972}
+{"q": "\"Pain\"[mh] AND 2018[dp] AND \"retrospective\"[tiab]", "n": 1151}
+{"q": "\"Pain\"[mh] AND 2016[dp] AND \"retrospective\"[tiab]", "n": 1019}
+{"q": "\"Pain\"[mh] AND 2016[dp] AND \"prospective\"[tiab]", "n": 1609}
+{"q": "\"Pain\"[mh] AND 2017[dp] AND \"retrospective\"[tiab]", "n": 1046}
+{"q": "\"Pain\"[mh] AND 2017[dp] AND \"prospective\"[tiab]", "n": 1606}
+{"q": "\"Pain\"[mh] AND 2018[dp] AND \"prospective\"[tiab]", "n": 1599}
+{"q": "\"Pain\"[mh] AND 2019[dp] AND \"retrospective\"[tiab]", "n": 1378}
+{"q": "\"Pain\"[mh] AND 2019[dp] AND \"prospective\"[tiab]", "n": 1621}
+{"q": "\"Pain\"[mh] AND 2020[dp]", "n": 20350}
+{"q": "\"Pain\"[mh] AND 2020[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2199}
+{"q": "\"Pain\"[mh] AND 2020[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 41}
+{"q": "\"Pain\"[mh] AND 2020[dp] AND \"retrospective\"[tiab]", "n": 1576}
+{"q": "\"Pain\"[mh] AND 2020[dp] AND \"prospective\"[tiab]", "n": 1732}
+{"q": "\"Pain\"[mh] AND 2021[dp]", "n": 20399}
+{"q": "\"Pain\"[mh] AND 2021[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2347}
+{"q": "\"Pain\"[mh] AND 2021[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 51}
+{"q": "\"Pain\"[mh] AND 2021[dp] AND \"retrospective\"[tiab]", "n": 1622}
+{"q": "\"Pain\"[mh] AND 2021[dp] AND \"prospective\"[tiab]", "n": 1816}
+{"q": "\"Pain\"[mh] AND 2022[dp]", "n": 23418}
+{"q": "\"Pain\"[mh] AND 2022[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2742}
+{"q": "\"Pain\"[mh] AND 2022[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 71}
+{"q": "\"Pain\"[mh] AND 2022[dp] AND \"retrospective\"[tiab]", "n": 2162}
+{"q": "\"Pain\"[mh] AND 2016:2017[dp]", "n": 33564}
+{"q": "\"Pain\"[mh] AND 2016:2017[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 3827}
+{"q": "\"Pain\"[mh] AND 2016:2017[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 48}
+{"q": "\"Pain\"[mh] AND 2016:2017[dp] AND \"retrospective\"[tiab]", "n": 1871}
+{"q": "\"Pain\"[mh] AND 2016:2017[dp] AND \"prospective\"[tiab]", "n": 2932}
+{"q": "\"Pain\"[mh] AND 2018:2019[dp]", "n": 35296}
+{"q": "\"Pain\"[mh] AND 2018:2019[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 3746}
+{"q": "\"Pain\"[mh] AND 2018:2019[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 64}
+{"q": "\"Pain\"[mh] AND 2018:2019[dp] AND \"retrospective\"[tiab]", "n": 2330}
+{"q": "\"Pain\"[mh] AND 2018:2019[dp] AND \"prospective\"[tiab]", "n": 2951}
+{"q": "\"Pain\"[mh] AND 2020:2021[dp]", "n": 37585}
+{"q": "\"Pain\"[mh] AND 2020:2021[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 4126}
+{"q": "\"Pain\"[mh] AND 2020:2021[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 89}
+{"q": "\"Pain\"[mh] AND 2020:2021[dp] AND \"retrospective\"[tiab]", "n": 2925}
+{"q": "\"Pain\"[mh] AND 2020:2021[dp] AND \"prospective\"[tiab]", "n": 3251}
+{"q": "\"Pain\"[mh] AND 2022:2023[dp]", "n": 42698}
+{"q": "\"Pain\"[mh] AND 2022:2023[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 4985}
+{"q": "\"Pain\"[mh] AND 2022:2023[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 171}
+{"q": "\"Pain\"[mh] AND 2022:2023[dp] AND \"retrospective\"[tiab]", "n": 3844}
+{"q": "\"Pain\"[mh] AND 2022:2023[dp] AND \"prospective\"[tiab]", "n": 4119}
+{"q": "\"Pain\"[mh] AND 2024:2025[dp]", "n": 31533}
+{"q": "\"Pain\"[mh] AND 2024:2025[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 4359}
+{"q": "\"Pain\"[mh] AND 2024:2025[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 380}
+{"q": "\"Pain\"[mh] AND 2024:2025[dp] AND \"retrospective\"[tiab]", "n": 2970}
+{"q": "\"Pain\"[mh] AND 2024:2025[dp] AND \"prospective\"[tiab]", "n": 3231}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2016:2017[dp]", "n": 40628}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2016:2017[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2617}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2016:2017[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 342}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2016:2017[dp] AND \"retrospective\"[tiab]", "n": 2096}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2016:2017[dp] AND \"prospective\"[tiab]", "n": 2380}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2018:2019[dp]", "n": 41949}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2018:2019[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2468}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2018:2019[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 444}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2018:2019[dp] AND \"retrospective\"[tiab]", "n": 2362}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2018:2019[dp] AND \"prospective\"[tiab]", "n": 2477}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2020:2021[dp]", "n": 48773}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2020:2021[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2497}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2020:2021[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 640}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2020:2021[dp] AND \"retrospective\"[tiab]", "n": 3260}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2020:2021[dp] AND \"prospective\"[tiab]", "n": 2939}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2022:2023[dp]", "n": 50781}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2022:2023[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2291}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2022:2023[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 1357}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2022:2023[dp] AND \"retrospective\"[tiab]", "n": 3675}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2022:2023[dp] AND \"prospective\"[tiab]", "n": 3230}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2024:2025[dp]", "n": 47114}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2024:2025[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 2303}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2024:2025[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 2410}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2024:2025[dp] AND \"retrospective\"[tiab]", "n": 4229}
+{"q": "\"Diabetes Mellitus\"[mh] AND 2024:2025[dp] AND \"prospective\"[tiab]", "n": 3240}
+{"q": "\"Obesity\"[mh] AND 2016:2017[dp]", "n": 27405}
+{"q": "\"Obesity\"[mh] AND 2016:2017[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 1740}
+{"q": "\"Obesity\"[mh] AND 2016:2017[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 415}
+{"q": "\"Obesity\"[mh] AND 2016:2017[dp] AND \"retrospective\"[tiab]", "n": 1236}
+{"q": "\"Obesity\"[mh] AND 2016:2017[dp] AND \"prospective\"[tiab]", "n": 1565}
+{"q": "\"Obesity\"[mh] AND 2018:2019[dp]", "n": 27091}
+{"q": "\"Obesity\"[mh] AND 2018:2019[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 1596}
+{"q": "\"Obesity\"[mh] AND 2018:2019[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 447}
+{"q": "\"Obesity\"[mh] AND 2018:2019[dp] AND \"retrospective\"[tiab]", "n": 1424}
+{"q": "\"Obesity\"[mh] AND 2018:2019[dp] AND \"prospective\"[tiab]", "n": 1514}
+{"q": "\"Obesity\"[mh] AND 2020:2021[dp]", "n": 28489}
+{"q": "\"Obesity\"[mh] AND 2020:2021[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 1522}
+{"q": "\"Obesity\"[mh] AND 2020:2021[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 486}
+{"q": "\"Obesity\"[mh] AND 2020:2021[dp] AND \"retrospective\"[tiab]", "n": 1827}
+{"q": "\"Obesity\"[mh] AND 2020:2021[dp] AND \"prospective\"[tiab]", "n": 1648}
+{"q": "\"Obesity\"[mh] AND 2022:2023[dp]", "n": 28894}
+{"q": "\"Obesity\"[mh] AND 2022:2023[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 1376}
+{"q": "\"Obesity\"[mh] AND 2022:2023[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 902}
+{"q": "\"Obesity\"[mh] AND 2022:2023[dp] AND \"retrospective\"[tiab]", "n": 2046}
+{"q": "\"Obesity\"[mh] AND 2022:2023[dp] AND \"prospective\"[tiab]", "n": 1704}
+{"q": "\"Obesity\"[mh] AND 2024:2025[dp]", "n": 26153}
+{"q": "\"Obesity\"[mh] AND 2024:2025[dp] AND \"Randomized Controlled Trial\"[pt]", "n": 1470}
+{"q": "\"Obesity\"[mh] AND 2024:2025[dp] AND (\"NHANES\"[tiab] OR \"National Health and Nutrition Examination Survey\"[tiab] OR \"MIMIC-III\"[tiab] OR \"MIMIC-IV\"[tiab] OR \"Global Burden of Disease\"[tiab] OR \"eICU\"[tiab] OR \"FAERS\"[tiab] OR \"FDA Adverse Event Reporting System\"[tiab] OR \"CHARLS\"[tiab] OR \"China Health and Retirement Longitudinal Study\"[tiab] OR \"UK Biobank\"[tiab] OR \"Mendelian randomization\"[tiab] OR \"Mendelian randomisation\"[tiab])", "n": 1524}
