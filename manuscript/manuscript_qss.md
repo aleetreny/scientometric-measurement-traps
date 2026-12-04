@@ -281,9 +281,13 @@ The author has no competing interests.
 
 The author received no specific funding for this work.
 
+## Use of AI-assisted tools
+
+The author conceived the study, formulated the research questions and empirical design, directed all analyses, wrote and revised the manuscript, verified every dataset, script, reference and numerical result, and takes full responsibility for the work. AI-assisted software (Google Antigravity with underlying large language models) was used under the author's direct supervision for literature exploration, Python data-processing and plotting code, and language editing.
+
 ## Data availability
 
-The replication package will be deposited at Zenodo upon submission (Treny Ortega, 2026). It contains the frozen OpenAlex, PubMed, ClinicalTrials.gov and AEA Registry extracts, SciNet subfield features, source and MeSH intermediates, analysis and figure scripts, and a SHA-256 manifest. Query text accompanies the extracts where available, with the archived inputs and their scope documented in the package. OpenAlex data are released under CC0 (OpenAlex, 2026b).
+The replication package is deposited at Zenodo (Treny Ortega, 2026; <https://doi.org/10.5281/zenodo.24844258>). It contains the frozen OpenAlex, PubMed, ClinicalTrials.gov and AEA Registry extracts, SciNet subfield features, source and MeSH intermediates, analysis and figure scripts, and a SHA-256 manifest. Query text accompanies the extracts where available, with the archived inputs and their scope documented in the package. OpenAlex data are released under CC0 (OpenAlex, 2026b).
 
 ## Companion manuscript
 
@@ -379,7 +383,7 @@ Suchak, T., Aliu, A. E., Harrison, C., Zwiggelaar, R., Geifman, N., & Spick, M. 
 
 Thelwall, M. (2024). Can ChatGPT evaluate research quality? *Journal of Data and Information Science*, *9*(2), 1–21. <https://doi.org/10.2478/jdis-2024-0013>
 
-Treny Ortega, A. (2026). *Replication package for “Five measurement traps that can manufacture an AI era in bibliometric data”* [Data set and code]. Zenodo. [to be assigned upon Zenodo deposit]
+Treny Ortega, A. (2026). *Replication package for “Five measurement traps that can manufacture an AI era in bibliometric data”* (Version 1.0.0) [Data set and code]. Zenodo. <https://doi.org/10.5281/zenodo.24844258>
 
 Visser, M., van Eck, N. J., & Waltman, L. (2021). Large-scale comparison of bibliographic data sources: Scopus, Web of Science, Dimensions, Crossref, and Microsoft Academic. *Quantitative Science Studies*, *2*(1), 20–41. <https://doi.org/10.1162/qss_a_00112>
 

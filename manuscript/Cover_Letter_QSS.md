@@ -8,7 +8,7 @@ Because I rely on OpenAlex and public registries in my own work, I wanted to bui
 
 A companion manuscript, *Hospital clinicians added template database studies without abandoning laboratory research*, is intended for *Nature Human Behaviour*. It studies who drove open-database biomedical growth and how research portfolios shifted. Both papers draw on public sources and some shared terms, with separate estimates, tables and figures. I can attach the companion confidentially.
 
-The frozen, offline-reproducible package and checksums will be deposited at Zenodo upon submission. This work is not under consideration elsewhere, received no specific funding, and I declare no competing interests.
+The frozen, offline-reproducible package and checksums are deposited at Zenodo (https://doi.org/10.5281/zenodo.24844258). This work is not under consideration elsewhere, received no specific funding, and I declare no competing interests.
 
 Yours sincerely,
 
