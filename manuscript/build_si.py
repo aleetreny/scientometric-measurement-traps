@@ -1,0 +1,257 @@
+"""
+Build the Supplementary Information (LaTeX) for the QSS manuscript from frozen outputs.
+
+Output: manuscript/Supplementary_Information_QSS.tex  (compile with pdflatex)
+Run:    python manuscript/build_si.py
+"""
+import json
+import os
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, ".."))
+A2 = os.path.join(REPO, "analysis", "agent2_openalex_balanced")
+A6 = os.path.join(REPO, "analysis", "agent6_five_trap_audit")
+OUT6 = os.path.join(A6, "out")
+M = "$-$"
+
+
+def num(x, nd=2, sign=True):
+    if pd.isna(x):
+        return "n.a."
+    s = f"{abs(x):.{nd}f}"
+    if x < 0 and float(s) != 0:
+        return M + s
+    return ("+" + s) if (sign and x > 0) else s
+
+
+def pv(p):
+    return "$<$0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def ci(lo, hi, nd=2):
+    return f"[{num(lo, nd)}, {num(hi, nd)}]"
+
+
+def table(caption, label, colspec, header, rows, note=None, size=r"\footnotesize", longt=False):
+    body = "\n".join(" & ".join(r) + r" \\" for r in rows)
+    n = len(header)
+    if longt:
+        s = (f"{size}\n\\begin{{longtable}}{{{colspec}}}\n\\caption{{{caption}}}\\label{{{label}}}\\\\\n\\toprule\n"
+             + " & ".join(header) + r" \\" + "\n\\midrule\n\\endfirsthead\n"
+             + f"\\multicolumn{{{n}}}{{@{{}}l}}{{\\textit{{Table \\thetable, continued}}}}\\\\\n\\toprule\n"
+             + " & ".join(header) + r" \\" + "\n\\midrule\n\\endhead\n\\bottomrule\n\\endfoot\n" + body
+             + "\n\\end{longtable}\n\\normalsize\n")
+        if note:
+            s += f"{{\\footnotesize\\noindent\\textit{{Note.}} {note}\\par}}\n"
+        return s
+    s = (f"\\begin{{table}}[!htbp]\n\\centering\n\\caption{{{caption}}}\\label{{{label}}}\n{size}\n"
+         f"\\begin{{tabular}}{{{colspec}}}\n\\toprule\n" + " & ".join(header) + r" \\" + "\n\\midrule\n" + body
+         + "\n\\bottomrule\n\\end{tabular}\n")
+    if note:
+        s += f"\\par\\smallskip\\begin{{minipage}}{{\\textwidth}}\\footnotesize\\raggedright\\textit{{Note.}} {note}\\end{{minipage}}\n"
+    return s + "\\end{table}\n"
+
+
+parts = []
+
+# ------------------------------------------------------------------ S1 COVID forensics
+ys = pd.read_csv(f"{A2}/es_yearly_slopes.csv")
+rows = []
+for yr in sorted(ys.year.unique()):
+    r = []
+    for panel in ("core", "allv"):
+        for fe in ("domain", "field"):
+            d = ys[(ys.panel.str.startswith(panel[:4])) & (ys.fe == fe) & (ys.year == yr)]
+            r.append(f"{num(d.b.iloc[0])} ({pv(d.p.iloc[0])})" if len(d) else "n.a.")
+    g = [ys[(ys.panel.str.startswith(p_[:4])) & (ys.year == yr)].total_growth_pct.iloc[0] for p_ in ("core", "allv")]
+    rows.append([yr.replace("->", "$\\to$")] + r + [f"{g[0]:+.1f}\\%".replace("-", M), f"{g[1]:+.1f}\\%".replace("-", M)])
+s1a = table("Year-by-year slope of log growth on physical deployment, CWTS-core articles and all venues (HC3; $P$ in brackets).",
+            "tab:s1a", "@{}lllllrr@{}",
+            ["Year", "Core, domain FE", "Core, field FE", "All venues, domain FE", "All venues, field FE", "Core growth", "All growth"],
+            rows, note="Subfields with complete series (317). FE, fixed effects.")
+cf = pd.read_csv(f"{A2}/covid_forensics_core_by_sample.csv")
+rows = []
+for smp in ["all", "ex-Health", "ex-Health&Life", "ex-Arts&Hum", "STEM only", "Physical+Life only"]:
+    d = cf[cf["sample"] == smp].set_index("dep")
+    rows.append([smp.replace("&", "\\&").replace("ex-", "excluding ").replace("all", "All subfields"), str(int(d.n.iloc[0]))]
+                + [f"{num(d.loc[k, 'b'])} ({pv(d.loc[k, 'p'])})" for k in ("g_2020", "d_covid_pre", "d_post_pre", "g_2025")])
+s1b = table("Where the core pandemic step comes from. Slopes on CWTS-core articles by subsample (domain FE, HC3).", "tab:s1b",
+            "@{}lrllll@{}", ["Sample", "$n$", "2019$\\to$20", "Covid $-$ pre", "Post $-$ pre", "2024$\\to$25"], rows,
+            note="Covid, mean growth 2020--22; pre, 2016--19; post, 2023--25.")
+parts.append(r"""\section{COVID-19 forensics on CWTS-core articles}\label{sec:s1}
+Section 3.1 of the main text asks whether the open-index gradient could mask a real AI-era effect, for example a post-pandemic rebound of laboratory fields. Table~\ref{tab:s1a} reports the slope year by year in both universes. Among CWTS-core articles the only sizeable negative step is 2019--20, consistent with laboratory closures; on the open index the negative slopes appear from 2022--23 onwards and peak in 2024--25. Table~\ref{tab:s1b} shows that the core pandemic step is not driven by COVID-19 papers in the health sciences, because it persists when the health and life sciences are excluded and inside the physical and life sciences alone. No subsample shows a post-pandemic rebound or a negative post minus pre contrast.
+""" + s1a + s1b)
+
+# ------------------------------------------------------------------ S2 field FE and clustering
+lad = pd.read_csv(f"{OUT6}/estimand_ladder.csv")
+rows = []
+for u in "123456":
+    r_ = [{"1": "All venues", "2": "All venues excluding repositories", "3": "Large journals ($>$1,000 works)",
+           "4": "CWTS-core articles", "5": "Balanced 2015--22, exits allowed", "6": "Balanced, survival to 2025"}[u]]
+    for spec in ("principal", "post-pre", "2024->25", "pre placebo"):
+        d = lad[lad.universe.str.startswith(u) & lad.spec.str.startswith(spec) & (lad.fe == "field")].iloc[0]
+        r_.append(f"{num(d.b)} ({pv(d.p)})")
+    rows.append([f"{u}. {r_[0]}"] + r_[1:])
+s2a = table("Estimand ladder with field fixed effects (34 SciNet fields; HC3; $P$ in brackets).", "tab:s2", "@{}lllll@{}",
+            ["Universe", "Principal", "Post $-$ pre", "2024$\\to$25", "Placebo 2015--19"], rows)
+cl = pd.read_csv(f"{OUT6}/estimand_ladder_clustered.csv")
+inf = pd.read_csv(f"{OUT6}/inference_field_clusters.csv")
+rows = [[{"1 all-venue": "1. All venues", "4 CWTS-core articles": "4. CWTS-core articles"}[r.universe], r.spec.replace("->", "$\\to$"), num(r.b), f"{r.se_hc3:.2f}", pv(r.p_hc3),
+         f"{r.se_field_cluster:.2f}", pv(r.p_field_cluster)] for r in cl.itertuples()]
+for r in inf[inf.universe.str.startswith("balanced")].itertuples():
+    rows.append(["Balanced journals (journal level)", r.spec.replace(" (journal level)", "").replace("->", "$\\to$"), num(r.b),
+                 f"{r.se_hc3:.2f}", pv(r.p_hc3), f"{r.se_cl:.2f}", pv(r.p_field_cluster)])
+s2b = table("HC3 and field-clustered inference (domain FE; 34 clusters).", "tab:s2b", "@{}lllrrrr@{}",
+            ["Universe", "Specification", "Slope", "SE HC3", "$P$ HC3", "SE field", "$P$ field"], rows,
+            note="Universes 2, 3, 5 and 6 require the OpenAlex topic-to-subfield crosswalk and journal topic profiles to be re-aggregated; their clustered errors will be added when the crosswalk is deposited.")
+parts.append(r"""\section{Field fixed effects and clustered inference}\label{sec:s2}
+Table~\ref{tab:s2} repeats the estimand ladder of main-text Table 3 with field instead of domain fixed effects. The all-venue estimate remains negative and significant, whereas the balanced estimates shrink towards zero; the sign reversal survives and the positive estimate does not. Table~\ref{tab:s2b} compares HC3 with field-clustered standard errors.
+""" + s2a + s2b)
+
+# ------------------------------------------------------------------ S3 shift-share
+ss = pd.read_csv(f"{A2}/allvenue_shiftshare_control.csv")
+rows = [[r.window.replace("->", "$\\to$").replace("ann.", "annualised"), r.spec.replace("+ ", "plus "), num(r.b), ci(r.lo, r.hi), pv(r.p)]
+        for r in ss.itertuples()]
+parts.append(r"""\section{Shift-share control for indexing composition}\label{sec:s3}
+The shift-share control predicts each subfield's growth from its base-year mix of CWTS-core and other venues, with each component growing at its aggregate rate. Adding this predicted growth, or the base-year non-core share, to the all-venue regression halves the 2022--25 slope; with field fixed effects it is no longer distinguishable from zero (Table~\ref{tab:s3}). The baseline here ($-$2.03) uses the 317 subfields with complete series and differs slightly from the 318-subfield estimate in the main text.
+""" + table("All-venue slope with and without indexing-composition controls (domain FE unless stated; HC3).", "tab:s3",
+            "@{}llrll@{}", ["Window", "Specification", "Slope", "95\\% CI", "$P$"], rows))
+
+# ------------------------------------------------------------------ S4 gradient accounting details
+ga = pd.read_csv(f"{OUT6}/gradient_accounting_slopes.csv").query("fe == 'domain'")
+lab = {"TOTAL": "Total", "R": "Repositories", "Jbal": "Balanced journals", "Jnew": "Large journals new since 2020",
+       "Jold": "Other large journals", "X": "Residual (small, conference, unsourced)"}
+rows = []
+for comp in ["TOTAL", "R", "Jbal", "Jnew", "Jold", "X"]:
+    r_ = [lab[comp]]
+    for w in ("pre_2015_19", "covid_2019_22", "post_2022_25", "jump_2024_25"):
+        d = ga[(ga.window == w) & (ga.component == comp)].iloc[0]
+        r_.append(f"{num(d.slope)} {ci(d.lo, d.hi)}")
+    rows.append(r_)
+s4a = table("Allocated decomposition of the all-venue slope by window (arithmetic growth, domain FE, HC3).", "tab:s4a",
+            "@{}lllll@{}", ["Component", "2015--19", "2019--22", "2022--25", "2024$\\to$25"], rows,
+            size=r"\scriptsize\setlength{\tabcolsep}{2.5pt}",
+            note="Journals are allocated to subfields by topic shares; repositories are exact. The exact 2022--25 decomposition in main-text Figure 2a separates conference, book-series and unsourced records exactly and treats all journals outside the balanced panel as one component.")
+cz = pd.read_csv(f"{OUT6}/gradient_accounting_corr_z_share2022.csv", index_col=0)
+shares = pd.read_csv(f"{OUT6}/gradient_accounting_component_shares.csv", index_col=0)
+rows = [[lab[k], num(cz.loc[k, "z"]), f"{shares.loc[k, '2015'] * 100:.1f}", f"{shares.loc[k, '2022'] * 100:.1f}",
+         f"{shares.loc[k, '2025'] * 100:.1f}"] for k in ["R", "Jbal", "Jnew", "Jold", "X"]]
+s4b = table("Correlation of the physical-deployment score with 2022 component shares, and component shares of all-venue output (\\%).",
+            "tab:s4b", "@{}lrrrr@{}", ["Component", "$r$ with $z$", "2015", "2022", "2025"], rows)
+parts.append(r"""\section{Gradient accounting details}\label{sec:s4}
+Table~\ref{tab:s4a} gives the allocated decomposition for four windows. Before 2020 every component is close to zero. The negative 2022--25 and 2024--25 slopes come from repositories and from the residual of small journals, conference and unsourced records, while balanced journals contribute positively. Large journals first indexed after 2019 grow to a tenth of output but contribute little to the slope. Table~\ref{tab:s4b} shows why. The physical-deployment score correlates negatively with the share of output in repositories and in the residual, and positively with the share in balanced journals.
+""" + s4a + s4b)
+
+# ------------------------------------------------------------------ S5 full specification curve
+sc = pd.read_csv(f"{OUT6}/spec_curve_balanced_journals.csv").sort_values("b").reset_index(drop=True)
+rows = []
+for i, r in sc.iterrows():
+    stab = "none" if r.stability_ratio > 100 else f"{r.stability_ratio:.0f}$\\times$"
+    rows.append([str(i + 1), str(int(r.min_works)), stab, "yes" if r.require_survival_to_2025 else "no",
+                 "domain" if r.fe == "dom" else "field", "$\\sqrt{\\text{vol}}$" if r.wls_sqrt_vol else "none",
+                 f"{int(r.n):,}", num(r.b), ci(r.lo, r.hi), f"{r.p:.3f}"])
+parts.append(r"""\section{The 72-specification curve}\label{sec:s5}
+Table~\ref{tab:s5} lists every specification of main-text Figure 2c, ranked by estimate. The outcome is the journal-level difference between mean log growth in 2023--25 and in 2016--19; the exposure is the topic-weighted physical-deployment score of each journal. Median +0.50; 88\% of estimates positive; 10\% significantly positive; none significantly negative; lowest lower bound $-$1.27.
+""" + table("All 72 balanced-panel specifications, ranked by estimate.", "tab:s5", "@{}rrllllrlll@{}",
+            ["Rank", "Min.", "Stability", "Survive", "FE", "Weight", "Journals", "Slope", "95\\% CI", "$P$"], rows,
+            size=r"\scriptsize", longt=True,
+            note="Min., minimum works per year; Stability, maximum ratio of 2019/2015 and 2022/2019 volumes; Survive, survival to 2025 required; Weight, square root of 2019 volume."))
+
+# ------------------------------------------------------------------ S6 proxy validity
+D = pd.read_csv(f"{A2}/scinet_vs_ctgov_clinical_clock.csv")
+rng = np.random.default_rng(20261204)
+x, y = np.log(D.km_median_days.values), D.log_wait.values
+b_lw = np.polyfit(x, y, 1)[0]
+bs = []
+for _ in range(5000):
+    i = rng.integers(0, len(x), len(x))
+    if np.std(x[i]) > 0:
+        bs.append(np.polyfit(x[i], y[i], 1)[0])
+lo_lw, hi_lw = np.percentile(bs, [2.5, 97.5])
+loo = [stats.pearsonr(np.log(D.drop(k).km_median_days), D.drop(k).log_wait)[0] for k in D.index]
+pm = pd.read_csv(f"{OUT6}/proxy_validity_metrics.csv")
+rows = [[r.subfield.replace("&", "\\&"), r.mesh, f"{r.km_median_days:,.0f}", f"{r.wait_days:.1f}", f"{r.log_wait:.2f}",
+         f"{r.km_median_days / r.wait_days:.1f}"] for r in D.sort_values("km_median_days").itertuples()]
+s6a = table("Clinical subfields used for proxy validation.", "tab:s6a", "@{}llrrrr@{}",
+            ["SciNet subfield", "MeSH category", "KM median (d)", "SciNet wait (d)", "log\\_wait", "Ratio"], rows,
+            size=r"\scriptsize", note="KM median, Kaplan--Meier median from start to primary completion on ClinicalTrials.gov. SciNet wait, \\texttt{wait\\_hours\\_paper\\_hw}/24. log\\_wait, \\texttt{log\\_wait\\_paper\\_hw}.")
+rev = pm.iloc[2]
+parts.append(r"""\section{Proxy validity: details and sensitivity}\label{sec:s6}
+Table~\ref{tab:s6a} lists the 16 matched subfields. Two SciNet quantities are involved. The rank-validity statistic of the main text uses \texttt{log\_wait\_paper\_hw}, the log waiting score that enters SciNet-based analyses, with Pearson $r$ = 0.57, bootstrap 95\% CI [0.01, 0.83], leave-one-out range """ + f"{min(loo):.2f} to {max(loo):.2f}" + r""". The level ratio (20.6) and the elasticity (0.31 [$-$0.01, 0.56]) require a clock in days and use \texttt{wait\_hours\_paper\_hw}/24, the hours-weighted arithmetic mean of the same task-level waits; on that variable the Pearson correlation of logs is 0.51. For transparency we also report the slope of \texttt{log\_wait\_paper\_hw} on the log registry clock, """ + f"{b_lw:.2f} [{num(lo_lw, sign=False)}, {hi_lw:.2f}]" + r""". It is larger than the elasticity in days because the log score averages logs across tasks, which compresses the long right tail of task waits differently; it is not directly comparable to an elasticity of durations, and its interval is wide. Under either variable the proxy fails the rank-validity diagnostic D4c, whose lower bound is below 0.5. The Spearman correlation is 0.37 [$-$0.22, 0.79], and 0.30 without oncology.
+
+A second, smaller comparison relates SciNet revision time to PubMed median intervals from receipt to acceptance in the """ + f"{int(rev.n)}" + r""" subfields with at least 30 sampled papers. The Spearman correlation is """ + num(rev.spearman) + r""", with the wrong sign, and the sample is too small to carry weight; it is consistent with the main result.
+""" + s6a)
+
+# ------------------------------------------------------------------ S7 censoring
+ct = pd.read_csv(f"{OUT6}/censoring_ctgov_by_start_year.csv")
+rows = [[str(r.start_year), f"{r.n_completed:,}", f"{r.completed_only_median:.0f}", num(r.km_median, 0, sign=False) if not pd.isna(r.km_median) else "n.a.",
+         f"{r.share_censored * 100:.0f}", num(r.km_median_unknown_censored, 0, sign=False) if not pd.isna(r.km_median_unknown_censored) else "n.a.",
+         f"{r.max_followup_days:,}"] for r in ct.itertuples()]
+s7a = table("ClinicalTrials.gov durations by start year (days).", "tab:s7a", "@{}rrrrrrr@{}",
+            ["Start", "Completed", "Completed-only", "KM", "Censored (\\%)", "KM, unknown censored", "Max. follow-up"], rows,
+            note="KM, Kaplan--Meier median with ongoing trials censored at 2 December 2026. The 2024 KM median (721 d) is unreliable because about half the cohort is censored with at most 1,066 days of follow-up; the 2025 median is not estimable. ``Unknown censored'' also treats unknown-status trials without an actual completion date as censored.")
+rv = pd.read_csv(f"{OUT6}/censoring_pubmed_review_by_receipt_year.csv")
+lg = pd.read_csv(f"{OUT6}/censoring_pubmed_lag_by_receipt_year.csv").set_index("ry")
+rows = [[str(r.ry), f"{r.n:,}", f"{r.naive_median_review_days:.0f}", f"{r.fixed_window_365_median:.0f}",
+         f"{lg.loc[r.ry, '50%']:.0f}" if r.ry in lg.index else "n.a."] for r in rv.itertuples()]
+s7b = table("PubMed editorial histories by receipt year (days).", "tab:s7b", "@{}rrrrr@{}",
+            ["Receipt year", "$n$", "Naive review median", "Fixed-window median", "Receipt to visibility median"], rows,
+            note="Fixed window, review durations of at most 365 days for papers received January to August. Sample of 48,458 records from 28 journals.")
+parts.append(r"""\section{Right-censoring: registry and editorial details}\label{sec:s7}
+Table~\ref{tab:s7a} gives the trial durations behind main-text Figure 6a, including the sensitivity analysis that treats unknown-status trials as censored. Table~\ref{tab:s7b} gives the PubMed editorial histories behind Figure 6b and the two-sided truncation of naive review durations.
+""" + s7a + s7b)
+
+# ------------------------------------------------------------------ S8 queries, renumbering and checksums
+mcp = os.path.join(A6, "cache", "mcp")
+qs = []
+for f in sorted(os.listdir(mcp)):
+    if f.endswith(".json"):
+        q = json.load(open(os.path.join(mcp, f))).get("oql", "").replace(" via OpenAlex MCP", "")
+        qs.append(f"\\item \\texttt{{{f.replace('_', chr(92) + '_')}}}. {q.replace('&', 'and').replace('%', chr(92) + '%').replace('_', chr(92) + '_').replace('|', ' or ').replace('[', '(').replace(']', ')').replace('–', '--')}")
+rn = pd.read_csv(f"{OUT6}/five_trap_scorecard_renumbered.csv")
+rmap = rn.drop_duplicates(["old_diagnostic_id", "diagnostic_id"])[["old_trap", "old_diagnostic_id", "trap_id", "diagnostic_id"]]
+rows = [[r.old_diagnostic_id, r.diagnostic_id, r.trap_id] for r in rmap.itertuples()]
+cks = [l.split() for l in open(os.path.join(HERE, "snapshot_checksums_sha256.txt")) if not l.startswith("#") and l.strip()]
+krows = [[f"\\texttt{{{os.path.basename(p).replace('_', chr(92) + '_')}}}", f"\\texttt{{{h[:16]}\\ldots}}"] for h, p in cks]
+parts.append(r"""\section{Query texts, diagnostic codes and checksums}\label{sec:s8}
+The OpenAlex aggregate requests were made on 4 December 2026; their query text, as archived with each response, is listed below.
+\begin{itemize}\footnotesize
+""" + "\n".join(qs) + r"""
+\end{itemize}
+PubMed queries are given in main-text Section 2.6 and Table 1. Table~\ref{tab:s8a} maps the diagnostic codes of an earlier internal ordering of the stress test to the pipeline order used in the paper; values and thresholds are unchanged. Table~\ref{tab:s8b} lists the first 16 hexadecimal characters of the SHA-256 checksum of every frozen extract; full checksums are in the deposit.
+""" + table("Diagnostic codes before and after renumbering to pipeline order.", "tab:s8a", "@{}lll@{}",
+            ["Earlier code", "Code in paper", "Trap"], rows)
+    + table("SHA-256 checksums of frozen extracts (first 16 characters).", "tab:s8b", "@{}ll@{}", ["File", "SHA-256"], krows,
+            size=r"\scriptsize", longt=True))
+
+doc = r"""\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\sfdefault}{lmss}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{booktabs,longtable,array,amsmath,amstext}
+\usepackage[labelfont=bf,labelsep=period,font=small]{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\title{\textbf{Supplementary Information}\\[4pt]\large Five measurement traps that can manufacture an AI era in bibliometric data}
+\author{Alejandro Treny Ortega}
+\date{}
+\begin{document}
+\maketitle
+\noindent This document supports the main text with the COVID-19 forensics (S1), field fixed effects and clustered inference (S2), the shift-share control (S3), details of the gradient accounting (S4), all 72 specifications (S5), proxy-validity details and leave-one-out results (S6), censoring tables (S7), and query texts, diagnostic codes and checksums (S8). All numbers are generated from the frozen extracts of 2--4 December 2026 by \texttt{manuscript/build\_si.py}.
+
+""" + "\n\\clearpage\n".join(parts) + r"""
+\end{document}
+"""
+open(os.path.join(HERE, "Supplementary_Information_QSS.tex"), "w").write(doc)
+print("SI written; elasticity of log_wait_paper_hw on log KM:", round(b_lw, 3), [round(lo_lw, 2), round(hi_lw, 2)],
+      "LOO", round(min(loo), 2), round(max(loo), 2))

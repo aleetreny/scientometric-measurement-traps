@@ -1,0 +1,28 @@
+\begin{landscape}\singlespacing
+\centering
+\captionof{table}{Data sources, snapshot dates, queries and corpus flags.}
+\label{tab:data}
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.2cm}l@{}}
+\toprule
+Source & Snapshot & Query or filter & Corpus and flags & Unit and size & Traps \\
+\midrule
+OpenAlex subfield panel (all venues) & 2 Dec 2026 & Articles, preprints and conference papers, 2015--2026, by primary topic mapped to 318 SciNet subfields & Core corpus (API default); pulled works excluded & 318 subfields; 8.25\,M works in 2025 & T1 \\
+OpenAlex CWTS-core articles & 2 Dec 2026 & \texttt{type:article}, \texttt{primary\_location.\allowbreak source.\allowbreak is\_core:true}, 2015--2025 & Core corpus; pulled works excluded & 315 subfields; 3.36\,M works in 2025 & T1 \\
+OpenAlex balanced journal panel & 2 Dec 2026 & Journal records (\texttt{counts\_by\_year}); $\geq$50 works in every year 2015--2025; 2019/2015 and 2022/2019 volume ratios within [1/3, 3] & Core corpus & 7,802 journals; 2.52\,M works in 2025 & T1 \\
+OpenAlex OQL exports & 4 Dec 2026 & Repository works by topic and year, 2015--2025; conference, book-series and unsourced works by topic, 2022 and 2025 & Core corpus; OQL text archived with each export & 48,175 topic-year rows (repositories) & T1 \\
+OpenAlex yearly totals & 4 Dec 2026 & Articles, preprints and conference papers by year and source type, 2015--2026 & Core corpus, pulled excluded; and all corpora with pulled works included & 12 years $\times$ 6 source types & T1, T2 \\
+OpenAlex concept counts & 4 Dec 2026 & Title-abstract counts of NHANES, Mendelian randomisation, Global Burden of Disease, FAERS, UK Biobank and `delve', article or review, 2016--2025 & Core corpus & 6 series $\times$ 10 years & T1 \\
+PubMed (E-utilities) & 4 Dec 2026 & \texttt{"randomized controlled trial"[pt]}; phrase \texttt{[tiab]} filter; broad \texttt{[tiab]} filter; \texttt{medline[sb]}; dataset and `delve' \texttt{[tiab]} counts; by \texttt{[dp]} and \texttt{[edat]}, 2016--2025, and monthly \texttt{[edat]}, Jan 2024--Nov 2026 & Full PubMed; MEDLINE subset flagged & Yearly and monthly counts & T1, T3 \\
+PubMed editorial histories & 2 Dec 2026 & Received, accepted and Entrez dates for articles in 28 journals, publication years 2016--2026 & Sampled within journal and year & 48,458 records & T5 \\
+ClinicalTrials.gov & 2 Dec 2026 & Registrations with a valid start date, 2015--2025 starts; start to primary completion & Withdrawn studies excluded; ongoing studies censored at the snapshot & 279,219 registrations; 151,760 completed & T4, T5 \\
+AEA RCT Registry & 2 Dec 2026 & Registered economics trials with start and end dates (field and digital interventions) & Completed records with both dates & 549 records & T4 \\
+SciNet task database & Version used in this study & Subfield features \texttt{physical\_\allowbreak deployment\_\allowbreak paper\_hw}, \texttt{log\_wait\_\allowbreak paper\_hw} and \texttt{wait\_hours\_\allowbreak paper\_hw} & LLM-generated task descriptions, hours-weighted & 318 subfields & T1, T4 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Note.} Query strings for the PubMed filters are given in Section 2.6. All OpenAlex counts refer to frozen extracts whose query text and SHA-256 checksums are in the data deposit. The 222,170 registry clock records comprise 151,760 ClinicalTrials.gov primary completions, 30,754 ClinicalTrials.gov results postings, 549 AEA trials and 39,107 PubMed submission-to-acceptance intervals.
+\end{minipage}
+\end{landscape}

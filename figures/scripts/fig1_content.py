@@ -3,7 +3,8 @@ Single source of truth for the Figure 1 text (both design options), so the numbe
 between options. Every number is traceable to analysis/agent6_five_trap_audit/out/five_trap_scorecard.csv
 or agent6_findings.md (verified 4 Dec 2026).
 
-Stage order follows the measurement pipeline. Trap IDs (T1..T5) keep the scorecard numbering.
+Stage order follows the measurement pipeline, and trap IDs follow it strictly (T1 index ... T5 cohort),
+matching analysis/agent6_five_trap_audit/out/five_trap_scorecard_renumbered.csv.
 """
 M = "−"
 AR = "→"
@@ -21,7 +22,7 @@ STAGES = [
         gate="Coverage drift",
     ),
     dict(
-        stage="Snapshot and corpus", trap_id="T5", trap="Snapshot and\ncorpus drift", diag="D5a–b",
+        stage="Snapshot and corpus", trap_id="T2", trap="Snapshot and\ncorpus drift", diag="D2a–b",
         hero="+5.4 pp",
         what=f"2024{AR}25 growth, default core corpus (+16.7%) vs all corpora (+11.3%)",
         fix="Freeze and checksum the snapshot; report date, corpus and flags",
@@ -30,16 +31,16 @@ STAGES = [
         gate="Snapshot drift",
     ),
     dict(
-        stage="Query syntax", trap_id="T3", trap="Query-recall\ndrift", diag="D3a–b",
+        stage="Query syntax", trap_id="T3", trap="Query-recall drift\nand indexing lag", diag="D3a–c",
         hero="+67%",
         what=f"phrase-[tiab] RCT rise 2016{EN}22 while [pt] RCTs moved {M}0.3%",
         fix="Report filter recall against an indexed gold standard every year",
         naive_do="Title/abstract phrase query", naive_out="RCTs +67%",
         tested_do="Recall vs [pt] gold standard per year", tested_out=f"RCTs {M}0.3%",
-        gate="Recall drift",
+        gate="Recall and lag",
     ),
     dict(
-        stage="Proxy construction", trap_id="T2", trap="Proxy\ninvalidity", diag="D2a–d",
+        stage="Proxy construction", trap_id="T4", trap="Proxy\ninvalidity", diag="D4a–d",
         hero=f"20.6{X}",
         what="LLM waiting clock below registry clocks; elasticity 0.31",
         fix="Validate level, elasticity, rank CI and stratum signs",
@@ -48,13 +49,13 @@ STAGES = [
         gate="Proxy validity",
     ),
     dict(
-        stage="Cohort censoring", trap_id="T4", trap="Right-censoring\nand index lag", diag="D4a–d",
+        stage="Cohort censoring", trap_id="T5", trap="Right-censoring\nand index-date lag", diag="D5a–c",
         hero="56%",
         what="fake trial speed-up from completed-only medians",
         fix="Kaplan–Meier or fixed windows; drop immature cohorts",
         naive_do="Completed\ntrials only", naive_out="56% speed-up",
-        tested_do="Kaplan–Meier,\nall trials", tested_out=f"flat 550{EN}640 d",
-        gate="Censoring",
+        tested_do="Kaplan–Meier,\nall trials", tested_out=f"flat 547{EN}644 d",
+        gate="Censoring, lag",
     ),
 ]
 

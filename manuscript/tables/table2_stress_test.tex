@@ -1,0 +1,51 @@
+\begin{landscape}\singlespacing
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\caption{The Five-Trap Stress Test. Nineteen pre-declared diagnostics, ordered along the measurement pipeline, with thresholds and observed values.}\label{tab:stress}\\
+\toprule
+ID & Diagnostic & Case & Threshold & Observed & Verdict \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\textit{Table \thetable, continued}}\\
+\toprule
+ID & Diagnostic & Case & Threshold & Observed & Verdict \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{6}{@{}l}{\textit{T1 Coverage and composition drift}} \\
+D1a & Fixed-venue replication of a gradient & OpenAlex physical-deployment gradient, 2022--25 & Same sign, overlapping 95\% CIs & $-$2.17 [$-$3.19, $-$1.14] vs +0.87 [+0.33, +1.40] & FAIL \\
+D1a & Fixed-venue replication, pre-AI window & Same gradient, 2015--19 placebo & Same sign, overlapping 95\% CIs & +0.30 [$-$0.34, +0.94] vs $-$0.49 [$-$0.88, $-$0.11] & PASS (control) \\
+D1b & Gradient accounting, share of slope from stable venues & OpenAlex gradient, 2022--25 & $\geq$ 0.5 & $-$0.46 & FAIL \\
+D1c & Source-type wave detector & OpenAlex repository works, 2025 $\to$ 2026 & $<$ +25\% per year & 1,085,801 $\to$ 2,098,075 (+93\%) & FAIL \\
+D1d & Cross-database replication of counts & `delve' count decline, 2024 $\to$ 2025 & $|$fold ratio $-$ 1$|$ $<$ 0.15 & 0.49 vs 0.53 & PASS (replication) \\
+D1d & Cross-database replication of counts & Five open-dataset count folds, 2022--25 & $|$fold ratio $-$ 1$|$ $<$ 0.15 & 0.095 (maximum) & PASS (replication) \\
+D1e & Cross-database replication of shares & Five open-dataset share folds, 2022--25 & $|$fold ratio $-$ 1$|$ $<$ 0.15 & 0.295 (maximum) & FAIL \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textit{T2 Snapshot and corpus drift}} \\
+D2a & Corpus-definition sensitivity of growth & OpenAlex global growth, 2024 $\to$ 2025 & $|$difference$|$ $<$ 1 pp & +16.7\% (core) vs +11.3\% (all corpora) & FAIL \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textit{T3 Query-syntax recall drift and indexing lag}} \\
+D3a & Recall of a text filter against an indexed gold standard & Phrase \texttt{[tiab]} vs RCT \texttt{[pt]} & Recall $\geq$ 0.8 & 0.24 / 0.31 / 0.35 (2016 / 2022 / 2025) & FAIL \\
+D3b & Recall drift over the comparison window & Same, 2016 $\to$ 2025 & $|$drift$|$ $<$ 3 pp & +11.6 pp & FAIL \\
+D3c & Completeness of indexer-assigned fields, recent months & RCT \texttt{[pt]} among broad \texttt{[tiab]} hits, Jun--Nov 2026 & $\geq$ 0.95 of the mature level & 0.58 & FAIL \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textit{T4 Proxy invalidity}} \\
+D4a & Level calibration (median truth / median proxy) & SciNet wait vs CT.gov KM, 16 subfields & Within [0.5, 2] & 20.6 & FAIL \\
+D4b & Scale fidelity (elasticity of log proxy on log truth) & Same & 95\% CI within [0.5, 2] & 0.31 [$-$0.01, 0.56] & FAIL \\
+D4c & Rank validity (Pearson $r$, log scale) & SciNet \texttt{log\_wait\_paper\_hw} vs CT.gov KM, 16 subfields & Lower 95\% bound $\geq$ 0.5 & 0.57 [0.01, 0.83] & FAIL \\
+D4d & Sign stability with the treatment across strata & $r$(wait, physical deployment) within six domains & No sign reversal & $-$0.42 to +0.77 & FAIL \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textit{T5 Right-censoring and index-date lag}} \\
+D5a & Completed-only vs Kaplan--Meier median & CT.gov start to primary completion, 2015--25 pooled & Ratio within [0.9, 1.1] & 432 vs 630 days & FAIL \\
+D5a & Completed-only vs Kaplan--Meier median, mature cohorts & CT.gov 2015--17 starts & Ratio within [0.9, 1.1] & 0.968 & PASS (control) \\
+D5b & Cohort maturity (share censored) & CT.gov 2023 / 2024 / 2025 starts & $<$ 0.05 & 0.31 / 0.47 / 0.65 & FAIL \\
+D5c & Received-date completeness at the snapshot & PubMed received dates, 28 journals & $\geq$ 0.95 at the last month analysed & 0.58 at 6 months; 0.94 at 12 months & FAIL \\
+\end{longtable}
+\vspace{-6pt}
+\noindent\begin{minipage}{\linewidth}\footnotesize
+\textit{Note.} FAIL means the trap is present in the case examined. Fifteen diagnostics fail; two negative controls (D1a on the pre-AI window, D5a on mature cohorts) and two cross-database replications (D1d) pass. Thresholds were fixed before the diagnostics were computed on the cases. D2b, a reporting checklist (snapshot date, corpus, pulled and parts flags, known upstream rule changes), is part of the protocol but is not scored. KM, Kaplan--Meier; CT.gov, ClinicalTrials.gov; pp, percentage points.
+\end{minipage}
+\end{landscape}

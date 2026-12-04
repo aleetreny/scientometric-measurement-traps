@@ -1,0 +1,429 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\sfdefault}{lmss}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{booktabs,longtable,array,amsmath,amstext}
+\usepackage[labelfont=bf,labelsep=period,font=small]{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\title{\textbf{Supplementary Information}\\[4pt]\large Five measurement traps that can manufacture an AI era in bibliometric data}
+\author{Alejandro Treny Ortega}
+\date{}
+\begin{document}
+\maketitle
+\noindent This document supports the main text with the COVID-19 forensics (S1), field fixed effects and clustered inference (S2), the shift-share control (S3), details of the gradient accounting (S4), all 72 specifications (S5), proxy-validity details and leave-one-out results (S6), censoring tables (S7), and query texts, diagnostic codes and checksums (S8). All numbers are generated from the frozen extracts of 2--4 December 2026 by \texttt{manuscript/build\_si.py}.
+
+\section{COVID-19 forensics on CWTS-core articles}\label{sec:s1}
+Section 3.1 of the main text asks whether the open-index gradient could mask a real AI-era effect, for example a post-pandemic rebound of laboratory fields. Table~\ref{tab:s1a} reports the slope year by year in both universes. Among CWTS-core articles the only sizeable negative step is 2019--20, consistent with laboratory closures; on the open index the negative slopes appear from 2022--23 onwards and peak in 2024--25. Table~\ref{tab:s1b} shows that the core pandemic step is not driven by COVID-19 papers in the health sciences, because it persists when the health and life sciences are excluded and inside the physical and life sciences alone. No subsample shows a post-pandemic rebound or a negative post minus pre contrast.
+\begin{table}[!htbp]
+\centering
+\caption{Year-by-year slope of log growth on physical deployment, CWTS-core articles and all venues (HC3; $P$ in brackets).}\label{tab:s1a}
+\footnotesize
+\begin{tabular}{@{}lllllrr@{}}
+\toprule
+Year & Core, domain FE & Core, field FE & All venues, domain FE & All venues, field FE & Core growth & All growth \\
+\midrule
+2015$\to$2016 & +0.90 (0.494) & +0.72 (0.708) & +0.45 (0.558) & +0.73 (0.530) & +4.3\% & $-$0.0\% \\
+2016$\to$2017 & $-$0.72 (0.325) & +1.07 (0.317) & +1.15 (0.084) & +1.70 (0.190) & +1.9\% & $-$3.2\% \\
+2017$\to$2018 & $-$0.65 (0.504) & $-$1.90 (0.193) & $-$0.10 (0.864) & $-$0.89 (0.382) & +3.3\% & +1.5\% \\
+2018$\to$2019 & $-$0.05 (0.945) & +0.45 (0.729) & $-$0.29 (0.555) & $-$0.13 (0.890) & +6.2\% & +4.7\% \\
+2019$\to$2020 & $-$2.20 (0.082) & $-$0.62 (0.768) & $-$0.77 (0.639) & +0.53 (0.830) & +10.1\% & +3.1\% \\
+2020$\to$2021 & $-$0.05 (0.969) & +1.33 (0.512) & $-$0.02 (0.973) & +0.24 (0.829) & +3.9\% & $-$3.2\% \\
+2021$\to$2022 & $-$1.27 (0.226) & $-$3.61 (0.046) & +1.21 (0.110) & +1.09 (0.361) & $-$0.2\% & $-$6.3\% \\
+2022$\to$2023 & +0.37 (0.597) & $-$0.47 (0.671) & $-$1.32 (0.090) & $-$2.51 (0.033) & +0.3\% & +7.6\% \\
+2023$\to$2024 & $-$1.73 (0.203) & $-$1.94 (0.294) & $-$1.33 (0.041) & $-$1.11 (0.273) & +8.7\% & +10.5\% \\
+2024$\to$2025 & +0.22 (0.877) & $-$0.27 (0.879) & $-$3.35 ($<$0.001) & $-$2.22 (0.259) & +8.4\% & +17.0\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} Subfields with complete series (317). FE, fixed effects.\end{minipage}
+\end{table}
+\begin{table}[!htbp]
+\centering
+\caption{Where the core pandemic step comes from. Slopes on CWTS-core articles by subsample (domain FE, HC3).}\label{tab:s1b}
+\footnotesize
+\begin{tabular}{@{}lrllll@{}}
+\toprule
+Sample & $n$ & 2019$\to$20 & Covid $-$ pre & Post $-$ pre & 2024$\to$25 \\
+\midrule
+All subfields & 317 & $-$2.20 (0.082) & $-$1.05 (0.034) & $-$0.25 (0.574) & +0.22 (0.877) \\
+excluding Health & 285 & $-$2.07 (0.004) & $-$0.89 (0.020) & $-$0.24 (0.568) & +0.28 (0.852) \\
+excluding Health\&Life & 245 & $-$1.94 (0.001) & $-$0.89 (0.004) & $-$0.23 (0.467) & $-$0.72 (0.240) \\
+excluding Arts\&Hum & 267 & $-$2.19 (0.100) & $-$1.12 (0.028) & $-$0.41 (0.382) & $-$0.48 (0.741) \\
+STEM only & 167 & $-$2.10 (0.195) & $-$1.18 (0.037) & $-$0.39 (0.441) & $-$0.42 (0.811) \\
+Physical+Life only & 106 & $-$1.68 (0.013) & $-$0.81 (0.007) & $-$0.41 (0.282) & $-$0.49 (0.772) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} Covid, mean growth 2020--22; pre, 2016--19; post, 2023--25.\end{minipage}
+\end{table}
+
+\clearpage
+\section{Field fixed effects and clustered inference}\label{sec:s2}
+Table~\ref{tab:s2} repeats the estimand ladder of main-text Table 3 with field instead of domain fixed effects. The all-venue estimate remains negative and significant, whereas the balanced estimates shrink towards zero; the sign reversal survives and the positive estimate does not. Table~\ref{tab:s2b} compares HC3 with field-clustered standard errors.
+\begin{table}[!htbp]
+\centering
+\caption{Estimand ladder with field fixed effects (34 SciNet fields; HC3; $P$ in brackets).}\label{tab:s2}
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Universe & Principal & Post $-$ pre & 2024$\to$25 & Placebo 2015--19 \\
+\midrule
+1. All venues & $-$1.91 (0.022) & $-$2.30 (0.018) & $-$2.22 (0.259) & +0.35 (0.555) \\
+2. All venues excluding repositories & $-$2.11 (0.009) & $-$2.59 (0.005) & $-$2.17 (0.084) & +0.57 (0.347) \\
+3. Large journals ($>$1,000 works) & $-$0.30 (0.673) & $-$0.02 (0.989) & $-$0.63 (0.476) & $-$0.34 (0.693) \\
+4. CWTS-core articles & $-$1.13 (0.102) & $-$0.74 (0.331) & $-$1.77 (0.073) & $-$0.18 (0.791) \\
+5. Balanced 2015--22, exits allowed & +0.27 (0.582) & +0.53 (0.324) & $-$0.38 (0.685) & $-$0.40 (0.115) \\
+6. Balanced, survival to 2025 & +0.28 (0.545) & +0.68 (0.205) & $-$0.13 (0.884) & $-$0.46 (0.072) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[!htbp]
+\centering
+\caption{HC3 and field-clustered inference (domain FE; 34 clusters).}\label{tab:s2b}
+\footnotesize
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Universe & Specification & Slope & SE HC3 & $P$ HC3 & SE field & $P$ field \\
+\midrule
+1. All venues & principal & $-$2.17 & 0.52 & $<$0.001 & 0.58 & $<$0.001 \\
+1. All venues & post-pre & $-$2.30 & 0.63 & $<$0.001 & 0.63 & $<$0.001 \\
+1. All venues & 2024$\to$25 & $-$3.35 & 0.94 & $<$0.001 & 1.06 & 0.002 \\
+1. All venues & pre placebo 2015-19 & +0.30 & 0.32 & 0.354 & 0.37 & 0.413 \\
+4. CWTS-core articles & principal & $-$0.49 & 0.42 & 0.251 & 0.46 & 0.291 \\
+4. CWTS-core articles & post-pre & $-$0.07 & 0.42 & 0.874 & 0.39 & 0.863 \\
+4. CWTS-core articles & 2024$\to$25 & $-$1.02 & 0.68 & 0.134 & 0.91 & 0.262 \\
+4. CWTS-core articles & pre placebo 2015-19 & $-$0.34 & 0.37 & 0.368 & 0.58 & 0.562 \\
+Balanced journals (journal level) & post-pre & +0.66 & 0.31 & 0.035 & 0.37 & 0.077 \\
+Balanced journals (journal level) & 2024$\to$25 & +0.00 & 0.52 & 0.994 & 0.65 & 0.995 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} Universes 2, 3, 5 and 6 require the OpenAlex topic-to-subfield crosswalk and journal topic profiles to be re-aggregated; their clustered errors will be added when the crosswalk is deposited.\end{minipage}
+\end{table}
+
+\clearpage
+\section{Shift-share control for indexing composition}\label{sec:s3}
+The shift-share control predicts each subfield's growth from its base-year mix of CWTS-core and other venues, with each component growing at its aggregate rate. Adding this predicted growth, or the base-year non-core share, to the all-venue regression halves the 2022--25 slope; with field fixed effects it is no longer distinguishable from zero (Table~\ref{tab:s3}). The baseline here ($-$2.03) uses the 317 subfields with complete series and differs slightly from the 318-subfield estimate in the main text.
+\begin{table}[!htbp]
+\centering
+\caption{All-venue slope with and without indexing-composition controls (domain FE unless stated; HC3).}\label{tab:s3}
+\footnotesize
+\begin{tabular}{@{}llrll@{}}
+\toprule
+Window & Specification & Slope & 95\% CI & $P$ \\
+\midrule
+2024$\to$25 & baseline & $-$3.36 & [$-$5.20, $-$1.51] & $<$0.001 \\
+2024$\to$25 & plus shift-share predicted growth & $-$2.59 & [$-$4.65, $-$0.53] & 0.014 \\
+2024$\to$25 & plus base-year non-core share & $-$2.61 & [$-$4.67, $-$0.55] & 0.013 \\
+2024$\to$25 & plus non-core share, field FE & $-$1.42 & [$-$5.29, +2.45] & 0.472 \\
+2023$\to$24 & baseline & $-$1.36 & [$-$2.63, $-$0.09] & 0.036 \\
+2023$\to$24 & plus shift-share predicted growth & $-$0.74 & [$-$2.02, +0.54] & 0.257 \\
+2023$\to$24 & plus base-year non-core share & $-$0.75 & [$-$2.03, +0.53] & 0.253 \\
+2023$\to$24 & plus non-core share, field FE & $-$0.52 & [$-$2.60, +1.56] & 0.623 \\
+2022$\to$25 annualised & baseline & $-$2.03 & [$-$3.12, $-$0.93] & $<$0.001 \\
+2022$\to$25 annualised & plus shift-share predicted growth & $-$1.09 & [$-$2.17, $-$0.01] & 0.049 \\
+2022$\to$25 annualised & plus base-year non-core share & $-$1.14 & [$-$2.22, $-$0.06] & 0.039 \\
+2022$\to$25 annualised & plus non-core share, field FE & $-$1.14 & [$-$3.07, +0.80] & 0.251 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Gradient accounting details}\label{sec:s4}
+Table~\ref{tab:s4a} gives the allocated decomposition for four windows. Before 2020 every component is close to zero. The negative 2022--25 and 2024--25 slopes come from repositories and from the residual of small journals, conference and unsourced records, while balanced journals contribute positively. Large journals first indexed after 2019 grow to a tenth of output but contribute little to the slope. Table~\ref{tab:s4b} shows why. The physical-deployment score correlates negatively with the share of output in repositories and in the residual, and positively with the share in balanced journals.
+\begin{table}[!htbp]
+\centering
+\caption{Allocated decomposition of the all-venue slope by window (arithmetic growth, domain FE, HC3).}\label{tab:s4a}
+\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Component & 2015--19 & 2019--22 & 2022--25 & 2024$\to$25 \\
+\midrule
+Total & +0.25 [$-$0.37, +0.86] & +0.03 [$-$1.31, +1.36] & $-$2.78 [$-$4.24, $-$1.33] & $-$3.97 [$-$6.31, $-$1.63] \\
+Repositories & $-$0.14 [$-$0.28, +0.01] & +0.02 [$-$0.26, +0.30] & $-$0.98 [$-$1.70, $-$0.27] & $-$2.00 [$-$3.83, $-$0.18] \\
+Balanced journals & +0.01 [$-$0.20, +0.22] & $-$0.42 [$-$0.71, $-$0.14] & +1.28 [+0.68, +1.88] & +1.70 [+0.94, +2.46] \\
+Large journals new since 2020 & +0.00 [$-$0.01, +0.02] & +0.07 [$-$0.15, +0.28] & +0.07 [$-$0.58, +0.72] & +0.46 [$-$0.29, +1.20] \\
+Other large journals & $-$0.06 [$-$1.33, +1.20] & +0.15 [$-$1.28, +1.57] & $-$0.10 [$-$0.57, +0.37] & +0.65 [$-$0.08, +1.38] \\
+Residual (small, conference, unsourced) & +0.44 [$-$0.79, +1.67] & +0.22 [$-$1.36, +1.79] & $-$3.05 [$-$4.62, $-$1.48] & $-$4.78 [$-$6.89, $-$2.67] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} Journals are allocated to subfields by topic shares; repositories are exact. The exact 2022--25 decomposition in main-text Figure 2a separates conference, book-series and unsourced records exactly and treats all journals outside the balanced panel as one component.\end{minipage}
+\end{table}
+\begin{table}[!htbp]
+\centering
+\caption{Correlation of the physical-deployment score with 2022 component shares, and component shares of all-venue output (\%).}\label{tab:s4b}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Component & $r$ with $z$ & 2015 & 2022 & 2025 \\
+\midrule
+Repositories & $-$0.52 & 12.2 & 9.4 & 12.5 \\
+Balanced journals & +0.52 & 38.1 & 42.7 & 38.4 \\
+Large journals new since 2020 & $-$0.14 & 0.4 & 4.7 & 10.5 \\
+Other large journals & +0.20 & 32.2 & 34.4 & 28.9 \\
+Residual (small, conference, unsourced) & $-$0.41 & 17.1 & 8.7 & 9.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{The 72-specification curve}\label{sec:s5}
+Table~\ref{tab:s5} lists every specification of main-text Figure 2c, ranked by estimate. The outcome is the journal-level difference between mean log growth in 2023--25 and in 2016--19; the exposure is the topic-weighted physical-deployment score of each journal. Median +0.50; 88\% of estimates positive; 10\% significantly positive; none significantly negative; lowest lower bound $-$1.27.
+\scriptsize
+\begin{longtable}{@{}rrllllrlll@{}}
+\caption{All 72 balanced-panel specifications, ranked by estimate.}\label{tab:s5}\\
+\toprule
+Rank & Min. & Stability & Survive & FE & Weight & Journals & Slope & 95\% CI & $P$ \\
+\midrule
+\endfirsthead
+\multicolumn{10}{@{}l}{\textit{Table \thetable, continued}}\\
+\toprule
+Rank & Min. & Stability & Survive & FE & Weight & Journals & Slope & 95\% CI & $P$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & 20 & 2$\times$ & yes & domain & none & 11,696 & $-$0.39 & [$-$0.95, +0.17] & 0.168 \\
+2 & 20 & none & no & domain & none & 15,550 & $-$0.36 & [$-$1.08, +0.35] & 0.318 \\
+3 & 20 & 2$\times$ & no & domain & none & 12,090 & $-$0.31 & [$-$0.88, +0.27] & 0.299 \\
+4 & 20 & none & yes & domain & none & 14,960 & $-$0.22 & [$-$0.90, +0.47] & 0.535 \\
+5 & 20 & 3$\times$ & no & domain & none & 14,156 & $-$0.15 & [$-$0.75, +0.45] & 0.624 \\
+6 & 20 & 3$\times$ & yes & domain & none & 13,658 & $-$0.13 & [$-$0.71, +0.45] & 0.657 \\
+7 & 20 & none & no & field & none & 15,550 & $-$0.07 & [$-$0.95, +0.80] & 0.867 \\
+8 & 20 & 2$\times$ & yes & domain & $\sqrt{\text{vol}}$ & 11,696 & $-$0.05 & [$-$0.65, +0.56] & 0.881 \\
+9 & 20 & none & yes & field & none & 14,960 & 0.00 & [$-$0.84, +0.83] & 0.996 \\
+10 & 20 & 2$\times$ & no & domain & $\sqrt{\text{vol}}$ & 12,090 & +0.02 & [$-$0.61, +0.65] & 0.961 \\
+11 & 20 & 2$\times$ & yes & field & none & 11,696 & +0.05 & [$-$0.63, +0.72] & 0.892 \\
+12 & 20 & 2$\times$ & no & field & none & 12,090 & +0.11 & [$-$0.59, +0.81] & 0.753 \\
+13 & 50 & 2$\times$ & no & domain & none & 7,606 & +0.12 & [$-$0.51, +0.75] & 0.710 \\
+14 & 50 & none & no & domain & none & 9,163 & +0.18 & [$-$0.61, +0.97] & 0.656 \\
+15 & 20 & 2$\times$ & yes & field & $\sqrt{\text{vol}}$ & 11,696 & +0.26 & [$-$0.51, +1.02] & 0.509 \\
+16 & 20 & 3$\times$ & yes & field & none & 13,658 & +0.27 & [$-$0.43, +0.97] & 0.456 \\
+17 & 20 & 3$\times$ & no & field & none & 14,156 & +0.29 & [$-$0.43, +1.02] & 0.424 \\
+18 & 50 & 2$\times$ & no & domain & $\sqrt{\text{vol}}$ & 7,606 & +0.30 & [$-$0.39, +0.99] & 0.394 \\
+19 & 50 & 2$\times$ & yes & field & none & 6,936 & +0.30 & [$-$0.42, +1.03] & 0.416 \\
+20 & 20 & 2$\times$ & no & field & $\sqrt{\text{vol}}$ & 12,090 & +0.31 & [$-$0.49, +1.11] & 0.451 \\
+21 & 50 & 2$\times$ & yes & domain & none & 6,936 & +0.32 & [$-$0.27, +0.91] & 0.283 \\
+22 & 50 & 2$\times$ & yes & domain & $\sqrt{\text{vol}}$ & 6,936 & +0.37 & [$-$0.28, +1.01] & 0.262 \\
+23 & 100 & none & yes & field & none & 3,924 & +0.37 & [$-$0.76, +1.49] & 0.521 \\
+24 & 50 & 2$\times$ & yes & field & $\sqrt{\text{vol}}$ & 6,936 & +0.38 & [$-$0.45, +1.21] & 0.372 \\
+25 & 100 & 2$\times$ & yes & domain & none & 3,322 & +0.41 & [$-$0.26, +1.08] & 0.234 \\
+26 & 50 & 3$\times$ & no & domain & none & 8,577 & +0.41 & [$-$0.25, +1.07] & 0.222 \\
+27 & 20 & none & no & field & $\sqrt{\text{vol}}$ & 15,550 & +0.43 & [$-$1.00, +1.85] & 0.558 \\
+28 & 20 & 3$\times$ & no & domain & $\sqrt{\text{vol}}$ & 14,156 & +0.43 & [$-$0.25, +1.11] & 0.218 \\
+29 & 50 & 2$\times$ & no & field & none & 7,606 & +0.43 & [$-$0.34, +1.20] & 0.272 \\
+30 & 100 & 2$\times$ & yes & domain & $\sqrt{\text{vol}}$ & 3,322 & +0.44 & [$-$0.28, +1.16] & 0.234 \\
+31 & 20 & 3$\times$ & yes & domain & $\sqrt{\text{vol}}$ & 13,658 & +0.44 & [$-$0.21, +1.10] & 0.184 \\
+32 & 100 & 2$\times$ & yes & field & $\sqrt{\text{vol}}$ & 3,322 & +0.47 & [$-$0.51, +1.45] & 0.349 \\
+33 & 20 & none & yes & field & $\sqrt{\text{vol}}$ & 14,960 & +0.47 & [$-$0.88, +1.82] & 0.493 \\
+34 & 100 & none & yes & domain & none & 3,924 & +0.49 & [$-$0.34, +1.33] & 0.247 \\
+35 & 100 & 2$\times$ & yes & field & none & 3,322 & +0.50 & [$-$0.39, +1.38] & 0.271 \\
+36 & 100 & 2$\times$ & no & domain & none & 3,704 & +0.50 & [$-$0.22, +1.23] & 0.176 \\
+37 & 50 & 2$\times$ & no & field & $\sqrt{\text{vol}}$ & 7,606 & +0.50 & [$-$0.38, +1.39] & 0.265 \\
+38 & 100 & 2$\times$ & no & domain & $\sqrt{\text{vol}}$ & 3,704 & +0.51 & [$-$0.28, +1.30] & 0.206 \\
+39 & 50 & none & yes & field & none & 8,325 & +0.51 & [$-$0.40, +1.43] & 0.269 \\
+40 & 50 & none & yes & domain & none & 8,325 & +0.53 & [$-$0.20, +1.25] & 0.156 \\
+41 & 20 & none & no & domain & $\sqrt{\text{vol}}$ & 15,550 & +0.53 & [$-$0.59, +1.65] & 0.356 \\
+42 & 20 & 3$\times$ & no & field & $\sqrt{\text{vol}}$ & 14,156 & +0.59 & [$-$0.32, +1.51] & 0.203 \\
+43 & 20 & 3$\times$ & yes & field & $\sqrt{\text{vol}}$ & 13,658 & +0.59 & [$-$0.28, +1.46] & 0.180 \\
+44 & 100 & none & yes & field & $\sqrt{\text{vol}}$ & 3,924 & +0.61 & [$-$1.27, +2.50] & 0.524 \\
+45 & 50 & 3$\times$ & yes & field & none & 7,802 & +0.62 & [$-$0.14, +1.37] & 0.110 \\
+46 & 20 & none & yes & domain & $\sqrt{\text{vol}}$ & 14,960 & +0.65 & [$-$0.40, +1.69] & 0.225 \\
+47 & 100 & 3$\times$ & yes & field & none & 3,698 & +0.65 & [$-$0.30, +1.60] & 0.180 \\
+48 & 100 & 3$\times$ & yes & field & $\sqrt{\text{vol}}$ & 3,698 & +0.65 & [$-$0.55, +1.86] & 0.287 \\
+49 & 50 & 3$\times$ & yes & domain & none & 7,802 & +0.66 & [+0.05, +1.27] & 0.035 \\
+50 & 50 & 3$\times$ & yes & field & $\sqrt{\text{vol}}$ & 7,802 & +0.70 & [$-$0.27, +1.67] & 0.157 \\
+51 & 100 & 3$\times$ & yes & domain & none & 3,698 & +0.71 & [$-$0.02, +1.43] & 0.056 \\
+52 & 100 & 2$\times$ & no & field & $\sqrt{\text{vol}}$ & 3,704 & +0.72 & [$-$0.35, +1.78] & 0.187 \\
+53 & 50 & none & no & field & none & 9,163 & +0.74 & [$-$0.23, +1.70] & 0.133 \\
+54 & 50 & none & yes & field & $\sqrt{\text{vol}}$ & 8,325 & +0.75 & [$-$0.77, +2.27] & 0.331 \\
+55 & 100 & none & no & domain & none & 4,379 & +0.76 & [$-$0.16, +1.67] & 0.106 \\
+56 & 100 & 3$\times$ & no & domain & none & 4,125 & +0.78 & [+0.00, +1.55] & 0.049 \\
+57 & 100 & 2$\times$ & no & field & none & 3,704 & +0.78 & [$-$0.16, +1.72] & 0.106 \\
+58 & 50 & 3$\times$ & no & domain & $\sqrt{\text{vol}}$ & 8,577 & +0.82 & [+0.07, +1.58] & 0.032 \\
+59 & 50 & 3$\times$ & no & field & none & 8,577 & +0.83 & [+0.03, +1.62] & 0.041 \\
+60 & 50 & 3$\times$ & yes & domain & $\sqrt{\text{vol}}$ & 7,802 & +0.88 & [+0.17, +1.59] & 0.015 \\
+61 & 50 & 3$\times$ & no & field & $\sqrt{\text{vol}}$ & 8,577 & +0.90 & [$-$0.14, +1.94] & 0.090 \\
+62 & 100 & 3$\times$ & yes & domain & $\sqrt{\text{vol}}$ & 3,698 & +0.94 & [+0.11, +1.77] & 0.027 \\
+63 & 100 & 3$\times$ & no & field & $\sqrt{\text{vol}}$ & 4,125 & +0.95 & [$-$0.36, +2.25] & 0.154 \\
+64 & 100 & 3$\times$ & no & field & none & 4,125 & +0.95 & [$-$0.06, +1.96] & 0.064 \\
+65 & 100 & none & no & field & none & 4,379 & +0.98 & [$-$0.21, +2.16] & 0.108 \\
+66 & 50 & none & no & domain & $\sqrt{\text{vol}}$ & 9,163 & +0.99 & [$-$0.26, +2.23] & 0.120 \\
+67 & 100 & 3$\times$ & no & domain & $\sqrt{\text{vol}}$ & 4,125 & +1.06 & [+0.17, +1.95] & 0.019 \\
+68 & 50 & none & yes & domain & $\sqrt{\text{vol}}$ & 8,325 & +1.12 & [$-$0.02, +2.25] & 0.053 \\
+69 & 100 & none & yes & domain & $\sqrt{\text{vol}}$ & 3,924 & +1.13 & [$-$0.22, +2.48] & 0.101 \\
+70 & 50 & none & no & field & $\sqrt{\text{vol}}$ & 9,163 & +1.20 & [$-$0.44, +2.84] & 0.151 \\
+71 & 100 & none & no & domain & $\sqrt{\text{vol}}$ & 4,379 & +1.45 & [$-$0.06, +2.96] & 0.060 \\
+72 & 100 & none & no & field & $\sqrt{\text{vol}}$ & 4,379 & +1.53 & [$-$0.53, +3.58] & 0.145 \\
+\end{longtable}
+\normalsize
+{\footnotesize\noindent\textit{Note.} Min., minimum works per year; Stability, maximum ratio of 2019/2015 and 2022/2019 volumes; Survive, survival to 2025 required; Weight, square root of 2019 volume.\par}
+
+\clearpage
+\section{Proxy validity: details and sensitivity}\label{sec:s6}
+Table~\ref{tab:s6a} lists the 16 matched subfields. Two SciNet quantities are involved. The rank-validity statistic of the main text uses \texttt{log\_wait\_paper\_hw}, the log waiting score that enters SciNet-based analyses, with Pearson $r$ = 0.57, bootstrap 95\% CI [0.01, 0.83], leave-one-out range 0.40 to 0.67. The level ratio (20.6) and the elasticity (0.31 [$-$0.01, 0.56]) require a clock in days and use \texttt{wait\_hours\_paper\_hw}/24, the hours-weighted arithmetic mean of the same task-level waits; on that variable the Pearson correlation of logs is 0.51. For transparency we also report the slope of \texttt{log\_wait\_paper\_hw} on the log registry clock, 0.68 [$-$0.01, 1.28]. It is larger than the elasticity in days because the log score averages logs across tasks, which compresses the long right tail of task waits differently; it is not directly comparable to an elasticity of durations, and its interval is wide. Under either variable the proxy fails the rank-validity diagnostic D4c, whose lower bound is below 0.5. The Spearman correlation is 0.37 [$-$0.22, 0.79], and 0.30 without oncology.
+
+A second, smaller comparison relates SciNet revision time to PubMed median intervals from receipt to acceptance in the 7 subfields with at least 30 sampled papers. The Spearman correlation is $-$0.52, with the wrong sign, and the sample is too small to carry weight; it is consistent with the main result.
+\begin{table}[!htbp]
+\centering
+\caption{Clinical subfields used for proxy validation.}\label{tab:s6a}
+\scriptsize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+SciNet subfield & MeSH category & KM median (d) & SciNet wait (d) & log\_wait & Ratio \\
+\midrule
+Anesthesiology \& Pain Medicine & Pain & 476 & 30.3 & 4.63 & 15.7 \\
+Dentistry \& Oral Health & Stomatognathic Diseases & 557 & 30.4 & 4.74 & 18.3 \\
+Ophthalmology \& Otolaryngology & Eye Diseases & 595 & 37.7 & 5.09 & 15.8 \\
+Clinical Nutrition, Dietetics \& Obesity & Nutritional and Metabolic Diseases & 609 & 48.5 & 5.66 & 12.6 \\
+Infectious Disease & Infections & 644 & 36.5 & 5.34 & 17.6 \\
+Orthopedics \& Rehabilitation & Musculoskeletal Diseases & 720 & 34.2 & 5.56 & 21.0 \\
+Endocrinology \& Metabolism & Endocrine System Diseases & 791 & 49.4 & 5.58 & 16.0 \\
+Pulmonary \& Critical Care & Respiratory Tract Diseases & 791 & 42.9 & 5.50 & 18.4 \\
+Obstetrics \& Gynecology & Pregnancy Complications & 807 & 35.9 & 4.93 & 22.5 \\
+Neurology \& Neurosurgery & Nervous System Diseases & 812 & 44.8 & 5.62 & 18.1 \\
+Psychiatry \& Mental Health & Mental Disorders & 851 & 42.6 & 5.48 & 20.0 \\
+Dermatology & Skin Diseases & 874 & 35.1 & 5.23 & 24.9 \\
+Nephrology \& Urology & Urologic Diseases & 911 & 49.3 & 5.64 & 18.5 \\
+Cardiology \& Cardiovascular Medicine & Cardiovascular Diseases & 912 & 35.4 & 5.42 & 25.7 \\
+Gastroenterology \& Hepatology & Digestive System Diseases & 1,063 & 40.0 & 5.33 & 26.6 \\
+Oncology & Neoplasms & 1,461 & 47.3 & 5.61 & 30.9 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} KM median, Kaplan--Meier median from start to primary completion on ClinicalTrials.gov. SciNet wait, \texttt{wait\_hours\_paper\_hw}/24. log\_wait, \texttt{log\_wait\_paper\_hw}.\end{minipage}
+\end{table}
+
+\clearpage
+\section{Right-censoring: registry and editorial details}\label{sec:s7}
+Table~\ref{tab:s7a} gives the trial durations behind main-text Figure 6a, including the sensitivity analysis that treats unknown-status trials as censored. Table~\ref{tab:s7b} gives the PubMed editorial histories behind Figure 6b and the two-sided truncation of naive review durations.
+\begin{table}[!htbp]
+\centering
+\caption{ClinicalTrials.gov durations by start year (days).}\label{tab:s7a}
+\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Start & Completed & Completed-only & KM & Censored (\%) & KM, unknown censored & Max. follow-up \\
+\midrule
+2015 & 13,528 & 626 & 639 & 2 & 670 & 4,353 \\
+2016 & 14,109 & 608 & 626 & 2 & 689 & 3,988 \\
+2017 & 14,680 & 594 & 623 & 4 & 751 & 3,622 \\
+2018 & 15,123 & 546 & 587 & 5 & 751 & 3,257 \\
+2019 & 14,747 & 575 & 644 & 8 & 876 & 2,892 \\
+2020 & 13,770 & 511 & 603 & 10 & 822 & 2,527 \\
+2021 & 16,376 & 456 & 564 & 14 & 781 & 2,161 \\
+2022 & 15,105 & 395 & 547 & 20 & 774 & 1,796 \\
+2023 & 14,129 & 336 & 560 & 31 & 817 & 1,431 \\
+2024 & 11,804 & 254 & 721 & 47 & n.a. & 1,066 \\
+2025 & 8,389 & 168 & n.a. & 65 & n.a. & 700 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} KM, Kaplan--Meier median with ongoing trials censored at 2 December 2026. The 2024 KM median (721 d) is unreliable because about half the cohort is censored with at most 1,066 days of follow-up; the 2025 median is not estimable. ``Unknown censored'' also treats unknown-status trials without an actual completion date as censored.\end{minipage}
+\end{table}
+\begin{table}[!htbp]
+\centering
+\caption{PubMed editorial histories by receipt year (days).}\label{tab:s7b}
+\footnotesize
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Receipt year & $n$ & Naive review median & Fixed-window median & Receipt to visibility median \\
+\midrule
+2016 & 92 & 394 & 110 & 216 \\
+2017 & 2,436 & 168 & 176 & 196 \\
+2018 & 3,825 & 139 & 134 & 169 \\
+2019 & 4,122 & 136 & 130 & 165 \\
+2020 & 4,551 & 132 & 128 & 160 \\
+2021 & 4,333 & 135 & 130 & 159 \\
+2022 & 4,463 & 141 & 132 & 164 \\
+2023 & 4,426 & 146 & 139 & 169 \\
+2024 & 4,550 & 152 & 142 & 177 \\
+2025 & 4,517 & 147 & 140 & 173 \\
+2026 & 1,758 & 109 & 111 & 135 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize\raggedright\textit{Note.} Fixed window, review durations of at most 365 days for papers received January to August. Sample of 48,458 records from 28 journals.\end{minipage}
+\end{table}
+
+\clearpage
+\section{Query texts, diagnostic codes and checksums}\label{sec:s8}
+The OpenAlex aggregate requests were made on 4 December 2026; their query text, as archived with each response, is listed below.
+\begin{itemize}\footnotesize
+\item \texttt{oa\_dataset\_searches\_by\_year.json}. get works where published from 2016 through 2025 and type is (article or review); then, compare title-abstract has (NHANES OR "National Health and Nutrition Examination Survey") versus ("Mendelian randomization" OR "Mendelian randomisation") versus "Global Burden of Disease" versus (FAERS OR "Adverse Event Reporting System") versus "UK Biobank" versus (delve OR delves OR delving) using count by year (core corpus; fetched 2026-12-04)
+\item \texttt{year\_allcorpora\_pulled.json}. get the count of works (all corpora) where type is (article or preprint or conference-paper) by year from 2015--2026 (include\_pulled=true; fetched 2026-12-04)
+\item \texttt{year\_core.json}. get the count of works where type is (article or preprint or conference-paper) by year from 2015--2026 (core corpus, pulled excluded; fetched 2026-12-04)
+\item \texttt{year\_sourcetype.json}. get the count, percent with a DOI, and percent with an abstract of works where type is (article or preprint or conference-paper) by year from 2015--2026 and source type (core corpus; fetched 2026-12-04)
+\end{itemize}
+PubMed queries are given in main-text Section 2.6 and Table 1. Table~\ref{tab:s8a} maps the diagnostic codes of an earlier internal ordering of the stress test to the pipeline order used in the paper; values and thresholds are unchanged. Table~\ref{tab:s8b} lists the first 16 hexadecimal characters of the SHA-256 checksum of every frozen extract; full checksums are in the deposit.
+\begin{table}[!htbp]
+\centering
+\caption{Diagnostic codes before and after renumbering to pipeline order.}\label{tab:s8a}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Earlier code & Code in paper & Trap \\
+\midrule
+D1a & D1a & T1 \\
+D1b & D1b & T1 \\
+D1c & D1c & T1 \\
+D1d & D1d & T1 \\
+D1e & D1e & T1 \\
+D5a & D2a & T2 \\
+D3a & D3a & T3 \\
+D3b & D3b & T3 \\
+D4c & D3c & T3 \\
+D2a & D4a & T4 \\
+D2b & D4b & T4 \\
+D2c & D4c & T4 \\
+D2d & D4d & T4 \\
+D4a & D5a & T5 \\
+D4b & D5b & T5 \\
+D4d & D5c & T5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\scriptsize
+\begin{longtable}{@{}ll@{}}
+\caption{SHA-256 checksums of frozen extracts (first 16 characters).}\label{tab:s8b}\\
+\toprule
+File & SHA-256 \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\textit{Table \thetable, continued}}\\
+\toprule
+File & SHA-256 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{oa\_dataset\_searches\_by\_year.json} & \texttt{ef9f918bd64c09a7\ldots} \\
+\texttt{year\_allcorpora\_pulled.json} & \texttt{df5526b2f6da45fd\ldots} \\
+\texttt{year\_core.json} & \texttt{463b9ded8dcbbb81\ldots} \\
+\texttt{year\_sourcetype.json} & \texttt{6f8c37c1e6d11f05\ldots} \\
+\texttt{oql\_othervenue\_topic\_2022\_2025.csv} & \texttt{3cc1f8e4bcb0c499\ldots} \\
+\texttt{oql\_repository\_topic\_year\_2015\_2025.csv} & \texttt{a9d28ce9e2ff8b3e\ldots} \\
+\texttt{esearch\_counts.jsonl} & \texttt{b8da0874073676d2\ldots} \\
+\texttt{pubmed\_date\_coverage.csv} & \texttt{71c9a5272226b8a4\ldots} \\
+\texttt{scinet\_correlations.csv} & \texttt{da2b1418aea2776b\ldots} \\
+\texttt{scinet\_subfield\_clocks.csv} & \texttt{f4373efc86a83484\ldots} \\
+\texttt{aea\_distributions.csv} & \texttt{faacec59eb76ef24\ldots} \\
+\texttt{clinical\_distributions.csv} & \texttt{cc27fe89d7576917\ldots} \\
+\texttt{real\_world\_waiting\_clocks\_master.csv} & \texttt{0de2c3f8cfd04a47\ldots} \\
+\texttt{scinet\_paper\_task\_clocks.csv} & \texttt{d64e26da5ba67404\ldots} \\
+\texttt{scinet\_universal\_task\_clocks.csv} & \texttt{354d69163b316068\ldots} \\
+\texttt{merged\_318\_subfields\_master.csv} & \texttt{48aefbdc01671b7d\ldots} \\
+\texttt{openalex\_318\_subfields\_panel\_2015\_2026.csv} & \texttt{2296094ee4d5467e\ldots} \\
+\texttt{scinet\_318\_subfields\_features.csv} & \texttt{5fdfecbfd67e0fa9\ldots} \\
+\texttt{openalex\_318\_cwts\_core\_journals.csv} & \texttt{ea17b567840d8502\ldots} \\
+\texttt{pubmed\_rct\_pt\_check.csv} & \texttt{9b4419a4343e5a4f\ldots} \\
+\texttt{pubmed\_histories.csv.gz} & \texttt{7a290b70e7e1aa23\ldots} \\
+\texttt{aea\_trials.csv.gz} & \texttt{b358eb0d299efe60\ldots} \\
+\texttt{clinical\_trials.csv.gz} & \texttt{02f6f2c98b72ff90\ldots} \\
+\texttt{balanced\_journals\_min50.csv} & \texttt{7799dee6ebebd40e\ldots} \\
+\texttt{scinet\_vs\_ctgov\_clinical\_clock.csv} & \texttt{ac40ee14ea2c1c76\ldots} \\
+\end{longtable}
+\normalsize
+
+\end{document}

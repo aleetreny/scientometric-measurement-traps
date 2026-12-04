@@ -1,0 +1,25 @@
+\begin{table}[tbp]
+\centering
+\caption{The same subfield-level specification estimated in six OpenAlex universes. Slope of growth on physical deployment (percentage points per year per standard deviation), domain fixed effects.}
+\label{tab:ladder}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llllrrl@{}}
+\toprule
+ & \multicolumn{3}{c}{Principal, $g_{\mathrm{post}} \mid g_{\mathrm{pre}}, g_{\mathrm{covid}}$} & Post & & Pre placebo \\
+\cmidrule(lr){2-4}
+Universe (works 2025, M) & Slope [95\% CI] & SE HC3 ($P$) & SE field ($P$) & $-$pre & 2024--25 & 2015--19 ($P$) \\
+\midrule
+1. All venues (8.25) & $-$2.17 [$-$3.19, $-$1.14] & 0.52 ($<$0.001) & 0.58 ($<$0.001) & $-$2.30 & $-$3.35 & +0.30 (0.354) \\
+2. Excl. repositories (7.22) & $-$1.80 [$-$2.86, $-$0.75] & 0.54 ($<$0.001) & n.a. & $-$2.05 & $-$2.01 & +0.49 (0.166) \\
+3. Large journals (5.09) & +0.24 [$-$0.65, +1.14] & 0.46 (0.598) & n.a. & +0.04 & +1.43 & +0.01 (0.984) \\
+4. CWTS-core articles (3.36) & $-$0.49 [$-$1.32, +0.34] & 0.42 (0.251) & 0.46 (0.291) & $-$0.07 & $-$1.02 & $-$0.34 (0.368) \\
+5. Balanced 2015--22 (2.56) & +0.91 [+0.35, +1.46] & 0.28 (0.001) & n.a. & +1.01 & +1.10 & $-$0.40 (0.030) \\
+6. Balanced to 2025 (2.52) & +0.87 [+0.33, +1.40] & 0.27 (0.001) & n.a. & +1.07 & +1.34 & $-$0.49 (0.011) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+\textit{Note.} Estimates use the 314 to 318 subfields with at least 20 works in every year. $g$, annualised log growth (\%) over 2015--19 (pre), 2019--22 (covid) and 2022--25 (post). SE field, standard errors clustered on the 34 SciNet fields, reported for the universes whose subfield panels are stored in the replication package (1 and 4); n.a. marks universes whose re-aggregation needs the topic crosswalk (see Data Availability). Post$-$pre, 2024--25 and placebo columns show HC3 point estimates. Universe 3 holds journals with more than 1,000 lifetime works; universe 5 is balanced on 2015--22 only and lets journals exit afterwards; universe 6 is the panel of 7,802 journals balanced through 2025. The balanced universes carry a negative pre-period placebo, so part of their positive post$-$pre contrast reverses a pre-trend; the principal specification conditions on $g_{\mathrm{pre}}$. With field fixed effects the balanced estimates fall to +0.27 and +0.28 (not significant) while the all-venue estimate stays negative ($-$1.91, $P$ = 0.022; Supplementary Table S3). The journal-level post$-$pre contrast on the balanced panel is +0.66 (HC3 $P$ = 0.035; field-clustered $P$ = 0.077).
+\end{minipage}
+\end{table}
