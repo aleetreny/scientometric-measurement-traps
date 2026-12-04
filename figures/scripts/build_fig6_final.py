@@ -3,9 +3,9 @@ Figure 6 (T5, right-censoring and index-date lag). Two panels, QSS full width 6.
 300 dpi PNG + vector PDF + EPS in figures/final/.
 
 Inputs:
-  a  analysis/agent6_five_trap_audit/out/censoring_ctgov_by_start_year.csv   (D5a, D5b; CT.gov snapshot 2 Dec 2026)
-     analysis/agent6_five_trap_audit/out/censoring_ctgov_pooled.csv
-  b  analysis/agent6_five_trap_audit/out/censoring_pubmed_received_completeness.csv (D5c)
+  a  analysis/02_five_trap_audit/out/censoring_ctgov_by_start_year.csv   (D5a, D5b; CT.gov snapshot 2 Dec 2026)
+     analysis/02_five_trap_audit/out/censoring_ctgov_pooled.csv
+  b  analysis/02_five_trap_audit/out/censoring_pubmed_received_completeness.csv (D5c)
 
 Run:  python figures/scripts/build_fig6_final.py
 """
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(REPO, "figures"))
 import qss_art_style as S  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-OUT = os.path.join(REPO, "analysis", "agent6_five_trap_audit", "out")
+OUT = os.path.join(REPO, "analysis", "02_five_trap_audit", "out")
 STEM = os.path.join(REPO, "figures", "final", "Fig6_right_censoring")
 S.apply_qss_style()
 

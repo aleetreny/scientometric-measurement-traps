@@ -6,7 +6,7 @@ B. PubMed editorial histories (48,458 sampled records): received->Entrez lag, sn
 import os
 import numpy as np, pandas as pd
 
-ROOT = "/Users/alejandrotreny/Proyectos/science-waits"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 SNAP_CT = pd.Timestamp("2026-12-02")
 
@@ -32,13 +32,13 @@ def km_median(t, e):
 
 
 # ---------------- A. ClinicalTrials.gov -----------------------------------------------------------------
-t = pd.read_csv(f"{ROOT}/research_data/03_real_clocks_clinical_rct_lab/tables/clinical_trials.csv.gz", low_memory=False,
+t = pd.read_csv(f"{ROOT}/data/inputs/03_real_clocks/clinical_trials.csv.gz", low_memory=False,
                 parse_dates=["start", "primary"])
 t = t[t.valid_start & (t.status != "WITHDRAWN")].copy()
 ongoing = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION"}
 t["event"] = (t.primary_type == "ACTUAL") & t.primary_days.notna() & (t.primary_days >= 0)
 # main KM universe: events + ongoing (censored at snapshot). Terminated/suspended/unknown without actual primary excluded
-# (as Agent 2 did); sensitivity: unknown-status records censored at their (stale) estimated primary date or snapshot.
+# (as the balanced-panel analysis did); sensitivity: unknown-status records censored at their (stale) estimated primary date or snapshot.
 t["cens_days"] = (SNAP_CT - t.start).dt.days
 t["start_year"] = t.start.dt.year
 rows = []
@@ -76,7 +76,7 @@ pre = A[A.start_year.between(2016, 2019)].completed_only_median.mean(); post = A
 print(f"Naive completed-only median 2016-19 starts {pre:.0f} d vs 2023-25 starts {post:.0f} d -> spurious {100*(1-post/pre):.0f}% 'acceleration'")
 
 # ---------------- B. PubMed editorial histories ----------------------------------------------------------
-h = pd.read_csv(f"{ROOT}/research_data/02_peer_review_congestion/pubmed_histories.csv.gz", low_memory=False,
+h = pd.read_csv(f"{ROOT}/data/inputs/02_peer_review_congestion/pubmed_histories.csv.gz", low_memory=False,
                 parse_dates=["received", "accepted", "entrez"])
 h = h[h.eligible == True].copy()
 h["lag_rec_entrez"] = (h.entrez - h.received).dt.days

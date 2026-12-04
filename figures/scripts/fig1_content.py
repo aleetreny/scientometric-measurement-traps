@@ -1,10 +1,10 @@
 """
 Single source of truth for the Figure 1 text (both design options), so the numbers cannot drift
-between options. Every number is traceable to analysis/agent6_five_trap_audit/out/five_trap_scorecard.csv
+between options. Every number is traceable to analysis/02_five_trap_audit/out/five_trap_scorecard.csv
 or agent6_findings.md (verified 4 Dec 2026).
 
 Stage order follows the measurement pipeline, and trap IDs follow it strictly (T1 index ... T5 cohort),
-matching analysis/agent6_five_trap_audit/out/five_trap_scorecard_renumbered.csv.
+matching analysis/02_five_trap_audit/out/five_trap_scorecard_renumbered.csv.
 """
 M = "−"
 AR = "→"

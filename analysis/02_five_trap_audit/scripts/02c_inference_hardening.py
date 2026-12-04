@@ -1,3 +1,4 @@
+import os
 """Mission 1.4 - inference hardening for the sign-flip numbers.
 (a) Field-clustered SEs (subfields nested in 34 SciNet fields are not independent) vs HC3.
 (b) Specification curve over the balanced-journal construction (min works x stability ratio x FE x weighting).
@@ -6,14 +7,14 @@
 import json, os, itertools
 import numpy as np, pandas as pd, statsmodels.formula.api as smf
 
-ROOT = "/Users/alejandrotreny/Proyectos/science-waits"
-A2 = f"{ROOT}/manuscript_nhb/causal_exploration/agent2_macro_shocks"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+A2 = os.path.join(ROOT, "analysis", "01_balanced_panel")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 KEYS = ["domain", "field", "subfield"]; YEARS = list(range(2015, 2026))
-feats = pd.read_csv(f"{ROOT}/research_data/05_direction_of_science/scinet_318_subfields_features.csv")
+feats = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/scinet_318_subfields_features.csv")
 
 # (a) all-venue principal with field clusters
-p = pd.read_csv(f"{ROOT}/research_data/05_direction_of_science/openalex_318_subfields_panel_2015_2026.csv")
+p = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/openalex_318_subfields_panel_2015_2026.csv")
 N = p.pivot_table(index=KEYS, columns="year", values="works_core", aggfunc="sum")[YEARS].reset_index().merge(feats, on=KEYS)
 N = N[(N[YEARS] > 0).all(axis=1)].copy()
 N["z"] = (N.physical_deployment_paper_hw - N.physical_deployment_paper_hw.mean()) / N.physical_deployment_paper_hw.std()
@@ -27,7 +28,7 @@ for lab, f_ in [("principal", "gpost ~ z + gpre + gcov + C(domain)"), ("post-pre
     rows.append(dict(universe="all-venue", spec=lab, b=m1.params.z, p_hc3=m1.pvalues.z, p_field_cluster=m2.pvalues.z,
                      se_hc3=m1.bse.z, se_cl=m2.bse.z, n_clusters=N.field.nunique()))
 
-# balanced journals (journal-level; Agent 2 file) with field clusters
+# balanced journals (journal-level; the balanced-panel analysis file) with field clusters
 B = pd.read_csv(f"{A2}/balanced_journals_min50.csv")
 for lab, f_ in [("post-pre (journal level)", "d_post_pre ~ z_phys + C(dom)"), ("2024->25 (journal level)", "g_2025 ~ z_phys + C(dom)")]:
     m1 = smf.ols(f_, B).fit(cov_type="HC3")
@@ -38,7 +39,7 @@ CL = pd.DataFrame(rows); CL.to_csv(f"{OUT}/inference_field_clusters.csv", index=
 print(CL.round(4).to_string(index=False))
 
 # (b) specification curve on balanced construction (journal level, post-pre)
-mp = pd.read_csv(f"{ROOT}/_local/scinet/data/openalex_topic_subfield_mapping.csv").merge(feats[KEYS + ["physical_deployment_paper_hw"]], on=KEYS)
+mp = pd.read_csv(os.path.join(ROOT, "data", "inputs", "05_direction_of_science", "openalex_topic_subfield_mapping.csv")).merge(feats[KEYS + ["physical_deployment_paper_hw"]], on=KEYS)
 tmap = mp.set_index("topic_id")
 recs = []
 for ln in open(f"{A2}/data_oa/sources_journals.jsonl"):

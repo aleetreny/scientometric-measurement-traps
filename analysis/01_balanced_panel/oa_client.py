@@ -1,6 +1,6 @@
 """IPv4-forced keep-alive OpenAlex client (pattern from manuscript_nhb/data/fetch_openalex_core_panel.py)."""
 import json, time, socket, ssl, http.client, urllib.parse, os
-MAILTO = "research@science-waits.org"
+MAILTO = "research@bibliometric-traps.org"
 class OA:
     def __init__(self):
         self.ips = ["104.20.26.229", "172.66.159.136"]; self.ctx = ssl.create_default_context(); self.conn = None; self.last = 0.0
@@ -27,7 +27,7 @@ class OA:
             if w > 0: time.sleep(w)
             if self.conn is None: self.connect()
             try:
-                self.conn.request("GET", full, headers={"Host": "api.openalex.org", "User-Agent": f"science-waits-research/2.0 (mailto:{MAILTO})", "Connection": "keep-alive"})
+                self.conn.request("GET", full, headers={"Host": "api.openalex.org", "User-Agent": f"bibliometric-traps-research/2.0 (mailto:{MAILTO})", "Connection": "keep-alive"})
                 r = self.conn.getresponse(); raw = r.read().decode("utf-8", "replace"); self.last = time.time()
                 if r.status == 200: return json.loads(raw)
                 if r.status == 429: time.sleep(2 + a)

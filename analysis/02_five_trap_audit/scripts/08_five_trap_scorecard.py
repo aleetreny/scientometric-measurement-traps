@@ -1,3 +1,4 @@
+import os
 """Mission 1.3 - 'Five-Trap Stress Test': compute every diagnostic on our validation cases and emit a scorecard.
 Each diagnostic has a numeric statistic, a pre-declared threshold and a verdict. Reads outputs of scripts 02-06.
 """
@@ -17,7 +18,7 @@ def add(trap, diag, case, stat, value, threshold, fail):
 # T1 coverage / composition drift
 L = pd.read_csv(f"{OUT}/estimand_ladder.csv")
 g = lambda u, s="principal g_post|g_pre+g_covid (the -2.16 spec)", fe="domain": L[(L.universe == u) & (L.spec == s) & (L.fe == fe)].iloc[0]
-allv, bal = g("1 all-venue (manuscript)"), g("6 balanced Agent2 (survive to 2025)")
+allv, bal = g("1 all-venue (manuscript)"), g("6 balanced balanced-panel (survive to 2025)")
 add("T1 coverage drift", "D1a fixed-universe replication (sign & CI overlap)", "OpenAlex physical-deployment gradient",
     "b_all-venue vs b_balanced [95% CI]", f"{allv.b:+.2f} [{allv.lo:+.2f},{allv.hi:+.2f}] vs {bal.b:+.2f} [{bal.lo:+.2f},{bal.hi:+.2f}]",
     "same sign and overlapping CIs", (np.sign(allv.b) != np.sign(bal.b)) or (allv.hi < bal.lo))
@@ -77,7 +78,7 @@ add("T4 right-censoring / index lag", "D4d received-date completeness at snapsho
 
 
 # ---------------- negative controls (diagnostic should PASS) and external claims ----------------
-pre_a, pre_b = g("1 all-venue (manuscript)", "pre placebo 2015-19"), g("6 balanced Agent2 (survive to 2025)", "pre placebo 2015-19")
+pre_a, pre_b = g("1 all-venue (manuscript)", "pre placebo 2015-19"), g("6 balanced balanced-panel (survive to 2025)", "pre placebo 2015-19")
 add("T1 coverage drift", "D1a (negative control: pre-AI window 2015-19)", "OpenAlex gradient, pre-period placebo",
     "b_all-venue vs b_balanced [95% CI]", f"{pre_a.b:+.2f} [{pre_a.lo:+.2f},{pre_a.hi:+.2f}] vs {pre_b.b:+.2f} [{pre_b.lo:+.2f},{pre_b.hi:+.2f}]",
     "same sign and overlapping CIs", (pre_a.hi < pre_b.lo) or (pre_b.hi < pre_a.lo))

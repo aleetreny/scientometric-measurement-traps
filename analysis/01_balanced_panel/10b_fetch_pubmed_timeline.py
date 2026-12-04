@@ -16,7 +16,7 @@ def timeline(term):
     if term in cache: return cache[term]
     url = "https://pubmed.ncbi.nlm.nih.gov/?" + urllib.parse.urlencode({"term": term})
     for a in range(10):
-        r = subprocess.run(["curl", "-4", "-s", "-m", "90", "-L", "-A", "Mozilla/5.0 (research; science-waits)", url], capture_output=True, text=True)
+        r = subprocess.run(["curl", "-4", "-s", "-m", "90", "-L", "-A", "Mozilla/5.0 (research; bibliometric-traps)", url], capture_output=True, text=True)
         s = r.stdout
         if 'id="timeline-table"' in s:
             i = s.find('id="timeline-table"'); seg = s[i:s.find("</table>", i)]

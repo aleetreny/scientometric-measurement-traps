@@ -1,8 +1,9 @@
+import os
 import pandas as pd, numpy as np
-ROOT = "/Users/alejandrotreny/Proyectos/science-waits"
-FEATS = f"{ROOT}/research_data/05_direction_of_science/scinet_318_subfields_features.csv"
-CORE = f"{ROOT}/manuscript_nhb/data/openalex_318_cwts_core_journals.csv"
-ALLV = f"{ROOT}/research_data/05_direction_of_science/openalex_318_subfields_panel_2015_2026.csv"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+FEATS = f"{ROOT}/data/inputs/05_direction_of_science/scinet_318_subfields_features.csv"
+CORE = f"{ROOT}/data/inputs/manuscript_data/openalex_318_cwts_core_journals.csv"
+ALLV = f"{ROOT}/data/inputs/05_direction_of_science/openalex_318_subfields_panel_2015_2026.csv"
 KEYS = ["domain", "field", "subfield"]
 YEARS = list(range(2015, 2026))
 ZV = ["physical_deployment_paper_hw", "medium_materials_paper_hw", "medium_people_paper_hw",

@@ -1,24 +1,25 @@
+import os
 """Mission 1.4 hardening of the sign flip.
 (a) Estimand ladder: the SAME subfield-level specifications applied to successively cleaner universes
     (the manuscript compares a subfield-level -2.16 with a journal-level +0.66: different estimands).
-(b) Survivorship: Agent 2's balanced panel conditions on >=50 works in EVERY year through 2025 (selection on
+(b) Survivorship: the balanced-panel analysis's balanced panel conditions on >=50 works in EVERY year through 2025 (selection on
     post-period outcomes). Re-define balance on 2015-2022 only and let journals shrink/exit afterwards.
 """
 import json, os
 import numpy as np, pandas as pd, statsmodels.formula.api as smf
 
-ROOT = "/Users/alejandrotreny/Proyectos/science-waits"
-A2 = f"{ROOT}/manuscript_nhb/causal_exploration/agent2_macro_shocks"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+A2 = os.path.join(ROOT, "analysis", "01_balanced_panel")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "out"); CACHE = os.path.join(HERE, "..", "cache")
 KEYS = ["domain", "field", "subfield"]; YEARS = list(range(2015, 2026))
-mp = pd.read_csv(f"{ROOT}/_local/scinet/data/openalex_topic_subfield_mapping.csv")
-feats = pd.read_csv(f"{ROOT}/research_data/05_direction_of_science/scinet_318_subfields_features.csv").set_index(KEYS)
+mp = pd.read_csv(os.path.join(ROOT, "data", "inputs", "05_direction_of_science", "openalex_topic_subfield_mapping.csv"))
+feats = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/scinet_318_subfields_features.csv").set_index(KEYS)
 tmap = mp.set_index("topic_id")[KEYS]
 
-p = pd.read_csv(f"{ROOT}/research_data/05_direction_of_science/openalex_318_subfields_panel_2015_2026.csv")
+p = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/openalex_318_subfields_panel_2015_2026.csv")
 N = p.pivot_table(index=KEYS, columns="year", values="works_core", aggfunc="sum")[YEARS]
-core = pd.read_csv(f"{ROOT}/manuscript_nhb/data/openalex_318_cwts_core_journals.csv").set_index(KEYS)
+core = pd.read_csv(f"{ROOT}/data/inputs/manuscript_data/openalex_318_cwts_core_journals.csv").set_index(KEYS)
 core.columns = [int(c.split("_")[-1]) for c in core.columns]
 r = pd.read_csv(f"{CACHE}/oql_repository_topic_year_2015_2025.csv"); r["topic_id"] = r["topic id"].str.replace("T", "").astype(int)
 R = r.merge(mp[["topic_id"] + KEYS], on="topic_id").pivot_table(index=KEYS, columns="year", values="count", aggfunc="sum").reindex(index=N.index, columns=YEARS).fillna(0)
@@ -50,7 +51,7 @@ pre_only = (J[[f"w_{y}" for y in range(2015, 2023)]].min(axis=1) >= 50) & \
            (J.w_2019 / J.w_2015).between(1 / 3, 3) & (J.w_2022 / J.w_2019).between(1 / 3, 3)
 pre_only = pre_only.values
 all_large = np.ones(len(J), bool)
-print("balanced (Agent2, survive to 2025):", bal_agent2.sum(), "| balanced on 2015-22 only:", pre_only.sum(),
+print("balanced (balanced-panel, survive to 2025):", bal_agent2.sum(), "| balanced on 2015-22 only:", pre_only.sum(),
       "| of which shrink below 50 in some 2023-25 year:", (pre_only & ~(J[[f"w_{y}" for y in (2023, 2024, 2025)]].min(axis=1) >= 50).values).sum())
 
 UNIV = {
@@ -59,7 +60,7 @@ UNIV = {
     "3 large journals (>1000 works), allocated": reagg(all_large),
     "4 CWTS-core articles (is_core, type:article)": core.reindex(N.index),
     "5 balanced on 2015-22 only (exits allowed)": reagg(pre_only),
-    "6 balanced Agent2 (survive to 2025)": reagg(bal_agent2),
+    "6 balanced balanced-panel (survive to 2025)": reagg(bal_agent2),
 }
 zraw = feats.physical_deployment_paper_hw.reindex(N.index)
 rows = []

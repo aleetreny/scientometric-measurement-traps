@@ -8,10 +8,10 @@ The level ratio (20.6x) and the elasticity (0.31) need a clock in days; they are
 hours-weighted SciNet clock expressed in days (wait_hours_paper_hw / 24) and are reported as such.
 
 Inputs:
-  a  analysis/agent2_openalex_balanced/scinet_vs_ctgov_clinical_clock.csv
-     analysis/agent6_five_trap_audit/out/proxy_headline_r_bootstrap.csv
-     analysis/agent6_five_trap_audit/out/proxy_validity_metrics.csv
-  b  analysis/agent6_five_trap_audit/out/proxy_within_domain_sign.csv
+  a  analysis/01_balanced_panel/scinet_vs_ctgov_clinical_clock.csv
+     analysis/02_five_trap_audit/out/proxy_headline_r_bootstrap.csv
+     analysis/02_five_trap_audit/out/proxy_validity_metrics.csv
+  b  analysis/02_five_trap_audit/out/proxy_within_domain_sign.csv
 
 Run:  python figures/scripts/build_fig5_final.py
 """
@@ -29,8 +29,8 @@ import qss_art_style as S  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import FixedLocator, NullLocator  # noqa: E402
 
-A2 = os.path.join(REPO, "analysis", "agent2_openalex_balanced")
-OUT = os.path.join(REPO, "analysis", "agent6_five_trap_audit", "out")
+A2 = os.path.join(REPO, "analysis", "01_balanced_panel")
+OUT = os.path.join(REPO, "analysis", "02_five_trap_audit", "out")
 STEM = os.path.join(REPO, "figures", "final", "Fig5_proxy_validity")
 m = S.MINUS
 S.apply_qss_style()

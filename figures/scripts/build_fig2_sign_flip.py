@@ -2,10 +2,10 @@
 Figure 2 (Trap 1): anatomy of the OpenAlex sign flip. QSS full width (6.5 in), 300 dpi PNG + vector PDF.
 
 Inputs (all local to this repository):
-  a  analysis/agent6_five_trap_audit/out/gradient_accounting_exact_2022_25.csv   (fe == domain)
-  b  analysis/agent6_five_trap_audit/out/estimand_ladder.csv                     (principal spec, fe == domain)
-  c  analysis/agent6_five_trap_audit/out/spec_curve_balanced_journals.csv        (72 specifications)
-  d  analysis/agent6_five_trap_audit/cache/mcp/year_sourcetype.json              (OpenAlex core corpus, 4 Dec 2026)
+  a  analysis/02_five_trap_audit/out/gradient_accounting_exact_2022_25.csv   (fe == domain)
+  b  analysis/02_five_trap_audit/out/estimand_ladder.csv                     (principal spec, fe == domain)
+  c  analysis/02_five_trap_audit/out/spec_curve_balanced_journals.csv        (72 specifications)
+  d  analysis/02_five_trap_audit/cache/mcp/year_sourcetype.json              (OpenAlex core corpus, 4 Dec 2026)
 
 Run:  .venv/bin/python figures/scripts/build_fig2_sign_flip.py
 """
@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(REPO, "figures"))
 import qss_art_style as S  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-A6 = os.path.join(REPO, "analysis", "agent6_five_trap_audit")
+A6 = os.path.join(REPO, "analysis", "02_five_trap_audit")
 OUT = os.path.join(A6, "out")
 CACHE = os.path.join(A6, "cache")
 STEM = os.path.join(REPO, "figures", "drafts", "Fig2_sign_flip_anatomy")

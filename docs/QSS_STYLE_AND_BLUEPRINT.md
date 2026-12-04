@@ -3,7 +3,7 @@
 *Five measurement traps that can manufacture an AI era in bibliometric data*
 Target: **Quantitative Science Studies (MIT Press)**, Article type. Stage 1 lock, 4 December 2026.
 
-This file is the contract for Stage 2: figures 3–5, tables 1–3 and the manuscript are built against it. The numbers come from `AGENTS.md` §2 and `analysis/agent6_five_trap_audit/agent6_findings.md`. Section 1 marks which rules are QSS's own and which are house choices.
+This file is the contract for Stage 2: figures 3–5, tables 1–3 and the manuscript are built against it. The numbers come from `AGENTS.md` §2 and `analysis/02_five_trap_audit/agent6_findings.md`. Section 1 marks which rules are QSS's own and which are house choices.
 
 ---
 
@@ -11,10 +11,10 @@ This file is the contract for Stage 2: figures 3–5, tables 1–3 and the manus
 
 | Source | What it fixes | How verified |
 |---|---|---|
-| QSS submission guidelines, `direct.mit.edu/qss/pages/submission-guidelines` | All hard rules in §2 | Fetched again on 4 Dec 2026 for this document (Exa page fetch); matches Agent 6's reading |
+| QSS submission guidelines, `direct.mit.edu/qss/pages/submission-guidelines` | All hard rules in §2 | Fetched again on 4 Dec 2026 for this document (Exa page fetch); matches the five-trap audit's reading |
 | Delgado-Quirós & Ortega 2024, *QSS* 10.1162/qss_a_00286 | House pattern: ORCIDs in the byline, keywords directly under the abstract, numbered sections ("1. Introduction") | Article page fetched |
 | Alonso-Álvarez & van Eck 2025, *QSS* 10.1162/qss.a.396 | Tone: sober, comparative and descriptive; explicit research questions; recommendations for database users; constructive toward OpenAlex | Article page fetched |
-| Culbert et al. 2025, Haupka et al. 2026, Simard et al. 2025, Bao et al. 2025 | Same register. Query definitions are transparent, coverage tables carry the evidence, and claims are not causal or alarmist | Through Agent 6's audit (§4.2 of the findings). Not re-fetched in Stage 1 |
+| Culbert et al. 2025, Haupka et al. 2026, Simard et al. 2025, Bao et al. 2025 | Same register. Query definitions are transparent, coverage tables carry the evidence, and claims are not causal or alarmist | Through the five-trap audit's audit (§4.2 of the findings). Not re-fetched in Stage 1 |
 
 **Honest limit.** QSS publishes no figure style sheet beyond the rules in §2.4. The visual system in §3 is a house design. It is tuned to the QSS print page (MIT Press single column, about 6.5 in text width) and to the restrained figure style of the exemplar papers.
 
@@ -99,7 +99,7 @@ Implementation: `figures/qss_art_style.py`. Every figure script imports it and c
 
 ## 4. Figure blueprint (5 main figures)
 
-All paths are relative to the repository root. `A6 = analysis/agent6_five_trap_audit`, `A2 = analysis/agent2_openalex_balanced`.
+All paths are relative to the repository root. `A6 = analysis/02_five_trap_audit`, `A2 = analysis/01_balanced_panel`.
 
 ### Figure 1. The five traps along the measurement pipeline (schematic, 6.5 in)
 Two options are drafted for the author's choice (§5). The text is shared from `figures/scripts/fig1_content.py`, so both options carry identical numbers.
@@ -125,7 +125,7 @@ Script: `figures/scripts/build_fig2_sign_flip.py`.
 
 **Draft legend (for Stage 2).** "(a) Exact additive decomposition of the 2022–25 cross-subfield slope of annualised growth on physical deployment (pp per year per s.d.; domain fixed effects; HC3). Bars accumulate from zero; components sum exactly to the total. Whiskers are 95% CIs of each component, drawn from the bar's starting point. (b) The same subfield-level specification (*g*_post given *g*_pre and *g*_covid, domain FE) estimated in six universes; values at right. (c) Seventy-two journal-level specifications on the balanced panel (minimum works × stability ratio × survival × fixed effects × weighting), ranked by estimate; blue whiskers are 95% CIs excluding zero; the dashed line marks the open-index post−pre estimate. (d) Indexed works by OpenAlex source type relative to 2019 (core corpus, snapshot 4 December 2026); open markers show 2026 to date."
 
-**Disclosure to keep in the legend or text.** Panel c's estimates are journal-level post−pre contrasts. The −2.30 reference is the subfield-level post−pre estimate. The comparison follows Agent 6's wording ("every spec excludes the all-venue magnitude"), but the legend must name the two estimands.
+**Disclosure to keep in the legend or text.** Panel c's estimates are journal-level post−pre contrasts. The −2.30 reference is the subfield-level post−pre estimate. The comparison follows the five-trap audit's wording ("every spec excludes the all-venue magnitude"), but the legend must name the two estimands.
 
 ### Figure 3. T5 and T1, corpus drift and cross-database replication (3 panels, 6.5 in)
 | Panel | Content | Source |
@@ -160,7 +160,7 @@ Script: `figures/scripts/build_fig2_sign_flip.py`.
 | 2 | Five-Trap Stress Test: trap, diagnostic, statistic, threshold, case, value, verdict (15 FAIL, 4 PASS incl. negative controls); plus D5b checklist as a protocol row | `A6/out/five_trap_scorecard.csv` |
 | 3 | Estimand ladder: 6 universes × {principal, post−pre, 2024→25, pre placebo 2015–19}, domain FE (field FE in SI), 2025 works | `A6/out/estimand_ladder.csv` |
 
-The SI carries field-FE and clustered versions (`A6/out/inference_field_clusters.csv`), the allocated finer split (`A6/out/gradient_accounting_slopes.csv`), component-share correlations (`A6/out/gradient_accounting_corr_z_share2022.csv`) and Agent 2's COVID forensics and shift-share control.
+The SI carries field-FE and clustered versions (`A6/out/inference_field_clusters.csv`), the allocated finer split (`A6/out/gradient_accounting_slopes.csv`), component-share correlations (`A6/out/gradient_accounting_corr_z_share2022.csv`) and the balanced-panel analysis's COVID forensics and shift-share control.
 
 ---
 

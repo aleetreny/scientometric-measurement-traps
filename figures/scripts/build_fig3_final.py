@@ -3,10 +3,10 @@ Figure 3 (T2 snapshot and corpus drift, with the T1 source-type wave and cross-d
 Three panels, QSS full width 6.5 in; 300 dpi PNG + vector PDF + EPS in figures/final/.
 
 Inputs (all local to this repository; OpenAlex responses frozen on 4 Dec 2026):
-  a  analysis/agent6_five_trap_audit/cache/mcp/year_sourcetype.json          (D1c source-type wave)
-  b  analysis/agent6_five_trap_audit/cache/mcp/year_core.json,
-     analysis/agent6_five_trap_audit/cache/mcp/year_allcorpora_pulled.json   (D2a corpus sensitivity)
-  c  analysis/agent6_five_trap_audit/out/stress_dataset_surges_openalex_vs_pubmed.csv (D1d counts, D1e shares)
+  a  analysis/02_five_trap_audit/cache/mcp/year_sourcetype.json          (D1c source-type wave)
+  b  analysis/02_five_trap_audit/cache/mcp/year_core.json,
+     analysis/02_five_trap_audit/cache/mcp/year_allcorpora_pulled.json   (D2a corpus sensitivity)
+  c  analysis/02_five_trap_audit/out/stress_dataset_surges_openalex_vs_pubmed.csv (D1d counts, D1e shares)
 
 Run:  python figures/scripts/build_fig3_final.py
 """
@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(REPO, "figures"))
 import qss_art_style as S  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-A6 = os.path.join(REPO, "analysis", "agent6_five_trap_audit")
+A6 = os.path.join(REPO, "analysis", "02_five_trap_audit")
 OUT, MCP = os.path.join(A6, "out"), os.path.join(A6, "cache", "mcp")
 STEM = os.path.join(REPO, "figures", "final", "Fig3_snapshot_and_crossdb")
 m = S.MINUS

@@ -4,13 +4,13 @@ Validity metrics (reusable as Trap-2 diagnostics):
   scale fidelity (slope of log proxy on log truth; 1 = calibrated, 0 = no information)
   range compression (ratio of truth range to proxy range on the natural scale)
   sign stability (correlation of the proxy with the analysis treatment within domains)
-Sources: Agent 2 crosswalk (16 clinical subfields x CT.gov KM medians); PubMed review clocks vs SciNet revision task.
+Sources: the balanced-panel analysis crosswalk (16 clinical subfields x CT.gov KM medians); PubMed review clocks vs SciNet revision task.
 """
 import os
 import numpy as np, pandas as pd
 from scipy import stats
 
-ROOT = "/Users/alejandrotreny/Proyectos/science-waits"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 rng = np.random.default_rng(20261204)
 
@@ -46,7 +46,7 @@ rows.append(dict(comparison="SciNet physical_deployment vs CT.gov KM median (16)
                  spearman_ci=boot_ci(D.km_median_days.values, D.phys.values, lambda a, b: stats.spearmanr(a, b)[0]),
                  pearson_log=stats.pearsonr(np.log(D.km_median_days), D.phys)[0]))
 # PubMed review clock vs SciNet revision-task time (Agent research_data/02)
-S = pd.read_csv(f"{ROOT}/research_data/02_peer_review_congestion/scinet_subfield_clocks.csv")
+S = pd.read_csv(f"{ROOT}/data/inputs/02_peer_review_congestion/scinet_subfield_clocks.csv")
 S = S[S.n >= 30]
 rows.append(metrics(f"SciNet revision_days vs PubMed median receipt->acceptance ({len(S)} subfields, n>=30)",
                     S.p50.values, S.revision_days.values, len(S)))
@@ -60,7 +60,7 @@ print("\nLOO Pearson(log KM, log_wait): min %.2f max %.2f; dropping Oncology: %.
       stats.pearsonr(np.log(D[D.subfield != 'Oncology'].km_median_days), D[D.subfield != 'Oncology'].log_wait)[0]))
 print("Spearman dropping Oncology: %.2f" % stats.spearmanr(D[D.subfield != 'Oncology'].km_median_days, D[D.subfield != 'Oncology'].log_wait)[0])
 # within-domain sign instability of corr(log_wait, physical_deployment) across all 318 subfields
-F = pd.read_csv(f"{ROOT}/research_data/05_direction_of_science/scinet_318_subfields_features.csv")
+F = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/scinet_318_subfields_features.csv")
 sg = F.groupby("domain").apply(lambda g: pd.Series({"n": len(g), "r": stats.pearsonr(g.log_wait_paper_hw, g.physical_deployment_paper_hw)[0]}), include_groups=False)
 print("\nWithin-domain corr(log_wait, physical_deployment):\n", sg.round(2))
 sg.to_csv(f"{OUT}/proxy_within_domain_sign.csv")

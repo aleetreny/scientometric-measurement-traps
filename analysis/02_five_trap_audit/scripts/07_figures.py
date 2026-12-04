@@ -1,3 +1,4 @@
+import os
 """Exploratory figures for the Paper 2 audit (not publication-final). Palette: reference categorical slots 1-3 + gray."""
 import json, os
 import numpy as np, pandas as pd
@@ -101,7 +102,7 @@ if os.path.exists(f"{OUT}/stress_rct_tiab_vs_pt.csv"):
 
 # ---- Fig E: spec curve + SciNet proxy vs registry ------------------------------------------------------
 SC = pd.read_csv(f"{OUT}/spec_curve_balanced_journals.csv").sort_values("b").reset_index(drop=True)
-Dp = pd.read_csv("/Users/alejandrotreny/Proyectos/science-waits/manuscript_nhb/causal_exploration/agent2_macro_shocks/scinet_vs_ctgov_clinical_clock.csv")
+Dp = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "01_balanced_panel", "scinet_vs_ctgov_clinical_clock.csv"))
 fig, ax = plt.subplots(1, 2, figsize=(7.6, 2.7))
 x = np.arange(len(SC))
 ax[0].vlines(x, SC.lo, SC.hi, color=GRAY, lw=0.8)

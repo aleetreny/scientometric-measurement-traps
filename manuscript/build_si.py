@@ -13,8 +13,8 @@ from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, ".."))
-A2 = os.path.join(REPO, "analysis", "agent2_openalex_balanced")
-A6 = os.path.join(REPO, "analysis", "agent6_five_trap_audit")
+A2 = os.path.join(REPO, "analysis", "01_balanced_panel")
+A6 = os.path.join(REPO, "analysis", "02_five_trap_audit")
 OUT6 = os.path.join(A6, "out")
 M = "$-$"
 
@@ -100,14 +100,22 @@ s2a = table("Estimand ladder with field fixed effects (34 SciNet fields; HC3; $P
             ["Universe", "Principal", "Post $-$ pre", "2024$\\to$25", "Placebo 2015--19"], rows)
 cl = pd.read_csv(f"{OUT6}/estimand_ladder_clustered.csv")
 inf = pd.read_csv(f"{OUT6}/inference_field_clusters.csv")
-rows = [[{"1 all-venue": "1. All venues", "4 CWTS-core articles": "4. CWTS-core articles"}[r.universe], r.spec.replace("->", "$\\to$"), num(r.b), f"{r.se_hc3:.2f}", pv(r.p_hc3),
+ULAB = {
+    "1": "1. All venues",
+    "2": "2. Excl. repositories",
+    "3": "3. Large journals",
+    "4": "4. CWTS-core articles",
+    "5": "5. Balanced 2015--22",
+    "6": "6. Balanced to 2025",
+}
+rows = [[ULAB[str(r.universe)[0]], r.spec.replace("->", "$\\to$"), num(r.b), f"{r.se_hc3:.2f}", pv(r.p_hc3),
          f"{r.se_field_cluster:.2f}", pv(r.p_field_cluster)] for r in cl.itertuples()]
 for r in inf[inf.universe.str.startswith("balanced")].itertuples():
     rows.append(["Balanced journals (journal level)", r.spec.replace(" (journal level)", "").replace("->", "$\\to$"), num(r.b),
                  f"{r.se_hc3:.2f}", pv(r.p_hc3), f"{r.se_cl:.2f}", pv(r.p_field_cluster)])
-s2b = table("HC3 and field-clustered inference (domain FE; 34 clusters).", "tab:s2b", "@{}lllrrrr@{}",
+s2b = table("HC3 and field-clustered inference across all six universes (domain FE; 34 clusters).", "tab:s2b", "@{}lllrrrr@{}",
             ["Universe", "Specification", "Slope", "SE HC3", "$P$ HC3", "SE field", "$P$ field"], rows,
-            note="Universes 2, 3, 5 and 6 require the OpenAlex topic-to-subfield crosswalk and journal topic profiles to be re-aggregated; their clustered errors will be added when the crosswalk is deposited.")
+            note="All six subfield-level universes are computed from the self-contained panel deposited with the code.")
 parts.append(r"""\section{Field fixed effects and clustered inference}\label{sec:s2}
 Table~\ref{tab:s2} repeats the estimand ladder of main-text Table 3 with field instead of domain fixed effects. The all-venue estimate remains negative and significant, whereas the balanced estimates shrink towards zero; the sign reversal survives and the positive estimate does not. Table~\ref{tab:s2b} compares HC3 with field-clustered standard errors.
 """ + s2a + s2b)

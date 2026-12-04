@@ -3,8 +3,8 @@ Figure 4 (T3, query-syntax recall drift and indexing lag). Two panels, QSS full 
 300 dpi PNG + vector PDF + EPS in figures/final/.
 
 Inputs (PubMed E-utilities counts frozen on 4 Dec 2026):
-  a  analysis/agent6_five_trap_audit/out/stress_rct_tiab_vs_pt.csv            (D3a recall, D3b recall drift)
-  b  analysis/agent6_five_trap_audit/out/stress_monthly_pt_indexing_lag.csv   (D3c [pt] completeness)
+  a  analysis/02_five_trap_audit/out/stress_rct_tiab_vs_pt.csv            (D3a recall, D3b recall drift)
+  b  analysis/02_five_trap_audit/out/stress_monthly_pt_indexing_lag.csv   (D3c [pt] completeness)
 
 Run:  python figures/scripts/build_fig4_final.py
 """
@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(REPO, "figures"))
 import qss_art_style as S  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-OUT = os.path.join(REPO, "analysis", "agent6_five_trap_audit", "out")
+OUT = os.path.join(REPO, "analysis", "02_five_trap_audit", "out")
 STEM = os.path.join(REPO, "figures", "final", "Fig4_query_recall_drift")
 m = S.MINUS
 S.apply_qss_style()

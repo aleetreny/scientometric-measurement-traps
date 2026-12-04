@@ -5,7 +5,7 @@ mapped topic->SciNet subfield (318). Two designs:
  (B) subfield-level: balanced-journal subfield output = sum_j share_js * works_jt, then the paper's subfield regressions."""
 import json, pandas as pd, numpy as np, statsmodels.formula.api as smf
 from es_common import *
-mp = pd.read_csv(f"{ROOT}/_local/scinet/data/openalex_topic_subfield_mapping.csv")
+mp = pd.read_csv(os.path.join(ROOT, "data", "inputs", "05_direction_of_science", "openalex_topic_subfield_mapping.csv"))
 f = pd.read_csv(FEATS)[KEYS + ["physical_deployment_paper_hw", "medium_materials_paper_hw", "log_wait_paper_hw", "medium_people_paper_hw"]]
 mp = mp.merge(f, on=KEYS)
 tmap = mp.set_index("topic_id")

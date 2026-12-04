@@ -1,3 +1,4 @@
+import os
 """Condition-level (MeSH) empirical waiting clocks from ClinicalTrials.gov, strictly pre-AI start cohorts 2015-2018.
 Clock measures per MeSH descriptor (trial counted under each of its condition MeSH terms AND their ancestors):
   km_median_days : Kaplan-Meier median start->primary completion (actual), censoring ongoing trials at data cut; terminated/withdrawn excluded
@@ -5,8 +6,8 @@ Clock measures per MeSH descriptor (trial counted under each of its condition Me
   p_gt730        : KM survival at 730 d (share still without primary completion at 2 yr)
 Restricted to descriptors with >=150 eligible trials."""
 import json, pandas as pd, numpy as np
-ROOT = "/Users/alejandrotreny/Proyectos/science-waits"
-T = pd.read_csv(f"{ROOT}/research_data/03_real_clocks_clinical_rct_lab/tables/clinical_trials.csv.gz", low_memory=False,
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+T = pd.read_csv(f"{ROOT}/data/inputs/03_real_clocks/clinical_trials.csv.gz", low_memory=False,
                 usecols=["nct", "status", "start", "primary", "primary_type", "primary_days", "valid_start", "stop", "phase", "allocation",
                          "sponsor_group", "enrollment", "purpose"])
 T["start"] = pd.to_datetime(T.start, errors="coerce"); T["primary"] = pd.to_datetime(T.primary, errors="coerce")

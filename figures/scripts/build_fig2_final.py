@@ -3,9 +3,9 @@ Figure 2 (T1, coverage and composition drift): anatomy of the OpenAlex sign flip
 Three panels, QSS full width 6.5 in; 300 dpi PNG + vector PDF + EPS in figures/final/.
 
 Inputs (all local to this repository):
-  a  analysis/agent6_five_trap_audit/out/gradient_accounting_exact_2022_25.csv   (fe == domain)
-  b  analysis/agent6_five_trap_audit/out/estimand_ladder.csv                     (principal spec, fe == domain)
-  c  analysis/agent6_five_trap_audit/out/spec_curve_balanced_journals.csv        (72 specifications)
+  a  analysis/02_five_trap_audit/out/gradient_accounting_exact_2022_25.csv   (fe == domain)
+  b  analysis/02_five_trap_audit/out/estimand_ladder.csv                     (principal spec, fe == domain)
+  c  analysis/02_five_trap_audit/out/spec_curve_balanced_journals.csv        (72 specifications)
 
 The OpenAlex source-type wave (former draft panel d) now sits in Figure 3 with the snapshot tests.
 
@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(REPO, "figures"))
 import qss_art_style as S  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-OUT = os.path.join(REPO, "analysis", "agent6_five_trap_audit", "out")
+OUT = os.path.join(REPO, "analysis", "02_five_trap_audit", "out")
 STEM = os.path.join(REPO, "figures", "final", "Fig2_coverage_sign_flip")
 m = S.MINUS
 S.apply_qss_style()

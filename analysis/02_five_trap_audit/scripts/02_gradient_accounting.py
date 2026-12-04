@@ -1,3 +1,4 @@
+import os
 """Mission 1.1 - forensic decomposition of the OpenAlex physical-deployment sign flip.
 
 Exact additive "gradient accounting": for SciNet subfield s, annualised arithmetic growth of all-venue output
@@ -5,7 +6,7 @@ Exact additive "gradient accounting": for SciNet subfield s, annualised arithmet
 Because OLS is linear in the outcome, slope(y on z | domain FE) = sum_k slope(c_k on z | domain FE) EXACTLY.
 Components k (mutually exclusive by construction; residual absorbs the rest):
   R      repositories (exact: OQL topic x year table, source type = repository, article|preprint|conference-paper)
-  Jbal   7,802 balanced continuously publishing journals (Agent 2 min50 stable3x), topic-share allocated
+  Jbal   7,802 balanced continuously publishing journals (the balanced-panel analysis min50 stable3x), topic-share allocated
   Jnew   journals essentially absent before 2020 (sum 2015-19 counts < 50), topic-share allocated
   Jold   all other journals with lifetime works > 1000, topic-share allocated
   X      residual = N - R - Jbal - Jnew - Jold  (small journals < 1000 works, conferences, unsourced works,
@@ -17,20 +18,20 @@ Also: apples-to-apples estimand table and balanced-panel survivorship robustness
 import json, os
 import numpy as np, pandas as pd, statsmodels.formula.api as smf
 
-ROOT = "/Users/alejandrotreny/Proyectos/science-waits"
-A2 = f"{ROOT}/manuscript_nhb/causal_exploration/agent2_macro_shocks"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+A2 = os.path.join(ROOT, "analysis", "01_balanced_panel")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "out")
 CACHE = os.path.join(HERE, "..", "cache")
 KEYS = ["domain", "field", "subfield"]
 YEARS = list(range(2015, 2026))
 
-mp = pd.read_csv(f"{ROOT}/_local/scinet/data/openalex_topic_subfield_mapping.csv")
-feats = pd.read_csv(f"{ROOT}/research_data/05_direction_of_science/scinet_318_subfields_features.csv")
+mp = pd.read_csv(os.path.join(ROOT, "data", "inputs", "05_direction_of_science", "openalex_topic_subfield_mapping.csv"))
+feats = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/scinet_318_subfields_features.csv")
 tmap = mp.set_index("topic_id")[KEYS]
 
 # --- N: all-venue panel (as used by the manuscript) -------------------------------------------------
-p = pd.read_csv(f"{ROOT}/research_data/05_direction_of_science/openalex_318_subfields_panel_2015_2026.csv")
+p = pd.read_csv(f"{ROOT}/data/inputs/05_direction_of_science/openalex_318_subfields_panel_2015_2026.csv")
 N = p.pivot_table(index=KEYS, columns="year", values="works_core", aggfunc="sum")[YEARS]
 
 # --- R: repositories, exact by topic ----------------------------------------------------------------

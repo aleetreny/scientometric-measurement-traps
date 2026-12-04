@@ -13,7 +13,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, ".."))
-OUT6 = os.path.join(REPO, "analysis", "agent6_five_trap_audit", "out")
+OUT6 = os.path.join(REPO, "analysis", "02_five_trap_audit", "out")
 TAB = os.path.join(HERE, "tables")
 os.makedirs(TAB, exist_ok=True)
 M = "$-$"
@@ -73,7 +73,7 @@ T1_ROWS = [
     ("AEA RCT Registry", "2 Dec 2026",
      "Registered economics trials with start and end dates (field and digital interventions)",
      "Completed records with both dates", "549 records", "T4"),
-    ("SciNet task database", "Version used in this study",
+    ("SciNet task database", "v1.10.0 (2026)",
      "Subfield features \\texttt{physical\\_\\allowbreak deployment\\_\\allowbreak paper\\_hw}, \\texttt{log\\_wait\\_\\allowbreak paper\\_hw} and \\texttt{wait\\_hours\\_\\allowbreak paper\\_hw}",
      "LLM-generated task descriptions, hours-weighted", "318 subfields", "T1, T4"),
 ]
@@ -248,7 +248,7 @@ Universe (works 2025, M) & Slope [95\% CI] & SE HC3 ($P$) & SE field ($P$) & $-$
 \end{tabular}
 \par\smallskip
 \begin{minipage}{\textwidth}\footnotesize
-\textit{Note.} Estimates use the 314 to 318 subfields with at least 20 works in every year. $g$, annualised log growth (\%) over 2015--19 (pre), 2019--22 (covid) and 2022--25 (post). SE field, standard errors clustered on the 34 SciNet fields, reported for the universes whose subfield panels are stored in the replication package (1 and 4); n.a. marks universes whose re-aggregation needs the topic crosswalk (see Data Availability). Post$-$pre, 2024--25 and placebo columns show HC3 point estimates. Universe 3 holds journals with more than 1,000 lifetime works; universe 5 is balanced on 2015--22 only and lets journals exit afterwards; universe 6 is the panel of 7,802 journals balanced through 2025. The balanced universes carry a negative pre-period placebo, so part of their positive post$-$pre contrast reverses a pre-trend; the principal specification conditions on $g_{\mathrm{pre}}$. With field fixed effects the balanced estimates fall to +0.27 and +0.28 (not significant) while the all-venue estimate stays negative ($-$1.91, $P$ = 0.022; Supplementary Table S3). The journal-level post$-$pre contrast on the balanced panel is """ + f"{num(jl.b)} (HC3 $P$ = {jl.p_hc3:.3f}; field-clustered $P$ = {jl.p_field_cluster:.3f})." + r"""
+\textit{Note.} Estimates use the 314 to 318 subfields with at least 20 works in every year. $g$, annualised log growth (\%) over 2015--19 (pre), 2019--22 (covid) and 2022--25 (post). SE field, standard errors clustered on the 34 SciNet fields across all six universes. Post$-$pre, 2024--25 and placebo columns show HC3 point estimates. Universe 3 holds journals with more than 1,000 lifetime works; universe 5 is balanced on 2015--22 only and lets journals exit afterwards; universe 6 is the panel of 7,802 journals balanced through 2025. The balanced universes carry a negative pre-period placebo, so part of their positive post$-$pre contrast reverses a pre-trend; the principal specification conditions on $g_{\mathrm{pre}}$. With field fixed effects the balanced estimates fall to +0.27 and +0.28 (not significant) while the all-venue estimate stays negative ($-$1.91, $P$ = 0.022; Supplementary Table S3). The journal-level post$-$pre contrast on the balanced panel is """ + f"{num(jl.b)} (HC3 $P$ = {jl.p_hc3:.3f}; field-clustered $P$ = {jl.p_field_cluster:.3f})." + r"""
 \end{minipage}
 \end{table}
 """
