@@ -50,7 +50,7 @@ EN = "–"
 # Typography (pt at final size)
 # --------------------------------------------------------------------------------------------
 FS_TICK = 7.5
-FS_LABEL = 8.0
+FS_LABEL = 8.5
 FS_ANNOT = 7.5
 FS_TITLE = 8.5
 FS_LETTER = 9.0

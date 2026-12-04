@@ -1,6 +1,6 @@
 # Five measurement traps that can manufacture an AI era in bibliometric data
 
-Replication package for the *Quantitative Science Studies* manuscript. The frozen analysis produces 19 evaluations of 15 scored diagnostics and the unscored D2b checklist. The scorecard is in [five_trap_scorecard.csv](analysis/02_five_trap_audit/out/five_trap_scorecard.csv).
+Replication package for the *Quantitative Science Studies* manuscript (Zenodo DOI: https://doi.org/10.5281/zenodo.24844258). The frozen analysis produces 19 evaluations of 15 scored diagnostics and the unscored D2b checklist. The scorecard is in [five_trap_scorecard.csv](analysis/02_five_trap_audit/out/five_trap_scorecard.csv).
 
 ## Offline replay
 
@@ -48,4 +48,4 @@ Script 03 replays the frozen PubMed count requests. A missing query raises an er
 | `data/inputs/03_real_clocks/` | 2 December ClinicalTrials.gov and AEA registry extracts and derived clocks. The MeSH input retains condition and ancestor descriptors for registry records with valid start years 2015–18, keyed by NCT ID. The builder deduplicates each registration–descriptor pair. |
 | Three analysis tables in the checksum manifest | Frozen yearly slopes, COVID forensics and shift-share tables used by the supplement. |
 
-The [formatting and exhibit notes](docs/QSS_STYLE_AND_BLUEPRINT.md) describe the displayed estimands. The behavioural companion studies the producers of open-database biomedical papers and changes in their research portfolios. The papers share public data sources and some search terms. This package contains Paper 2's measurement analyses and excludes the companion's 92-condition design.
+The [formatting and exhibit notes](docs/QSS_STYLE_AND_BLUEPRINT.md) describe the displayed estimands. A companion manuscript by the same author, *Hospital clinicians added template database studies without abandoning laboratory research*, examines who produced the 2022–25 growth in open-database biomedical papers and how their research portfolios changed. This study tests how measurement choices affect bibliometric results. The studies use some of the same public sources and search terms. They report distinct estimates, tables and figures. The companion's 92-condition analysis is outside this replication package.

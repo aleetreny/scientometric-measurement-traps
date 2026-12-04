@@ -54,7 +54,7 @@ axA = axes_in(1.05, 3.05, 1.95, 1.95)
 axB = axes_in(4.66, 3.05, 1.40, 1.95)
 axC = axes_in(0.72, 0.42, 5.02, 1.80)
 
-# ================================================================= a  exact gradient accounting (waterfall)
+# ================================================================= a  additive venue contributions
 rows = [
     ("Repositories", "R_repositories", S.ARTEFACT),
     ("Other venues\n(mapped export)", "O_conf_bookseries_unsourced", S.ARTEFACT),
@@ -62,33 +62,26 @@ rows = [
     ("7,802 balanced\njournals", "J_balanced_alloc", S.STABLE),
 ]
 total = ga.loc["TOTAL"]
-cum = 0.0
 ys = np.arange(len(rows) + 1)[::-1]
-bh = 0.56
-for (lab, key, col), y in zip(rows, ys[:-1]):
+for (_, key, col), y in zip(rows, ys[:-1]):
     r = ga.loc[key]
-    start, end = cum, cum + r.slope
-    axA.barh(y, r.slope, left=start, height=bh, color=col, lw=0, zorder=3)
-    axA.plot([start + r.lo, start + r.hi], [y, y], color=S.INK, lw=0.7, zorder=4, solid_capstyle="butt")
+    axA.errorbar(r.slope, y, xerr=[[r.slope - r.lo], [r.hi - r.slope]], fmt="o",
+                 color=col, markersize=4, elinewidth=0.9, capsize=2, zorder=3)
     txtcol = S.STABLE_TXT if r.slope > 0 else S.ARTEFACT_TXT
-    axA.text(1.45, y, S.fmt(r.slope), va="center", ha="right", fontsize=S.FS_ANNOT, color=txtcol,
-             fontweight="bold")
-    axA.plot([end, end], [y - bh / 2, y - 1 + bh / 2], color=S.GREY, lw=0.5, ls=(0, (1.5, 1.5)), zorder=2)
-    cum = end
+    axA.text(3.20, y, S.fmt(r.slope), va="center", ha="right", fontsize=S.FS_ANNOT,
+             color=txtcol, fontweight="bold")
 yT = ys[-1]
-axA.barh(yT, total.slope, left=0, height=bh, color=S.INK, lw=0, zorder=3)
-axA.plot([total.lo, total.hi], [yT, yT], color=S.INK, lw=0.7, zorder=4, solid_capstyle="butt")
-axA.plot([max(total.lo, total.slope), min(total.hi, 0)], [yT, yT], color="white", lw=0.7, zorder=4,
-         solid_capstyle="butt")
-axA.text(1.45, yT, S.fmt(total.slope), va="center", ha="right", fontsize=S.FS_ANNOT, color=S.INK,
+axA.errorbar(total.slope, yT, xerr=[[total.slope - total.lo], [total.hi - total.slope]], fmt="D",
+             color=S.INK, markersize=4, elinewidth=0.9, capsize=2, zorder=3)
+axA.text(3.20, yT, S.fmt(total.slope), va="center", ha="right", fontsize=S.FS_ANNOT, color=S.INK,
          fontweight="bold")
-axA.text(1.45, len(rows) + 0.55, "Slope", va="center", ha="right", fontsize=S.FS_ANNOT, color=S.INK2)
+axA.text(3.20, len(rows) + 0.55, "Slope", va="center", ha="right", fontsize=S.FS_ANNOT, color=S.INK2)
 axA.axvline(0, color=S.INK, lw=0.6, zorder=5)
 axA.set_yticks(ys)
 axA.set_yticklabels([r[0] for r in rows] + ["All-venue slope"])
 axA.get_yticklabels()[-1].set_fontweight("bold")
 axA.set_ylim(-0.6, len(rows) + 0.8)
-axA.set_xlim(-5.7, 1.5)
+axA.set_xlim(-4.5, 3.30)
 axA.set_xticks([-4, -2, 0])
 axA.set_xticklabels([f"{m}4", f"{m}2", "0"])
 axA.set_xlabel(f"Contribution to 2022{S.EN}25 slope\n(pp/yr per s.d. of physical deployment)")
@@ -140,7 +133,7 @@ med = sc.b.median()
 axC.axhline(0, color=S.INK, lw=0.6, zorder=1)
 axC.axhline(OPEN_INDEX_POSTPRE, color=S.GREY, lw=.65, ls=(0, (3, 2)), zorder=1)
 axC.axhline(med, color=S.STABLE, lw=0.8, ls=(0, (1, 1.5)), zorder=1)
-axC.text(n + 1.6, OPEN_INDEX_POSTPRE, f"Open index\n{S.fmt(OPEN_INDEX_POSTPRE)}\n(subfield)", ha="left", va="center",
+axC.text(n + 1.4, OPEN_INDEX_POSTPRE + 0.83, f"All venues\n{S.fmt(OPEN_INDEX_POSTPRE)}\nSubfield model\n(context only)", ha="left", va="center",
          fontsize=S.FS_ANNOT, color=S.INK2, linespacing=1.1)
 axC.text(n + 1.6, med, f"Median\n{S.fmt(med)}", ha="left", va="center", fontsize=S.FS_ANNOT,
          color=S.STABLE_TXT, fontweight="bold", linespacing=1.1)
@@ -161,7 +154,7 @@ S.clean_ax(axC, grid="y")
 # ---------------------------------------------------------------- panel letters + titles
 fig.canvas.draw()
 S.panel_letter(fig, axA, "a", "Exact gradient accounting, 2022" + S.EN + "25")
-S.panel_letter(fig, axB, "b", "Same specification, six universes")
+S.panel_letter(fig, axB, "b", "Same model, six record sets")
 S.panel_letter(fig, axC, "c", "72 specifications across 3,322–15,550 journals")
 
 paths = S.save(fig, STEM, formats=("png", "pdf", "eps"))

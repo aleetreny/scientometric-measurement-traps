@@ -58,17 +58,17 @@ axA.axhline(1.0, color=S.GREY, lw=0.5, ls=(0, (1, 1.5)), zorder=1)
 axA.axvline(2022, color=S.GREY_LT, lw=0.6, zorder=1)
 spec = [("broad_tiab", S.OI_ORANGE), ("rct_tiab_phrase", S.ARTEFACT), ("rct_pt", S.STABLE)]
 for col, c in spec:
-    axA.plot(yrs, idx[col].values, color=c, lw=1.3, zorder=3)
+    axA.plot(yrs, idx[col].values, color=c, lw=1.3, ls="--" if col == "broad_tiab" else "-", zorder=3)
     axA.plot(2022, idx.loc[2022, col], "o", ms=3.4, mfc=c, mec="white", mew=0.5, zorder=4)
 for col, label, color, dy in [
-    ("rct_tiab_phrase", "Phrase [tiab]", S.ARTEFACT_TXT, 0.04),
-    ("broad_tiab", "Broad [tiab]", ORANGE_TXT, -0.07),
-    ("rct_pt", "RCT [pt]", S.STABLE_TXT, -.02),
+    ("rct_tiab_phrase", "Exact trial\nphrase", S.ARTEFACT_TXT, 0.04),
+    ("broad_tiab", "Broader trial\nquery", ORANGE_TXT, -0.07),
+    ("rct_pt", "Randomised\ntrial tag", S.STABLE_TXT, -.02),
 ]:
     axA.text(2025.4, idx.loc[2025, col] + dy, label, va="center", ha="left",
              fontsize=S.FS_ANNOT, color=color)
 late = idx.loc[2025] / idx.loc[2022] - 1
-axA.text(2016.0, 2.26, "Phrase / [pt] growth\n"
+axA.text(2016.0, 2.26, "Phrase / trial tag growth\n"
          f"2016–22  {g_ph:+.1%} / {g_pt:+.1%}\n"
          f"2022–25  {late.rct_tiab_phrase:+.1%} / {late.rct_pt:+.1%}".replace("-", m),
          ha="left", va="top", fontsize=S.FS_ANNOT, color=S.INK,
@@ -88,12 +88,12 @@ axB.axvspan(t[-6] - 0.5, t[-1] + 0.5, color=S.NEUTRAL_TINT, lw=0, zorder=0)
 axB.plot([t[0], t[-1]], [mature, mature], color=S.INK, lw=0.7, ls=(0, (1, 1.5)), zorder=6)
 axB.plot(t, mo.medline_share, color=S.GREY, lw=1.1, zorder=3)
 axB.plot(t, mo.pt_completeness_phrase, color=S.OI_ORANGE, lw=1.2, zorder=3)
-axB.plot(t, mo.pt_completeness_broad, color=S.ARTEFACT, lw=1.3, zorder=4)
+axB.plot(t, mo.pt_completeness_broad, ls="--", color=S.ARTEFACT, lw=1.3, zorder=4)
 for col, c in (("medline_share", S.GREY), ("pt_completeness_phrase", S.OI_ORANGE),
                ("pt_completeness_broad", S.ARTEFACT)):
     axB.plot(t[-1], mo[col].iloc[-1], "o", ms=3.2, mfc=c, mec="white", mew=0.5, zorder=5)
 lab_x = t[-1] + 1.3
-axB.text(lab_x, mo.medline_share.iloc[-1] + 0.03, f"MEDLINE\nshare {mo.medline_share.iloc[-1]:.2f}",
+axB.text(lab_x, mo.medline_share.iloc[-1] + 0.03, f"MEDLINE among\nall new records\n{mo.medline_share.iloc[-1]:.2f}",
          va="center", ha="left", fontsize=S.FS_ANNOT, color=S.INK2, linespacing=1.1)
 axB.text(lab_x, mo.pt_completeness_phrase.iloc[-1] - 0.025, f"[pt] among\nphrase hits {mo.pt_completeness_phrase.iloc[-1]:.2f}",
          va="center", ha="left", fontsize=S.FS_ANNOT, color=ORANGE_TXT, linespacing=1.1)
@@ -109,7 +109,7 @@ axB.set_xticklabels(["Jan 2024", "Jan 2025", "Jan 2026", "Nov 2026"])
 axB.set_ylim(0.0, 0.76)
 axB.set_yticks([0, 0.2, 0.4, 0.6])
 axB.set_yticklabels(["0", "0.2", "0.4", "0.6"])
-axB.set_ylabel("Share of records")
+axB.set_ylabel("Share in MEDLINE or with trial tag")
 axB.set_xlabel("Entrez month [edat]")
 S.clean_ax(axB, grid="y")
 

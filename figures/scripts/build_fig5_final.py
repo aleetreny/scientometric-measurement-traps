@@ -81,8 +81,8 @@ for sf, (dx, dy, ha) in lab.items():
                  ha=ha, va="center", fontsize=S.FS_ANNOT, color=S.INK2)
 axA.text(0.03, 0.97, f"r = {r:.2f} [{hb.lo:.2f}, {hb.hi:.2f}], n = 16", transform=axA.transAxes, ha="left",
          va="top", fontsize=S.FS_ANNOT, color=S.ARTEFACT_TXT, fontweight="bold")
-axA.text(0.03, 0.87, f"Registry / model median days = {level:.1f}\n"
-         f"Spearman ρ = {pm.spearman:.2f} (day scales)",
+axA.text(0.03, 0.90, f"Separate comparison using model days\nRegistry / model median = {level:.1f}\n"
+         f"Rank r = {pm.spearman:.2f}",
          transform=axA.transAxes, ha="left", va="top", fontsize=S.FS_ANNOT, color=S.INK2, linespacing=1.15)
 axA.set_xlim(430, 1650)
 axA.xaxis.set_major_locator(FixedLocator([500, 700, 1000, 1500]))
@@ -113,7 +113,7 @@ axB.set_ylim(-0.6, len(order) - 0.1)
 axB.set_xlim(-0.6, 0.9)
 axB.set_xticks([-0.5, 0, 0.5])
 axB.set_xticklabels([f"{m}0.5", "0", "0.5"])
-axB.set_xlabel("Within-domain r, SciNet wait\nvs physical deployment")
+axB.set_xlabel("Pearson r, SciNet log waiting score\nvs physical-deployment score")
 S.clean_ax(axB, grid="x", left=False)
 
 fig.canvas.draw()

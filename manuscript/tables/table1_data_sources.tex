@@ -1,29 +1,40 @@
-\begin{landscape}\singlespacing
-\centering
+\begin{landscape}
+\noindent\begin{minipage}{\linewidth}
+\setstretch{1}
 \captionsetup{hypcap=false}
-\captionof{table}{Data sources, snapshot dates, queries and corpus flags.}
+\captionof{table}{Data sources, extraction dates and coverage rules. The final column identifies the measurement comparisons that use each source.}
 \label{tab:data}
 \footnotesize
-\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.2cm}l@{}}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}L{3.0cm}L{1.8cm}YL{3.8cm}L{3.2cm}l@{}}
 \toprule
 Source & Snapshot & Query or filter & Corpus and flags & Unit and size & Traps \\
 \midrule
-OpenAlex subfield panel (all venues) & 2 Dec 2026 & Articles, preprints and conference papers, 2015--2026, by primary topic mapped to 318 SciNet subfields & Core corpus (API default); pulled works excluded & 318 subfields; 8.25\,M works in 2025 & T1 \\
-OpenAlex CWTS-core articles & 2 Dec 2026 & \texttt{type:article}, \texttt{primary\_location.\allowbreak source.\allowbreak is\_core:true}, 2015--2025 & Core corpus; pulled works excluded & 315 subfields; 3.36\,M works in 2025 & T1 \\
-OpenAlex balanced journal panel & 3--4 Dec 2026 & Journal records (\texttt{counts\_by\_year}); $\geq$50 works in every year 2015--2025; 2019/2015 and 2022/2019 volume ratios within [1/3, 3] & Source endpoint scope & 7,802 journals; 2.52\,M works in 2025 & T1 \\
-OpenAlex OQL exports & 4 Dec 2026 & Repository works by topic and year, 2015--2025; other non-journal venue works by topic, 2022 and 2025 & Core corpus; other-venue query text unavailable & 48,175 topic-year rows (repositories) & T1 \\
-OpenAlex yearly totals & 4 Dec 2026 & Articles, preprints and conference papers by year, 2015--2026; separate core-only export by source type & Core corpus, pulled excluded; and all corpora with pulled works included & 12 years; 6 labels in the source-type export & T1, T2 \\
-OpenAlex concept counts & 4 Dec 2026 & Title-abstract counts of NHANES, Mendelian randomisation, Global Burden of Disease, FAERS, UK Biobank and `delve', article or review, 2016--2025 & Core corpus & 6 series $\times$ 10 years & T1 \\
-PubMed (E-utilities) & 4 Dec 2026 & \texttt{"randomized controlled trial"[pt]}; phrase \texttt{[tiab]} filter; broad \texttt{[tiab]} filter; \texttt{medline[sb]}; dataset and `delve' \texttt{[tiab]} counts; by \texttt{[dp]} and \texttt{[edat]}, 2016--2025, and monthly \texttt{[edat]}, Jan 2024--Nov 2026 & Full PubMed; MEDLINE subset flagged & Yearly and monthly counts & T1, T3 \\
-PubMed editorial histories & 2 Dec 2026 & Received, accepted and Entrez dates for articles in 28 journals, publication years 2016--2026 & Sampled within journal and year & 48,458 sampled; 45,400 eligible & T4, T5 \\
-ClinicalTrials.gov & 2 Dec 2026 & Registrations with a valid start date, 2015--2025 starts; start to primary completion & Withdrawn studies excluded; ongoing studies censored at the snapshot & 279,219 raw; 241,064 valid nonwithdrawn; 195,531 in KM & T4, T5 \\
-AEA RCT Registry & 2 Dec 2026 & Registered economics trials with start and end dates (field and digital interventions) & Completed records with both dates & 549 records & T4 \\
-SciNet task database & v1.10.0 (2026) & Subfield features \texttt{physical\_\allowbreak deployment\_\allowbreak paper\_hw}, \texttt{log\_wait\_\allowbreak paper\_hw} and \texttt{wait\_hours\_\allowbreak paper\_hw} & LLM-generated task descriptions, hours-weighted & 318 subfields & T1, T4 \\
+OpenAlex subfield panel (all venues) & 2 Dec & Articles, preprints and conference papers by primary topic, 2015--26 & Core corpus (API default), pulled works excluded & 318 subfields; 8.25\,M works in 2025 & T1 \\
+\addlinespace[2pt]
+OpenAlex CWTS-core articles & 2 Dec & Articles in sources with the CWTS-core flag, 2015--25 & Core corpus; pulled works excluded & 315 subfields; 3.36\,M works in 2025 & T1 \\
+\addlinespace[2pt]
+OpenAlex balanced journal panel & 3--4 Dec & Annual source counts, at least 50 works every year in 2015--25, with baseline volume ratios within a factor of three & Source endpoint scope & 7,802 journals; 2.52\,M works in 2025 & T1 \\
+\addlinespace[2pt]
+OpenAlex OQL exports & 4 Dec & Works by topic, repositories (2015--25) and other non-journal venues (2022 and 2025) & Core corpus; other-venue query text unavailable & 48,175 topic-year rows (repositories) & T1 \\
+\addlinespace[2pt]
+OpenAlex yearly totals & 4 Dec & Articles, preprints and conference papers by year, 2015--26; separate source-type counts & Core corpus, pulled excluded; and all corpora with pulled works included & 12 years; 6 labels in the source-type export & T1, T2 \\
+\addlinespace[2pt]
+OpenAlex concept counts & 4 Dec & Titles and abstracts of articles and reviews, five dataset terms and `delve', 2016--25 & Core corpus & 6 series $\times$ 10 years & T1 \\
+\addlinespace[4pt]
+PubMed (E-utilities) & 4 Dec & Trial searches and tags, MEDLINE and term counts. Annual by publication and entry dates (2016--25); monthly by entry (Jan 2024--Nov 2026) & Full PubMed; MEDLINE subset flagged & Yearly and monthly counts & T1, T3 \\
+\addlinespace[2pt]
+PubMed editorial histories & 2 Dec & Receipt, acceptance and PubMed entry dates, publication years 2016--26 & 28 journals, sampled by journal and year & 48,458 sampled; 45,400 eligible & T4, T5 \\
+\addlinespace[4pt]
+ClinicalTrials.gov & 2 Dec & Time from trial start (2015--25) to primary completion & Withdrawn studies excluded; ongoing studies censored at the snapshot & 279,219 raw; 241,064 valid nonwithdrawn; 195,531 in KM & T4, T5 \\
+\addlinespace[4pt]
+AEA RCT Registry & 2 Dec & Registered economics trials with start and end dates (field and digital interventions) & Completed records with both dates & 549 records & T4 \\
+\addlinespace[4pt]
+SciNet task database & v1.10.0 (2026) & Physical-deployment score, log waiting score and model waiting hours & LLM-generated task descriptions, hours-weighted & 318 subfields & T1, T4 \\
 \bottomrule
 \end{tabularx}
-\par\smallskip
-\begin{minipage}{\linewidth}\footnotesize
-\textit{Note.} Query strings for the PubMed filters are given in Section 2.6. All OpenAlex counts refer to frozen extracts with SHA-256 checksums and query text where available in the replication package. The 195,531 Kaplan--Meier observations include 151,760 actual primary completions and 43,771 eligible ongoing trials. Of the eligible editorial histories, 40,099 have a receipt date and 40,937 have an acceptance date.
+\par\vspace{5pt}
+{\footnotesize\raggedright\noindent\textit{Note.} Extraction dates are in December 2026 unless otherwise stated. KM denotes Kaplan--Meier; OQL denotes OpenAlex Query Language. Section 2.6 and Supplementary Section S8 give query details. The 195,531 Kaplan--Meier observations include 151,760 primary completions and 43,771 eligible ongoing trials. Of the eligible editorial histories, 40,099 have a receipt date and 40,937 have an acceptance date. The 222,170 observed intervals include trial completion, results posting, economics trials and editorial review; one record can supply more than one interval type.\par}
 \end{minipage}
 \end{landscape}

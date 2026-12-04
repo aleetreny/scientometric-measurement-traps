@@ -72,9 +72,14 @@ def table_md(path, number):
     rows = []
     for ln in t.splitlines():
         if "&" in ln and ln.rstrip().endswith("\\\\") and "multicolumn" not in ln and "cmidrule" not in ln:
-            cells = [inline(c.strip()) for c in re.split(r"(?<!\\)&", ln.rstrip()[:-2])]
+            cells = []
+            for cell in re.split(r"(?<!\\)&", ln.rstrip()[:-2]):
+                cell = re.sub(r"\\shortstack(?:\[[clr]\])?\{(.*)\}$", r"\1", cell.strip())
+                cell = cell.replace(r"\\", "<br>").replace("{(", "(").replace(")}", ")")
+                cell = cell.replace("{[", "[").replace("]}", "]")
+                cells.append(inline(cell))
             rows.append(cells)
-    note = re.search(r"\\textit\{Note\.\}(.*?)\\end\{minipage\}", t, re.S)
+    note = re.search(r"\\textit\{Note\.\}\s*(.*?)(?:\\par\}|\}\\\\)\s*$", t, re.M)
     out = [f"**Table {number}.** {inline(cap.group(1)) if cap else ''}", ""]
     if rows:
         seen, uniq = set(), []
@@ -99,7 +104,7 @@ md = []
 title = re.search(r"\\title\{\\textbf\{(.*?)\}\}", src).group(1)
 md += [f"# {title}", "", "Alejandro Treny Ortega, University College London, London, United Kingdom", ""]
 ab = re.search(r"\\noindent (.*?)\n\n\\medskip\n\\noindent\\textbf\{Keywords\.\} (.*?)\n", body, re.S)
-md += ["## Abstract", "", inline(ab.group(1).strip()), "", f"**Keywords.** {ab.group(2).strip()}", ""]
+md += ["## Abstract", "", ab.group(1).strip(), "", f"**Keywords.** {ab.group(2).strip()}", ""]
 main = body.split("\\linenumbers", 1)[1].split("\\begin{thebibliography}")[0]
 tabfiles = {"table1_data_sources": "1", "table2_stress_test": "2", "table3_estimand_ladder": "3"}
 sec_n = 0
@@ -108,7 +113,7 @@ for block in re.split(r"\n\s*\n", main):
     b = block.strip()
     if not b:
         continue
-    b = "\n".join(l for l in b.splitlines() if not l.strip().startswith("%") and l.strip() not in ("\\nolinenumbers", "\\linenumbers", "\\singlespacing"))
+    b = "\n".join(l for l in b.splitlines() if not l.strip().startswith(("%", "\\Needspace{", "\\FloatBarrier")) and l.strip() not in ("\\nolinenumbers", "\\linenumbers", "\\singlespacing"))
     if not b.strip():
         continue
     for tf, n in tabfiles.items():

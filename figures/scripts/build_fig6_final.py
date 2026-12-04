@@ -57,6 +57,8 @@ axA.text(2014.7, 830, "Kaplan–Meier: primary completions\nand eligible ongoing
          fontsize=S.FS_ANNOT, color=S.STABLE_TXT, fontweight="bold", linespacing=1.1)
 axA.text(2023.1, ct.completed_only_median.loc[2025] + 150, "Completed\ntrials only", ha="left", va="bottom",
          fontsize=S.FS_ANNOT, color=S.ARTEFACT_TXT, fontweight="bold", linespacing=1.1)
+axA.text(2025.55, 835, "Later KM medians\nomitted or unavailable", ha="right", va="top",
+         fontsize=S.FS_ANNOT, color=S.STABLE_TXT)
 shares = "   ".join(f"{yr}: {ct.share_censored.loc[yr]:.0%}" for yr in (2015, 2023, 2024, 2025))
 axA.text(0, -.235, f"Percent of eligible KM sample censored\n{shares}",
          transform=axA.transAxes, va="top", fontsize=S.FS_ANNOT, color=S.INK2)
@@ -84,7 +86,7 @@ axB.set_ylim(0, 1.08)
 axB.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
 axB.set_yticklabels(["0", "0.25", "0.50", "0.75", "1.00"])
 axB.set_xlabel("Receipt-to-Entrez lag (months)")
-axB.set_ylabel("Share of observed records")
+axB.set_ylabel("Share visible by this lag\n(sampled records with dates)")
 S.clean_ax(axB, grid="y")
 
 fig.canvas.draw()

@@ -93,9 +93,9 @@ r25, r26 = idx["repository"].loc[2025], idx["repository"].loc[2026]
 rep_yoy = r26 / r25 - 1
 axA.text(2026.75, r26, f"Repositories\n2026 to date\n{rep_yoy * 100:+.0f}% vs full 2025", va="center",
          ha="left", fontsize=S.FS_ANNOT, color=S.ARTEFACT_TXT, fontweight="bold", linespacing=1.1)
-axA.text(2026.75, idx["journal"].loc[2026] + 0.13, f"Journals\n{j25:.2f} in 2025", va="center", ha="left",
+axA.text(2026.75, idx["journal"].loc[2026] + 0.13, f"Journals\n2025: {j25:.2f}", va="center", ha="left",
          fontsize=S.FS_ANNOT, color=S.STABLE_TXT, linespacing=1.1)
-axA.text(2026.75, idx["conference"].loc[2026] - 0.17, f"Conferences\n{c25:.2f} in 2025", va="center",
+axA.text(2026.75, idx["conference"].loc[2026] - 0.17, f"Conferences\n2025: {c25:.2f}", va="center",
          ha="left", fontsize=S.FS_ANNOT, color=CONF_TXT, linespacing=1.1)
 axA.text(2015, 2.95, "Open markers:\n2026 to date", va="top", ha="left", fontsize=S.FS_ANNOT,
          color=S.INK2, linespacing=1.1)
@@ -158,12 +158,12 @@ axC.set_ylim(yc[-1] - 0.6, yc[0] + 0.55)
 axC.set_xlim(-36, 16)
 axC.set_xticks([-30, -20, -10, 0, 10])
 axC.set_xticklabels([f"{m}30", f"{m}20", f"{m}10", "0", "+10"])
-axC.set_xlabel(f"OpenAlex fold change relative to PubMed (%), 2022{S.EN}25 unless stated")
+axC.set_xlabel("Relative growth multiplier difference (%)\n100 × (OpenAlex / PubMed − 1)")
 S.clean_ax(axC, grid="x", left=False)
 
 # ---------------------------------------------------------------- panel letters + titles
 fig.canvas.draw()
-S.panel_letter(fig, axA, "a", "Source-type wave (D1c)")
+S.panel_letter(fig, axA, "a", "Indexed works by source type (D1c)")
 S.panel_letter(fig, axB, "b", "Corpus and pulled works (D2a)")
 fig.text(0.06 / W, (axC.get_position().y1 * H + 0.30) / H, "c", fontsize=S.FS_LETTER, fontweight="bold",
          color=S.INK, ha="left", va="bottom")

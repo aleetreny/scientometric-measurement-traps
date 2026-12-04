@@ -1,51 +1,70 @@
 \begin{landscape}\singlespacing
 \footnotesize
-\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
 \setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
-\caption{The Five-Trap Stress Test. 19 evaluations of 15 scored diagnostics, with explicitly specified thresholds.}\label{tab:stress}\\
+\setlength{\TableBodyWidth}{\dimexpr\linewidth-10\tabcolsep\relax}
+\begin{longtable}{@{}L{.055\TableBodyWidth}L{.220\TableBodyWidth}L{.205\TableBodyWidth}L{.190\TableBodyWidth}L{.225\TableBodyWidth}L{.105\TableBodyWidth}@{}}
+\caption{Five-Trap Stress Test. Each row compares one observed result with a stated threshold. The 19 rows apply 15 scored diagnostics to different cases or aspects of the same measure.}\label{tab:stress}\\
 \toprule
 ID & Diagnostic & Case & Threshold & Observed & Verdict \\
 \midrule
 \endfirsthead
-\multicolumn{6}{@{}l}{\textit{Table \thetable, continued}}\\
+\multicolumn{6}{@{}l@{}}{\textit{Table \thetable, continued}}\\
 \toprule
 ID & Diagnostic & Case & Threshold & Observed & Verdict \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-\multicolumn{6}{@{}l}{\textit{T1 Venue-universe construction and coverage composition}} \\*
-D1a & Fixed-venue replication of a gradient & OpenAlex gradient, 2022--25 & Same sign and overlapping 95\% HC3 CIs & $-$2.17 [$-$3.19, $-$1.14] vs +0.87 [+0.33, +1.40] & FAIL \\
-D1a & Fixed-venue replication of a gradient & OpenAlex gradient, 2015--19 & Same sign and overlapping 95\% HC3 CIs & +0.30 [$-$0.34, +0.94] vs $-$0.49 [$-$0.88, $-$0.11] & FAIL (placebo) \\
-D1b & Signed balanced contribution / total slope & OpenAlex gradient, 2022--25 & Ratio $\geq$ 0.5 and $|$total slope$|$ $\geq$ 0.1 pp/year/SD & $-$0.46 & FAIL \\
-D1c & Repository count difference & 2026 to date vs full 2025 & Increase $<$ 25\% & 1,085,801 to 2,098,075 (+93\%) & FAIL \\
-D1d & Cross-index count concordance & Five open-dataset term counts, 2022--25 & $|$OpenAlex fold / PubMed fold - 1$|$ $<$ 0.15 & 0.095 (maximum) & PASS (replication) \\
-D1d & Cross-index count concordance & Delve term counts, 2024--25 & $|$OpenAlex fold / PubMed fold - 1$|$ $<$ 0.15 & 0.49 vs 0.53 & PASS (replication) \\
-D1e & Cross-index share concordance & Five open-dataset term shares, 2022--25 & $|$OpenAlex fold / PubMed fold - 1$|$ $<$ 0.15 & 0.295 (maximum) & FAIL \\
-\addlinespace[3pt]
-\multicolumn{6}{@{}l}{\textit{T2 Corpus and pulled-work policy sensitivity}} \\*
-D2a & Joint corpus and pulled-work sensitivity & OpenAlex totals, 2024--25 & $|$Growth difference$|$ $<$ 1 pp & +16.7\% vs +11.3\% & FAIL \\
-\addlinespace[3pt]
-\multicolumn{6}{@{}l}{\textit{T3 Agreement with PubMed publication types}} \\*
-D3a & Phrase recall against [pt] & PubMed RCT query, 2016--25 & Recall $\geq$ 0.8 in every year & 0.24 / 0.31 / 0.35 & FAIL \\
-D3b & Change in phrase recall & PubMed RCT query, 2016--25 & $|$Drift$|$ $<$ 3 pp & +11.6 pp & FAIL \\
-D3c & Broad-query [pt] agreement ratio & Jun-Nov 2026 vs 2024 mean & Ratio $\geq$ 0.95 & 0.58 & FAIL \\
-\addlinespace[3pt]
-\multicolumn{6}{@{}l}{\textit{T4 Waiting-score and trial-duration interchangeability}} \\*
-D4a & Registry / model median ratio & SciNet and ClinicalTrials.gov, 16 subfields & Ratio within [0.5, 2] & 20.6 & FAIL \\
-D4b & Elasticity of model score on registry duration & Same 16 subfields & 95\% CI within [0.5, 2] & 0.31 [$-$0.01, 0.56] & FAIL \\
-D4c & Pearson association on log scale & Same 16 subfields & Lower 95\% bound $\geq$ 0.5 & 0.57 [0.01, 0.83] & FAIL \\
-D4d & Waiting and physical-deployment scores & Correlations within six domains & No sign reversal & $-$0.42 to +0.77 & FAIL \\
+\bottomrule
+\multicolumn{6}{@{}p{\linewidth}@{}}{\vspace{5pt}\raggedright\footnotesize\textit{Note.} Sixteen evaluations missed their thresholds and three met them. D3a and D3b test the level and change of trial-query recall. D2b records the snapshot and settings and is unscored. KM denotes Kaplan--Meier. Slopes are in percentage points per year per standard deviation. The relative difference in multipliers is the OpenAlex multiplier divided by the PubMed multiplier, minus one.}\\
+\endlastfoot
+\addlinespace[7pt]
+\multicolumn{6}{@{}l@{}}{\textbf{T1. Venue coverage and composition}}\\*[4pt]
+D1a & Fixed-venue replication of a gradient & OpenAlex gradient, 2022--25 & Same sign and overlapping 95\% HC3 CIs & \begin{tabular}[t]{@{}l@{}}All venues $-$2.17 [$-$3.19, $-$1.14]\\{Balanced +0.87 [+0.33, +1.40]}\end{tabular} & Fail \\
+\addlinespace[2pt]
+D1a & Fixed-venue replication of a gradient & OpenAlex gradient, 2015--19 (placebo) & Same sign and overlapping 95\% HC3 CIs & \begin{tabular}[t]{@{}l@{}}All venues +0.30 [$-$0.34, +0.94]\\{Balanced $-$0.49 [$-$0.88, $-$0.11]}\end{tabular} & Fail \\
+\addlinespace[2pt]
+D1b & Signed balanced contribution / total slope & OpenAlex gradient, 2022--25 & Ratio $\geq$ 0.5 and $|$total slope$|$ $\geq$ 0.1 pp/year/SD & $-$0.46 & Fail \\
+\addlinespace[2pt]
+D1c & Repository count difference & 2026 to date vs full 2025 & Increase $<$ 25\% & 1,085,801 to 2,098,075 (+93\%) & Fail \\
+\addlinespace[2pt]
+D1d & Cross-index count concordance & Five open-dataset term counts, 2022--25 (replication) & Absolute relative difference in multiplier $<$ 15\% & 0.095 (maximum) & Pass \\
+\addlinespace[2pt]
+D1d & Cross-index count concordance & Delve term counts, 2024--25 (replication) & Absolute relative difference in multiplier $<$ 15\% & \begin{tabular}[t]{@{}l@{}}OpenAlex 0.49; PubMed 0.53\\{Relative gap $-$9.0\%}\end{tabular} & Pass \\
+\addlinespace[2pt]
+D1e & Cross-index share concordance & Five open-dataset term shares, 2022--25 & Absolute relative difference in multiplier $<$ 15\% & 0.295 (maximum) & Fail \\
+\addlinespace[7pt]
+\multicolumn{6}{@{}l@{}}{\textbf{T2. OpenAlex counting rules}}\\*[4pt]
+D2a & Joint corpus and pulled-work sensitivity & OpenAlex totals, 2024--25 & $|$Growth difference$|$ $<$ 1 pp & \begin{tabular}[t]{@{}l@{}}Core, exclude pulled +16.7\%\\{All, include pulled +11.3\%}\end{tabular} & Fail \\
+\addlinespace[7pt]
+\multicolumn{6}{@{}l@{}}{\textbf{T3. Agreement with PubMed trial tags}}\\*[4pt]
+D3a & Phrase recall against [pt] & PubMed RCT query, 2016--25 & Recall $\geq$ 0.8 in every year & \begin{tabular}[t]{@{}l@{}}2016 0.24; 2022 0.31\\{2025 0.35}\end{tabular} & Fail \\
+\addlinespace[2pt]
+D3b & Change in phrase recall & PubMed RCT query, 2016--25 & $|$Drift$|$ $<$ 3 pp & +11.6 pp & Fail \\
+\addlinespace[2pt]
+D3c & Broad-query [pt] agreement ratio & Jun-Nov 2026 vs 2024 mean & Ratio $\geq$ 0.95 & 0.58 & Fail \\
 \pagebreak[4]
-\multicolumn{6}{@{}l}{\textit{T5 Right-censoring and index-date lag}} \\*
-D5a & Pooled completed-only / KM median & CT.gov starts, 2015--2025 & Ratio within [0.9, 1.1] & 432 / 630 = 0.686 & FAIL \\
-D5a & Pooled completed-only / KM median & CT.gov starts, 2015--2017 & Ratio within [0.9, 1.1] & 608 / 634 = 0.959 & PASS (control) \\
-D5b & Cohort share censored & CT.gov starts, 2023 / 2024 / 2025 & Every share $<$ 0.05 & 0.31 / 0.47 / 0.65 & FAIL \\
-D5c & Receipt-to-Entrez lag ECDF & Observed 2018--21 receipts, 28 journals & ECDF $\geq$ 0.95 at both 6 and 12 months & 0.58 at 6 mo / 0.94 at 12 mo & FAIL \\
+\addlinespace[7pt]
+\multicolumn{6}{@{}l@{}}{\textbf{T4. Waiting scores and trial durations}}\\*[4pt]
+D4a & Registry / model median ratio & SciNet and ClinicalTrials.gov, 16 subfields & Ratio within [0.5, 2] & 20.6 & Fail \\
+\addlinespace[2pt]
+D4b & Elasticity of model days on registry days & Same 16 subfields & Entire 95\% interval within [0.5, 2] & 0.31 [$-$0.01, 0.56] & Fail \\
+\addlinespace[2pt]
+D4c & Pearson association on log scale & Same 16 subfields & Lower 95\% bound $\geq$ 0.5 & 0.57 [0.01, 0.83] & Fail \\
+\addlinespace[2pt]
+D4d & Waiting and physical-deployment scores & Correlations within six domains & No sign reversal & $-$0.42 to +0.77 & Fail \\
+\addlinespace[7pt]
+\multicolumn{6}{@{}l@{}}{\textbf{T5. Incomplete follow-up and delayed indexing}}\\*[4pt]
+D5a & Pooled completed-only / KM median & CT.gov starts, 2015--2025 & Ratio within [0.9, 1.1] & 432 / 630 = 0.686 & Fail \\
+\addlinespace[2pt]
+D5a & Pooled completed-only / KM median & CT.gov starts, 2015--2017 (negative control) & Ratio within [0.9, 1.1] & 608 / 634 = 0.959 & Pass \\
+\addlinespace[2pt]
+D5b & Cohort share censored & CT.gov starts, 2023 / 2024 / 2025 & Every share $<$ 0.05 & 0.31 / 0.47 / 0.65 & Fail \\
+\addlinespace[2pt]
+D5c & Share of sampled records visible & Observed 2018--21 receipts, 28 journals & At least 95\% by both 6 and 12 months & 0.58 at 6 mo / 0.94 at 12 mo & Fail \\
 \end{longtable}
-\vspace{-6pt}
-\noindent\begin{minipage}{\linewidth}\footnotesize
-\textit{Note.} 16 evaluations fail and 3 pass. D3a and D3b evaluate the level and drift of a single phrase-recall diagnostic. D2b is an unscored reporting checklist covering the snapshot date, corpus, pulled-work and component flags, and known upstream changes. KM, Kaplan--Meier.
-\end{minipage}
 \end{landscape}

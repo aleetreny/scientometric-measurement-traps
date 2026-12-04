@@ -1,25 +1,32 @@
-\begin{table}[tbp]
+\begin{table}[!tbp]
 \centering
-\caption{The same subfield-level specification estimated in six OpenAlex universes. Slope of growth on physical deployment (percentage points per year per standard deviation), domain fixed effects.}
+\begin{minipage}{\linewidth}
+\singlespacing
+\caption{Growth and reliance on physical work across six sets of OpenAlex records. The main model estimates 2022--25 annual log growth after adjusting for earlier growth and broad scientific domains. Slopes give the change in annual growth associated with a one-standard-deviation higher physical-deployment score.}
 \label{tab:ladder}
 \footnotesize
-\setlength{\tabcolsep}{1.5pt}
-\begin{tabular}{@{}llllrrl@{}}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}YR{85pt}R{47pt}R{52pt}R{45pt}R{42pt}R{57pt}@{}}
 \toprule
- & \multicolumn{3}{c}{Principal, $g_{\mathrm{post}} \mid g_{\mathrm{pre}}, g_{\mathrm{covid}}$} & & & Pre placebo \\
-\cmidrule(lr){2-4}
-Universe (works 2025, M) & Slope [95\% CI] & SE HC3 ($P$) & SE field ($P$) & Post$-$pre & 2024--25 & 2015--19 ($P$) \\
+ & \multicolumn{3}{c}{\shortstack{2022--25 growth, adjusted for\\earlier growth}} & \multicolumn{3}{c}{Other time contrasts} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Record set (2025 works, millions) & Slope [95\% CI] & \shortstack{HC3\\SE / $P$} & \shortstack{Field\\SE / $P$} & \shortstack{Post\\minus pre} & 2024--25 & \shortstack{2015--19\\placebo} \\
 \midrule
-1. All venues (8.25) & $-$2.17 [$-$3.19, $-$1.14] & 0.52 ($<$0.001) & 0.58 ($<$0.001) & $-$2.30 & $-$3.35 & +0.30 (0.354) \\
-2. Excl. repositories (7.22) & $-$1.80 [$-$2.86, $-$0.75] & 0.54 ($<$0.001) & 0.73 (0.013) & $-$2.05 & $-$2.01 & +0.49 (0.166) \\
-3. Large journals (5.09) & +0.24 [$-$0.65, +1.14] & 0.46 (0.598) & 0.64 (0.704) & +0.04 & +1.43 & +0.01 (0.984) \\
-4. CWTS-core articles (3.36) & $-$0.49 [$-$1.32, +0.34] & 0.42 (0.251) & 0.46 (0.291) & $-$0.07 & $-$1.02 & $-$0.34 (0.368) \\
-5. Balanced 2015--22 (2.56) & +0.91 [+0.35, +1.46] & 0.28 (0.001) & 0.31 (0.003) & +1.01 & +1.10 & $-$0.40 (0.030) \\
-6. Balanced to 2025 (2.52) & +0.87 [+0.33, +1.40] & 0.27 (0.001) & 0.31 (0.005) & +1.07 & +1.34 & $-$0.49 (0.011) \\
+1. All venues (8.25) & \begin{tabular}[t]{@{}r@{}}$-$2.17\\{[$-$3.19, $-$1.14]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.52\\{($<$0.001)}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.58\\{($<$0.001)}\end{tabular} & $-$2.30 & $-$3.35 & \begin{tabular}[t]{@{}r@{}}+0.30\\{(0.354)}\end{tabular} \\
+\addlinespace[4pt]
+2. Excl. repositories (7.22) & \begin{tabular}[t]{@{}r@{}}$-$1.80\\{[$-$2.86, $-$0.75]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.54\\{($<$0.001)}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.73\\{(0.013)}\end{tabular} & $-$2.05 & $-$2.01 & \begin{tabular}[t]{@{}r@{}}+0.49\\{(0.166)}\end{tabular} \\
+\addlinespace[4pt]
+3. Large journals (5.09) & \begin{tabular}[t]{@{}r@{}}+0.24\\{[$-$0.65, +1.14]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.46\\{(0.598)}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.64\\{(0.704)}\end{tabular} & +0.04 & +1.43 & \begin{tabular}[t]{@{}r@{}}+0.01\\{(0.984)}\end{tabular} \\
+\addlinespace[4pt]
+4. CWTS-core articles (3.36) & \begin{tabular}[t]{@{}r@{}}$-$0.49\\{[$-$1.32, +0.34]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.42\\{(0.251)}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.46\\{(0.291)}\end{tabular} & $-$0.07 & $-$1.02 & \begin{tabular}[t]{@{}r@{}}$-$0.34\\{(0.368)}\end{tabular} \\
+\addlinespace[4pt]
+5. Balanced 2015--22 (2.56) & \begin{tabular}[t]{@{}r@{}}+0.91\\{[+0.35, +1.46]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.28\\{(0.001)}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.31\\{(0.003)}\end{tabular} & +1.01 & +1.10 & \begin{tabular}[t]{@{}r@{}}$-$0.40\\{(0.030)}\end{tabular} \\
+\addlinespace[4pt]
+6. Balanced to 2025 (2.52) & \begin{tabular}[t]{@{}r@{}}+0.87\\{[+0.33, +1.40]}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.27\\{(0.001)}\end{tabular} & \begin{tabular}[t]{@{}r@{}}0.31\\{(0.005)}\end{tabular} & +1.07 & +1.34 & \begin{tabular}[t]{@{}r@{}}$-$0.49\\{(0.011)}\end{tabular} \\
 \bottomrule
-\end{tabular}
-\par\smallskip
-\begin{minipage}{\textwidth}\footnotesize
-\textit{Note.} Estimates use the 314 to 318 subfields with at least 20 works in every year. $g$, annualised log growth (\%) over 2015--19 (pre), 2019--22 (covid) and 2022--25 (post). Intervals are marginal 95\% HC3 intervals. Field SEs use 34 SciNet fields and the reported field $P$ values use a normal reference. Placebo $P$ values use HC3. Universe 3 holds journals with more than 1,000 lifetime works; universe 5 is balanced on 2015--22 only and lets journals exit afterwards; universe 6 is the panel of 7,802 journals balanced through 2025. The balanced universes carry a negative pre-period placebo, so part of their positive post$-$pre contrast reverses a pre-trend; the principal specification conditions on $g_{\mathrm{pre}}$. With field fixed effects the balanced estimates fall to +0.27 and +0.28 (not significant) while the all-venue estimate stays negative ($-$1.91, $P$ = 0.022; Supplementary Table S3). The journal-level post$-$pre contrast on the balanced panel is +0.66 (HC3 $P$ = 0.035; field-clustered $P$ = 0.077).
+\end{tabularx}
+\par\vspace{5pt}
+{\footnotesize\raggedright\noindent\textit{Note.} Each sample includes 314--318 subfields with at least 20 records in every year. Bracketed intervals use heteroskedasticity-robust HC3 standard errors. Field-clustered standard errors use 34 clusters, with $P$ values calculated from the standard normal distribution. Placebo $P$ values use HC3. The pre, pandemic and post windows are 2015--19, 2019--22 and 2022--25.\par}
 \end{minipage}
 \end{table}
